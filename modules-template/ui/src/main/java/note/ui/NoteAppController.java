@@ -38,9 +38,14 @@ public class NoteAppController {
         } catch (Exception e) {
             System.err.println("An error happened while saving note: " + e.getMessage());
         }
-        
-        
     }
+
+    @FXML
+    private String getAllNotes(){
+        return noteHandler.readAllNotes("modules-template\\ui\\src\\main\\java\\note\\ui\\notes.txt");
+    }
+
+
 
     
 }

@@ -16,6 +16,7 @@
       </Label>
       <TextArea fx:id="noteArea" layoutX="30.0" layoutY="54.0" prefHeight="144.0" prefWidth="236.0" />
       <!-- Ny Label for å vise notatet -->
-      <Label fx:id="savedNoteLabel" layoutX="30.0" layoutY="250.0" prefHeight="100.0" prefWidth="400.0" wrapText="true"/>
+      <Label fx:id="savedNoteLabel" layoutX="30.0" layoutY="250.0" prefHeight="100.0" prefWidth="400.0" wrapText="true" />
+      <Button layoutX="114.0" layoutY="208.0" mnemonicParsing="false" text="Vis alle notater" />
    </children>
 </AnchorPane>

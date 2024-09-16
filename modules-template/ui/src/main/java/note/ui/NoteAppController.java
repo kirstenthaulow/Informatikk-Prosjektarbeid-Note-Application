@@ -4,10 +4,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import note.core.Note;
+import note.core.NoteHandler;
 
 public class NoteAppController {
 
     private Note note;
+    private NoteHandler noteHandler;
 
     @FXML
     private TextArea noteArea; // Knyttet til fx:id i FXML
@@ -26,6 +28,18 @@ public class NoteAppController {
     private int countCharacters(){
         String text = noteArea.getText();
         return note.countCharacters(text);
+    }
+
+    @FXML
+    private void saveText(){
+        String text = noteArea.getText();
+        try {
+            noteHandler.write(text, "modules-template\\ui\\src\\main\\java\\note\\ui\\notes.txt"); 
+        } catch (Exception e) {
+            System.err.println("An error happened while saving note: " + e.getMessage());
+        }
+        
+        
     }
 
     

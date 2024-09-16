@@ -17,6 +17,12 @@ public class NoteAppController {
     @FXML
     private Label savedNoteLabel; // Knyttet til fx:id i FXML
 
+    @FXML
+    public void initialize() {
+    note = new Note(); // Initialize note
+    noteHandler = new NoteHandler(); // Initialize noteHandler
+}
+
     // Metode for å "lagre" notatet ved å vise det i en Label
     @FXML
     private void saveNote() {
@@ -34,7 +40,7 @@ public class NoteAppController {
     private void saveText(){
         String text = noteArea.getText();
         try {
-            noteHandler.write(text, "modules-template\\ui\\src\\main\\java\\note\\ui\\notes.txt"); 
+            noteHandler.write(text, "note-project/ui/src/main/java/note/ui/notes.txt"); 
         } catch (Exception e) {
             System.err.println("An error happened while saving note: " + e.getMessage());
         }
@@ -42,7 +48,7 @@ public class NoteAppController {
 
     @FXML
     private String getAllNotes(){
-        return noteHandler.readAllNotes("modules-template\\ui\\src\\main\\java\\note\\ui\\notes.txt");
+        return noteHandler.readAllNotes("note-project/ui/src/main/java/note/ui/notes.txt");
     }
 
 

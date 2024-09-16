@@ -6,6 +6,8 @@ import javafx.scene.control.TextArea;
 
 public class NoteAppController {
 
+    
+
     @FXML
     private TextArea noteArea; // Knyttet til fx:id i FXML
 

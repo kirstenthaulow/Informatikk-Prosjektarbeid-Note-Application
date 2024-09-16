@@ -1,6 +1,6 @@
 # Notes app
 
-The ui module is responsible for the application's user interface. It contains the [App.java](modules-template/ui/src/main/java/note/ui/App.java) and the [NoteAppController.java](modules-template/ui/src/main/java/note/ui/NoteAppController.java) classes, the controller links the internal logic to the user interface. App is responsible for launching the app. The module also contains the [FXML file](modules-template/ui/src/main/resources/note/ui/mainview.fxml) , located in the resources folder.
+The ui module is responsible for the application's user interface. It contains the [App.java](note-project/ui/src/main/java/note/ui/App.java) and the [NoteAppController.java](note-project/ui/src/main/java/note/ui/NoteAppController.java) classes, the controller links the internal logic to the user interface. App is responsible for launching the app. The module also contains the [FXML file](note-project/ui/src/main/resources/note/ui/mainview.fxml) , located in the resources folder.
 
 Tests for the classes in UI is located inside the test folder.
 
@@ -11,7 +11,7 @@ This is a notes application where the user is able to type in text in an input f
 
 ```bash
 # navigate to the modeules-template directory:
-% cd modules-template
+% cd note-project
 
 # maven install:
 % mvn clean install # -DskipTests if you want to skip the tests

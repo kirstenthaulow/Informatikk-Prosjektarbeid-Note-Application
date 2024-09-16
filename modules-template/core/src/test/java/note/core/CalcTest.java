@@ -1,7 +1,9 @@
-package core;
+package note.core;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import note.core.Calc;
 
 public class CalcTest {
 

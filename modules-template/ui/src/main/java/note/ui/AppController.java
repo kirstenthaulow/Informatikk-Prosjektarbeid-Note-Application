@@ -9,22 +9,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Labeled;
 import javafx.scene.control.ListView;
-import note.core.Calc;
+import note.core.Note;
 
 public class AppController {
 
-    private Calc calc;
+    private Note note;
 
     public AppController() {
-        calc = new Calc(0.0, 0.0, 0.0);
+        note = new Note();
     }
 
-    public Calc getCalc() {
-        return calc;
+    public Note getCalc() {
+        return note;
     }
 
-    public void setCalc(Calc calc) {
-        this.calc = calc;
+    public void setCalc(Note note) {
+        this.note = note;
         
     }
 

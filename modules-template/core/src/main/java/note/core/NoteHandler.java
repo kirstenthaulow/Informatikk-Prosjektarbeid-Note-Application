@@ -13,7 +13,7 @@ public class NoteHandler {
             System.out.println("Your note is saved");
         }
         catch (Exception e) {
-            System.err.println("An error happened: " + e.getMessage());
+            System.err.println("An error happened while saving note: " + e.getMessage());
         }
     }
 }

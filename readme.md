@@ -33,8 +33,6 @@ cd note-project #(if not)
 mvn clean install
 
 # if you want to run tests in a specific module, navigate to a desired directory:
-cd ui 
-# or
 cd core
 
 # run tests

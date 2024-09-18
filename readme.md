@@ -21,13 +21,13 @@
 __[- Release 1 -](/gr2443/docs/release1.md)__
 
 ## _Running the application_
-A guide on how to run the application can be found in the _module-templates_ [readme file](/modules-template/ui/readme.md)
+A guide on how to run the application can be found in the _note-project_ [readme file](/note-project/ui/readme.md)
 
 ## _Testing_
 
 ```bash
 # navigate to the apps directory
-cd modules-template #(if not)
+cd note-project #(if not)
 
 # run all tests
 mvn clean install

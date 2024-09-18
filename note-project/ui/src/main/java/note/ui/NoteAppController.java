@@ -27,7 +27,7 @@ public class NoteAppController {
     @FXML
     private void saveNote() {
         String noteContent = noteArea.getText();
-        savedNoteLabel.setText("ditt nye notat er:\n" + noteContent); // Vis notatet i Label
+        savedNoteLabel.setText("Your new note is:\n" + noteContent); // Vis notatet i Label
     }
 
     @FXML
@@ -40,15 +40,22 @@ public class NoteAppController {
     private void saveText(){
         String text = noteArea.getText();
         try {
-            noteHandler.write(text, "note-project/ui/src/main/java/note/ui/notes.txt"); 
+            noteHandler.write(text, "note-project/ui/src/main/data/notes.txt"); 
         } catch (Exception e) {
             System.err.println("An error happened while saving note: " + e.getMessage());
         }
+
+        saveNote();
     }
 
     @FXML
     private String getAllNotes(){
-        return noteHandler.readAllNotes("note-project/ui/src/main/java/note/ui/notes.txt");
+        return noteHandler.readAllNotes("note-project/ui/src/main/data/notes.txt");
+    }
+
+    @FXML
+    private void showAllNotes(){
+        savedNoteLabel.setText(getAllNotes());
     }
 
 

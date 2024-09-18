@@ -18,7 +18,7 @@
 
 
 ## _Release Documentation_
-__[- Release 1 -](/gr2443/docs/release1.md)__
+__[- Release 1 -](/gr2443/docs/release1/release1.md)__
 
 ## _Running the application_
 A guide on how to run the application can be found in the _note-project_ [readme file](/note-project/ui/readme.md)

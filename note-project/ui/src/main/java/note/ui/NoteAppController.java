@@ -40,7 +40,7 @@ public class NoteAppController {
     private void saveText(){
         String text = noteArea.getText();
         try {
-            noteHandler.write(text, "note-project/ui/src/main/data/notes.txt"); 
+            noteHandler.write(text, "notes.txt"); 
         } catch (Exception e) {
             System.err.println("An error happened while saving note: " + e.getMessage());
         }
@@ -50,7 +50,7 @@ public class NoteAppController {
 
     @FXML
     private String getAllNotes(){
-        return noteHandler.readAllNotes("note-project/ui/src/main/data/notes.txt");
+        return noteHandler.readAllNotes("notes.txt");
     }
 
     @FXML

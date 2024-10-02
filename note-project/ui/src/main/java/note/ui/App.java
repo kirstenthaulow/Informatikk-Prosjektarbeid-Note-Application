@@ -1,4 +1,4 @@
-package note.ui;
+    package note.ui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,6 +15,7 @@ public class App extends Application {
 
         primaryStage.setTitle("Notatapp");
         primaryStage.setScene(new Scene(root, 465, 399)); // Juster størrelsen for å matche FXML
+        primaryStage.setHeight(476.0);
         primaryStage.show();
     }
 

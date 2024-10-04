@@ -55,18 +55,33 @@ public class NoteAppController {
         saveNote();
     }
 
-        public void switchToScene2(ActionEvent event) throws Exception {
-        FXMLLoader loader2 = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
-        Parent scene2Root = loader2.load();
+    @FXML
+    private void switchToScene2(ActionEvent event) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
+        Parent sceneRoot = loader.load();
 
-        Stage stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-        Scene scene2 = new Scene(scene2Root);
+        Scene scene = new Scene(sceneRoot);
 
-        stage2.setScene(scene2);
+        stage.setScene(scene);
 
-        stage2.show();
+        stage.show();
 
+    }
+
+    @FXML
+    private void switchToScene1(ActionEvent event) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/mainview.fxml"));
+        Parent sceneRoot = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        Scene scene = new Scene(sceneRoot);
+
+        stage.setScene(scene);
+
+        stage.show();
     }
 
     @FXML

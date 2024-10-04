@@ -1,8 +1,14 @@
 package note.ui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.stage.Stage;
 import note.core.Note;
 import note.core.NoteHandler;
 
@@ -16,6 +22,7 @@ public class NoteAppController {
 
     @FXML
     private Label savedNoteLabel; // Knyttet til fx:id i FXML
+
 
     @FXML
     public void initialize() {
@@ -46,6 +53,35 @@ public class NoteAppController {
         }
 
         saveNote();
+    }
+
+    @FXML
+    private void switchToScene2(ActionEvent event) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
+        Parent sceneRoot = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        Scene scene = new Scene(sceneRoot);
+
+        stage.setScene(scene);
+
+        stage.show();
+
+    }
+
+    @FXML
+    private void switchToScene1(ActionEvent event) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/mainview.fxml"));
+        Parent sceneRoot = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        Scene scene = new Scene(sceneRoot);
+
+        stage.setScene(scene);
+
+        stage.show();
     }
 
     @FXML

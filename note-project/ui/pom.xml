@@ -108,6 +108,14 @@
                     <mainClass>note.ui.App</mainClass>
                 </configuration>
             </plugin>
+             <!-- Test reporting with JaCoCo -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <configuration>
+                    <propertyName>jaCoCoArgLine</propertyName>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>

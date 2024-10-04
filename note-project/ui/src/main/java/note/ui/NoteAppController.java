@@ -9,8 +9,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
-import note.core.Note;
-import note.core.NoteHandler;
+import note.persistence.Note;
+import note.persistence.NoteHandler;
 
 import java.io.IOException;
 import java.util.HashMap;

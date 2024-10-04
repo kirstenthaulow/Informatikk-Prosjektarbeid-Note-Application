@@ -9,8 +9,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
-import note.core.Note;
-import note.core.NoteHandler;
+import note.persistence.Note;
+import note.persistence.NoteHandler;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 public class NoteAppController {
 
@@ -26,33 +30,36 @@ public class NoteAppController {
 
     @FXML
     public void initialize() {
-    note = new Note(); // Initialize note
-    noteHandler = new NoteHandler(); // Initialize noteHandler
-}
+        note = new Note();
+        noteHandler = new NoteHandler();
+    }
 
-    // Metode for å "lagre" notatet ved å vise det i en Label
+    // Method to save the note and update the display label
     @FXML
     private void saveNote() {
+        System.out.println("saveNote()-----------------------");
         String noteContent = noteArea.getText();
-        savedNoteLabel.setText("Your new note is:\n" + noteContent); // Vis notatet i Label
+        savedNoteLabel.setText("Your new note is:\n" + noteContent);
     }
 
     @FXML
-    private int countCharacters(){
-        String text = noteArea.getText();
-        return note.countCharacters(text);
+    private int countCharacters() {
+        return note.countCharacters(noteArea.getText());
     }
 
     @FXML
-    private void saveText(){
-        String text = noteArea.getText();
+    private void saveText() {
+        Map<String, String> noteData = new HashMap<>();
+        noteData.put("note", noteArea.getText()); // Store the note content
+
         try {
-            noteHandler.write(text, "notes.txt"); 
-        } catch (Exception e) {
-            System.err.println("An error happened while saving note: " + e.getMessage());
+            System.out.println("saveText()-----------------------");
+            noteHandler.writeToJson(noteData, "notes.json");
+            saveNote(); // Save and display the note
+            System.out.println("Your note has been saved to notes.json");
+        } catch (IOException e) {
+            System.err.println("An error occurred while saving note: " + e.getMessage());
         }
-
-        saveNote();
     }
 
     @FXML
@@ -85,16 +92,13 @@ public class NoteAppController {
     }
 
     @FXML
-    private String getAllNotes(){
-        return noteHandler.readAllNotes("notes.txt");
+    private void showAllNotes() {
+        
+        try {
+            savedNoteLabel.setText(noteHandler.readAllNotesFromJson("notes.json"));
+        } catch (IOException e) {
+            System.err.println("An error occurred while reading notes: " + e.getMessage());
+            savedNoteLabel.setText("Error reading notes.");
+        }
     }
-
-    @FXML
-    private void showAllNotes(){
-        savedNoteLabel.setText(getAllNotes());
-    }
-
-
-
-    
 }

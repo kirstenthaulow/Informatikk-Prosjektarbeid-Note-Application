@@ -17,7 +17,11 @@
             <artifactId>note-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
-
+        <dependency>
+            <groupId>it1901</groupId>
+            <artifactId>note-persistence</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
         <!-- javafx -->
         <dependency>
             <groupId>org.openjfx</groupId>

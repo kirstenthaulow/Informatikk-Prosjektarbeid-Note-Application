@@ -1,34 +1,55 @@
 package note.core;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.HashMap;
+import java.util.Map;
 
 public class NoteHandler {
-    
-    public void write(String text, String fileName) throws IOException{
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))){
-            writer.write(text + "\n");
-            System.out.println("Your note is saved");
+    private final Gson gson = new Gson();
+
+    public void writeToJson(Map<String, String> noteData, String fileName) throws IOException {
+        System.out.println("writeToJson()-----------------------");
+        Map<String, String> notes = new HashMap<>();
+
+        if (new File(fileName).exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+                Type type = new TypeToken<Map<String, String>>() {}.getType();
+                notes = gson.fromJson(reader, type);
+            }
         }
-        catch (Exception e) {
-            System.err.println("An error happened while saving note: " + e.getMessage());
+
+        notes.putAll(noteData);
+
+        // Write the updated notes map back to the JSON file
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            gson.toJson(notes, writer);
+            System.out.println("Your note has been saved to " + fileName);
         }
     }
 
-    public String readAllNotes(String fileName){
-        StringBuilder noteContent = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))){
-            String line;
-            while ((line = reader.readLine()) != null){
-                noteContent.append(line).append("\n");
-            }
-        } catch (Exception e) {
-            System.err.println("An error happened while reading notes: " + e.getMessage());
+    public String readAllNotesFromJson(String fileName) throws IOException {
+        if (!new File(fileName).exists()) {
+            return "No notes available.";
         }
-        return noteContent.toString();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            Type type = new TypeToken<Map<String, String>>() {}.getType();
+            Map<String, String> notes = gson.fromJson(reader, type);
+
+            if (notes == null || notes.isEmpty()) {
+                return "No notes available.";
+            }
+
+            StringBuilder noteContent = new StringBuilder();
+            notes.forEach((key, value) -> noteContent.append(key).append(": ").append(value).append("\n"));
+            return noteContent.toString();
+        } catch (IOException e) {
+            System.err.println("An error occurred while reading notes: " + e.getMessage());
+            return "Error reading notes.";
+        }
     }
 }

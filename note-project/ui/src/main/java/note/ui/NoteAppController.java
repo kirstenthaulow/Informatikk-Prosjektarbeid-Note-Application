@@ -7,10 +7,13 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.persistence.Note;
 import note.persistence.NoteHandler;
+
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -25,7 +28,13 @@ public class NoteAppController {
     private TextArea noteArea; // Knyttet til fx:id i FXML
 
     @FXML
+    private ListView<String> listView; // Knyttet til fx:id i FXML
+
+    @FXML
     private Label savedNoteLabel; // Knyttet til fx:id i FXML
+
+    @FXML
+    private TextField titleArea;
 
 
     @FXML
@@ -39,7 +48,7 @@ public class NoteAppController {
     private void saveNote() {
         System.out.println("saveNote()-----------------------");
         String noteContent = noteArea.getText();
-        savedNoteLabel.setText("Your new note is:\n" + noteContent);
+        savedNoteLabel.setText("Your new note is saved");
     }
 
     @FXML

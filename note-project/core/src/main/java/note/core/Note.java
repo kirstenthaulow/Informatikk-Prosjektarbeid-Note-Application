@@ -14,28 +14,53 @@ public class Note {
         setTimeStamp();
     }
 
+    /**
+     * 
+     * @return title of note
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Set title of note and update timestamp
+     * 
+     * @param title
+     */
     public void setTitle(String title) {
         this.title = title;
         setTimeStamp();
     }
 
+    /**
+     * 
+     * @return content of note
+     */
     public String getContent() {
         return content;
     }
 
+    /**
+     * Set content of note and update timestamp
+     * 
+     * @param content
+     */
     public void setContent(String content) {
         this.content = content;
         setTimeStamp();
     }
 
+    /**
+     * 
+     * @return timestamp of latest change to note
+     */
     public LocalDateTime getTimeStamp() {
         return timeStamp;
     }
 
+    /**
+     * Update timestamp
+     */
     public void setTimeStamp() {
         this.timeStamp = timeStamp.now();
     }

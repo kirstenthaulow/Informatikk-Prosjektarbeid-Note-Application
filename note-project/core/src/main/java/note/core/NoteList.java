@@ -43,6 +43,13 @@ public class NoteList {
         return noteList;
     }
 
+    /**
+     * Filter list of notes by search term
+     * 
+     * @param notes
+     * @param searchTerm
+     * @return filtered list
+     */
     public List<Note> filterNotes(List<Note> notes, String searchTerm){
         return notes.stream()
                 .filter(note -> note.getContent().toLowerCase().contains(searchTerm.toLowerCase()))

@@ -5,27 +5,34 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class NoteListTest {
+public class NoteTest {
     
-    private NoteList noteList;
+    Note note;
 
     @BeforeEach
     public void setUp(){
-        noteList = new NoteList();
+        note = new Note("Title", "Content");
     }
 
     @Test
-    public void testAddNote(){
-        Note note = new Note("Test", "Test content");
-        noteList.addNote(note);
-        assertTrue(noteList.getNoteList().contains(note)); //tests if the list contains the note
-        assertThrows(IllegalArgumentException.class, () -> noteList.addNote(null));
-        assertThrows(IllegalArgumentException.class, () -> noteList.addNote(note));
+    public void testSetTitle(){
+        note.setTitle("New title");
+        assertEquals("New title", note.getTitle());
     }
 
     @Test
+    public void testSetContent(){
+        note.setContent("New content");
+        assertEquals("New content", note.getContent());
+    }
+
+
+
+
+}

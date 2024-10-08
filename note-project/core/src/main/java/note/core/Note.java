@@ -11,7 +11,7 @@ public class Note {
     public Note(String title, String content) {
         this.title = title;
         this.content = content;
-        this.timeStamp = timeStamp.now();
+        setTimeStamp();
     }
 
     public String getTitle() {

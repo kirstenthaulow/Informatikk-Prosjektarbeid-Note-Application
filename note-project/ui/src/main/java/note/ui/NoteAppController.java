@@ -11,11 +11,12 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import note.persistence.Note;
 import note.persistence.NoteHandler;
+import note.core.Note;
 
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,28 +40,33 @@ public class NoteAppController {
 
     @FXML
     public void initialize() {
-        note = new Note();
+        // note = new Note();
         noteHandler = new NoteHandler();
     }
 
     // Method to save the note and update the display label
     @FXML
     private void saveNote() {
-        System.out.println("saveNote()-----------------------");
-        String noteContent = noteArea.getText();
         savedNoteLabel.setText("Your new note is saved");
-    }
-
-    @FXML
-    private int countCharacters() {
-        return note.countCharacters(noteArea.getText());
     }
 
     @FXML
     private void saveText() {
         Map<String, String> noteData = new HashMap<>();
-        noteData.put("note", noteArea.getText()); // Store the note content
 
+        this.note = new Note(titleArea.getText(), noteArea.getText()); // Create a new Note object
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        
+        // Format the LocalDateTime
+        String formattedDateTime = note.getTimeStamp().format(formatter);
+
+        noteData.put("timeStamp", formattedDateTime); // Store the note content
+        noteData.put("content", note.getContent()); // Store the note content
+        noteData.put("title", note.getTitle()); // Store the note content
+        
+
+        // Save the note to the JSON file and update the display label
         try {
             System.out.println("saveText()-----------------------");
             noteHandler.writeToJson(noteData, "notes.json");

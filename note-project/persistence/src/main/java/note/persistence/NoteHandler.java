@@ -5,7 +5,11 @@ import com.google.gson.reflect.TypeToken;
 
 import java.io.*;
 import java.lang.reflect.Type;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
+import note.core.Note;
+
 
 public class NoteHandler {
     private final Gson gson = new Gson();
@@ -31,25 +35,37 @@ public class NoteHandler {
         }
     }
 
-    public String readAllNotesFromJson(String fileName) throws IOException {
+    public List<Note> readAllNotesFromJson(String fileName) throws IOException {
         if (!new File(fileName).exists()) {
-            return "No notes available.";
+            System.out.println("The file does not exist");
+            return new ArrayList<>();
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            Type type = new TypeToken<Map<String, String>>() {}.getType();
-            Map<String, String> notes = gson.fromJson(reader, type);
+            Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
+            Map<String, Map<String, String>> notesMap = gson.fromJson(reader, type);
 
-            if (notes == null || notes.isEmpty()) {
-                return "No notes available.";
+            if (notesMap == null || notesMap.isEmpty()) {
+                System.out.println("No notes available");
+                return new ArrayList<>();
             }
 
-            StringBuilder noteContent = new StringBuilder();
-            notes.forEach((key, value) -> noteContent.append(key).append(": ").append(value).append("\n"));
-            return noteContent.toString();
+            List<Note> notes = new ArrayList<>();
+            for (Map<String, String> noteData : notesMap.values()){
+                String timeStampString = noteData.get("timeStamp");
+                String title = noteData.get("title");
+                String content = noteData.get("content");
+
+                LocalDateTime timeStamp = LocalDateTime.parse(timeStampString, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+
+                Note note = new Note(title, content, timeStamp);
+                notes.add(note);
+                }
+
+            return notes;
         } catch (IOException e) {
             System.err.println("An error occurred while reading notes: " + e.getMessage());
-            return "Error reading notes.";
+            return new ArrayList<>();
         }
     }
 }

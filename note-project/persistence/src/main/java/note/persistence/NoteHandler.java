@@ -15,6 +15,14 @@ import note.core.Note;
 public class NoteHandler {
     private final Gson gson = new Gson();
 
+
+    /**
+     * Method for writing notes to Json-file
+     * 
+     * @param noteData
+     * @param fileName
+     * @throws IOException
+     */
     public void writeToJson(Map<String, String> noteData, String fileName) throws IOException {
         Map<String, Map<String, String>> notes = new HashMap<>();
     

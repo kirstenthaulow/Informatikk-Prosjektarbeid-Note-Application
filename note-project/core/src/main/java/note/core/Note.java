@@ -14,6 +14,12 @@ public class Note {
         this.timeStamp = LocalDateTime.now();
     }
 
+    public Note(String title, String content, LocalDateTime timeStamp){
+        this.title = title;
+        this.content = content;
+        this.timeStamp = timeStamp;
+    }
+
     /**
      * 
      * @return title of note
@@ -64,6 +70,13 @@ public class Note {
     public void setTimeStamp() {
         this.timeStamp = LocalDateTime.now();
     }
+
+    @Override
+    public String toString() {
+        return title + " | " + content + "\n";
+    }
+
+    
 
     
 

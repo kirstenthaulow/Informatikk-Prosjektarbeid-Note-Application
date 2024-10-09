@@ -11,7 +11,7 @@ public class Note {
     public Note(String title, String content) {
         this.title = title;
         this.content = content;
-        setTimeStamp();
+        this.timeStamp = LocalDateTime.now();
     }
 
     /**
@@ -62,7 +62,7 @@ public class Note {
      * Update timestamp
      */
     public void setTimeStamp() {
-        this.timeStamp = timeStamp.now();
+        this.timeStamp = LocalDateTime.now();
     }
 
     

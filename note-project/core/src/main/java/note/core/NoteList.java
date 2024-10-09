@@ -40,7 +40,7 @@ public class NoteList {
      * @return list of notes
      */
     public List<Note> getNoteList() {
-        return noteList;
+        return new ArrayList<>(noteList);
     }
 
     /**

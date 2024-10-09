@@ -5,6 +5,7 @@ import com.google.gson.reflect.TypeToken;
 
 import java.io.*;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -15,10 +16,10 @@ public class NoteHandler {
     private final Gson gson = new Gson();
 
     public void writeToJson(Map<String, String> noteData, String fileName) throws IOException {
-        Map<String, Map<String, String>> notes = new HashMap<>(); // Map of notes, where each note has a unique ID
+        Map<String, Map<String, String>> notes = new HashMap<>();
     
         if (new File(fileName).exists()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
                 Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
                 notes = gson.fromJson(reader, type);
             }
@@ -29,7 +30,7 @@ public class NoteHandler {
         notes.put(noteId, noteData);
     
         // Write the updated notes map back to the JSON file
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
             gson.toJson(notes, writer);
             System.out.println("Your note has been saved to " + fileName);
         }
@@ -41,7 +42,7 @@ public class NoteHandler {
             return new ArrayList<>();
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
             Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
             Map<String, Map<String, String>> notesMap = gson.fromJson(reader, type);
 

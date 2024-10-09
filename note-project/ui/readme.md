@@ -6,6 +6,7 @@ The app is designed to allow users to write, save and view notes stored locally 
 
 Tests for the classes in UI is located inside the test folder.
 
+---
 ## Description
 This is a simple notes application where users can input teext into a form and save it. Users acan also view previously saved notes, which are stores in the JSON file. The application consists of a main view for creating new notes and a secondary view for viewing all stored notes.
 
@@ -25,6 +26,7 @@ It reads all notes from the JSON file and updates the UI to show the stored note
 mainview.fxml: Defines the layout for creating and saving a new note.
 allNotes.fxml: Defines the layout for viewing previously saved notes.
 
+---
 ## How to run the app
 
 ```bash

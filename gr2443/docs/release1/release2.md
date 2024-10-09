@@ -25,7 +25,7 @@ We added a persistence module and moved the NoteHandler.java from the core to th
 - The user interface has been updated to allow users to create, view, and manage notes efficiently.
 - New views have been added for switching between different screens (note creation and viewing all saved notes).
 
-###### Release 2 new user interface:
+###### Release 2 new user interface, List view of all notes:
 
 ---
 

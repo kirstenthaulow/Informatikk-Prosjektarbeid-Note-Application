@@ -5,16 +5,29 @@ import com.google.gson.reflect.TypeToken;
 
 import java.io.*;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
+import note.core.Note;
+
 
 public class NoteHandler {
     private final Gson gson = new Gson();
 
+
+    /**
+     * Method for writing notes to Json-file
+     * 
+     * @param noteData
+     * @param fileName
+     * @throws IOException
+     */
     public void writeToJson(Map<String, String> noteData, String fileName) throws IOException {
-        Map<String, Map<String, String>> notes = new HashMap<>(); // Map of notes, where each note has a unique ID
+        Map<String, Map<String, String>> notes = new HashMap<>();
     
         if (new File(fileName).exists()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
                 Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
                 notes = gson.fromJson(reader, type);
             }
@@ -25,31 +38,43 @@ public class NoteHandler {
         notes.put(noteId, noteData);
     
         // Write the updated notes map back to the JSON file
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
             gson.toJson(notes, writer);
             System.out.println("Your note has been saved to " + fileName);
         }
     }
 
-    public String readAllNotesFromJson(String fileName) throws IOException {
+    public List<Note> readAllNotesFromJson(String fileName) throws IOException {
         if (!new File(fileName).exists()) {
-            return "No notes available.";
+            System.out.println("The file does not exist");
+            return new ArrayList<>();
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            Type type = new TypeToken<Map<String, String>>() {}.getType();
-            Map<String, String> notes = gson.fromJson(reader, type);
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
+            Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
+            Map<String, Map<String, String>> notesMap = gson.fromJson(reader, type);
 
-            if (notes == null || notes.isEmpty()) {
-                return "No notes available.";
+            if (notesMap == null || notesMap.isEmpty()) {
+                System.out.println("No notes available");
+                return new ArrayList<>();
             }
 
-            StringBuilder noteContent = new StringBuilder();
-            notes.forEach((key, value) -> noteContent.append(key).append(": ").append(value).append("\n"));
-            return noteContent.toString();
+            List<Note> notes = new ArrayList<>();
+            for (Map<String, String> noteData : notesMap.values()){
+                String timeStampString = noteData.get("timeStamp");
+                String title = noteData.get("title");
+                String content = noteData.get("content");
+
+                LocalDateTime timeStamp = LocalDateTime.parse(timeStampString, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+
+                Note note = new Note(title, content, timeStamp);
+                notes.add(note);
+                }
+
+            return notes;
         } catch (IOException e) {
             System.err.println("An error occurred while reading notes: " + e.getMessage());
-            return "Error reading notes.";
+            return new ArrayList<>();
         }
     }
 }

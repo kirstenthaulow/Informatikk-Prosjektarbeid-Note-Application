@@ -11,7 +11,13 @@ public class Note {
     public Note(String title, String content) {
         this.title = title;
         this.content = content;
-        setTimeStamp();
+        this.timeStamp = LocalDateTime.now();
+    }
+
+    public Note(String title, String content, LocalDateTime timeStamp){
+        this.title = title;
+        this.content = content;
+        this.timeStamp = timeStamp;
     }
 
     /**
@@ -62,8 +68,15 @@ public class Note {
      * Update timestamp
      */
     public void setTimeStamp() {
-        this.timeStamp = timeStamp.now();
+        this.timeStamp = LocalDateTime.now();
     }
+
+    @Override
+    public String toString() {
+        return title + " | " + content + "\n";
+    }
+
+    
 
     
 

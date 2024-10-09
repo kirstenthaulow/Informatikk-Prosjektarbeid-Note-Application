@@ -97,6 +97,8 @@
                 <configuration>
                     <argLine>
                     --add-opens app/app=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                    --add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                    --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED
                     </argLine>
                 </configuration>
 	        </plugin>

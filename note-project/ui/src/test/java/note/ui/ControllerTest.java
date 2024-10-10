@@ -51,10 +51,14 @@ public class ControllerTest extends ApplicationTest {
     private Label savedNoteLabel;
     
     private Button viewNoteButton;
-    private Button editNoteButton;
     private Button newNoteButton;
     private Button searchNoteButton;
     private ListView<String> noteListView;
+
+    private Button writeNewNoteButton;
+    private TextArea viewNoteArea;
+    private Button showAllNotesButton;
+    private Label noteTitleLabel;
     
 
     private NoteHandler notehandler;
@@ -123,14 +127,12 @@ public class ControllerTest extends ApplicationTest {
         newNoteButton = lookup("#newNoteButton").query();
         searchField = lookup("#searchField").query();
         searchNoteButton = lookup("#searchNoteButton").query();
-        editNoteButton = lookup("#editNoteButton").query();
         noteListView = lookup("#noteListView").query();
 
         assertNotNull(viewNoteButton);
         assertNotNull(newNoteButton);
         assertNotNull(searchField);
         assertNotNull(searchNoteButton);
-        assertNotNull(editNoteButton);
         assertNotNull(noteListView);
 
 
@@ -139,9 +141,35 @@ public class ControllerTest extends ApplicationTest {
             assertNotNull(noteListView.getItems());
             
         });
+
+        robot.clickOn(newNoteButton);
+
+       
+            assertNotNull(titleArea);
+            assertNotNull(noteArea);
+            assertNotNull(saveNoteButton);
+            assertNotNull(allNotesButton);
+            assertNotNull(savedNoteLabel);  
+            
+            allNotesButton = lookup("#allNotes").query();
+
+
+            sleep(1000);
+            robot.clickOn(allNotesButton);
+            
+
+
+            
+            
+
+        
+    
     }
 
+
+
     
+
 
 
 }

@@ -112,6 +112,27 @@ public class NoteAppController {
     }
 
     @FXML
+    private void switchToScene3(ActionEvent event) throws Exception {
+        
+        String selectedTitle = noteListView.getSelectionModel().getSelectedItem();
+        if (selectedTitle == null) {
+        
+        savedNoteLabel.setText("No note selected");
+        return;
+    }
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/viewNote.fxml"));
+        Parent sceneRoot = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        Scene scene = new Scene(sceneRoot);
+
+        stage.setScene(scene);
+
+        stage.show();
+    }
+
+    @FXML
     private void showAllNotes() {
         Platform.runLater(() -> {
             try {

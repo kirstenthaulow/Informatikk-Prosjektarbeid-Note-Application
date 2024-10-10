@@ -53,7 +53,7 @@ public class ControllerTest extends ApplicationTest {
     private Button viewNoteButton;
     private Button newNoteButton;
     private Button searchNoteButton;
-    private ListView<String> noteListView;
+    private ListView<Note> noteListView;
 
     private Button writeNewNoteButton;
     private TextArea viewNoteArea;
@@ -150,21 +150,50 @@ public class ControllerTest extends ApplicationTest {
             assertNotNull(saveNoteButton);
             assertNotNull(allNotesButton);
             assertNotNull(savedNoteLabel);  
-            
-            allNotesButton = lookup("#allNotes").query();
-
-
-            sleep(1000);
-            robot.clickOn(allNotesButton);
-            
-
-
-            
-            
-
         
-    
     }
+    
+    /**
+     * The method tests clicking on an element in ListView
+     * and then view note, and switching to scene 3
+     */
+    @Test
+    public void testViewNote() {
+
+        robot.clickOn(allNotesButton);
+    
+        noteListView = lookup("#noteListView").query();
+        viewNoteButton = lookup("#viewNoteButton").query();
+    
+        assertNotNull(noteListView);
+        assertNotNull(viewNoteButton);
+    
+        Platform.runLater(() -> {
+            ObservableList<Note> items = noteListView.getItems();
+            assertFalse(items.isEmpty(), "Note list should not be empty.");
+    
+            int lastIndex = items.size() - 1;
+            noteListView.getSelectionModel().select(lastIndex);
+        });
+    
+        WaitForAsyncUtils.waitForFxEvents();
+    
+        robot.clickOn(viewNoteButton);
+    
+        WaitForAsyncUtils.waitForFxEvents();
+    
+        viewNoteArea = lookup("#viewNoteArea").query();
+        assertNotNull(viewNoteArea);
+    
+        Platform.runLater(() -> {
+            Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
+            assertNotNull(selectedNote);
+            assertEquals(selectedNote.getContent(), viewNoteArea.getText());
+        });
+    }
+    
+
+
 
 
 

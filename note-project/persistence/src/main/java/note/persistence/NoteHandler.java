@@ -77,4 +77,38 @@ public class NoteHandler {
             return new ArrayList<>();
         }
     }
+
+    public boolean deleteNoteFromJson(String timeStamp, String fileName) throws IOException {
+        Map<String, Map<String, String>> notesMap = new HashMap<>();
+        
+        // Les alle notater fra filen
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
+            Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
+            notesMap = gson.fromJson(reader, type);
+        }
+    
+        // Slett notatet basert på tidsstempelet
+        boolean noteDeleted = false;
+        Iterator<Map.Entry<String, Map<String, String>>> iterator = notesMap.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<String, Map<String, String>> entry = iterator.next();
+            if (entry.getValue().get("timeStamp").equals(timeStamp)) {
+                iterator.remove(); // Fjern notatet fra mappen
+                noteDeleted = true;
+                break;
+            }
+        }
+    
+        // Skriv oppdatert map tilbake til filen hvis notatet ble funnet
+        if (noteDeleted) {
+            try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+                gson.toJson(notesMap, writer); // Skriv tilbake den oppdaterte mappen
+                System.out.println("Note slettet fra " + fileName);
+            }
+        }
+    
+        return noteDeleted;
+    }
+    
+    
 }

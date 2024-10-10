@@ -62,10 +62,16 @@ public class NoteHandler {
                 String timeStampString = noteData.get("timeStamp");
                 String title = noteData.get("title");
                 String content = noteData.get("content");
-
+                
                 LocalDateTime timeStamp = LocalDateTime.parse(timeStampString, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
-                Note note = new Note(title, content, timeStamp);
+                Note note = new Note(title, content);
+
+                String noteId = notesMap.keySet().iterator().next();
+
+                note.setId(noteId);
+                note.setTimeStamp(timeStamp);
+
                 notes.add(note);
                 }
 

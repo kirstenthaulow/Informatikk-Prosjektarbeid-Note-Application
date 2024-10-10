@@ -24,4 +24,24 @@ The [NoteList](note-project/core/src/main/java/note/core/NoteList.java) class ma
   
 ## Testing
 
-The module also contains tests for all the classes, located inside the test folder. Including -- and --. //legg til mer her når vi har laget testene. 
+#### NoteListTest
+This test class validates the functionality of the NoteList class, which manages a collection of Note objects. The tests ensure the following:
+
+##### Adding Notes (testAddNote): 
+Verifies that a note can be successfully added to the list, prevents duplicate entries, and throws an exception when attempting to add a null note.
+
+##### Removing Notes (testRemoveNote): 
+Confirms that notes can be removed from the list, and that attempting to remove a non-existent note throws an exception.
+
+##### Filtering Notes (testFilterNotes): 
+Tests the filtering functionality, ensuring that notes containing specific keywords in their content are correctly returned by the filter. It checks various cases with different keywords, including no matches.
+
+#### NoteTest
+This test class focuses on validating the core behavior of individual Note objects. The tests ensure the following:
+
+##### Setting Title (testSetTitle): 
+Ensures that the note's title can be updated and that the new title is correctly set.
+
+##### Setting Content (testSetContent): 
+Confirms that the note's content can be updated and verifies that the new content is saved properly.
+

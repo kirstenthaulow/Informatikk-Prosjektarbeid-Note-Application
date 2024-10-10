@@ -22,9 +22,25 @@ The NoteAppController class manages the app's functionality:
 It can switch between the main note creation view and the view for displaying all saved notes.
 ##### Displaying Notes: 
 It reads all notes from the JSON file and updates the UI to show the stored notes.
+
+##### showSelectedNotes: 
+Displays the content of the selected note. It updates the note title and content fields with the details of the selected note.
+
+##### filterNotes: 
+Filters the notes based on the user’s search input. It searches through all saved notes and adds those containing the search text in the title or content to the ListView. 
+___
 #### FXML Files
 mainview.fxml: Defines the layout for creating and saving a new note.
 allNotes.fxml: Defines the layout for viewing previously saved notes.
+
+## Testing
+
+### AppTest
+This test ensures the main UI components—such as the "Save Note" button, note area, and title field—are correctly loaded and present when the JavaFX application starts.
+
+### ControllerTest
+The ControllerTest class tests key UI functionalities in the JavaFX note-taking app. It verifies that notes can be saved and displayed correctly, ensuring UI components are initialized and functioning as expected. The tests simulate user actions like entering note details, saving notes, and switching between scenes.
+
 
 ---
 ## How to run the app

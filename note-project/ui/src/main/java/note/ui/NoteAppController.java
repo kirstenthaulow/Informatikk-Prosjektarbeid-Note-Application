@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -43,6 +44,9 @@ public class NoteAppController {
 
     @FXML
     private TextField searchField;
+
+    @FXML
+    private Button deleteButton;
 
 
     @FXML
@@ -120,7 +124,7 @@ public class NoteAppController {
     
                 ObservableList<String> noteList = FXCollections.observableArrayList();
                 for (Note note : notes) {
-                    noteList.add(note.getTitle());
+                    noteList.add(note.toString());
                 }
     
                 System.out.println("Notater i liste" + noteList);
@@ -153,5 +157,37 @@ public class NoteAppController {
         System.err.println("An error occurred while reading notes: " + e.getMessage());
     }
 }
+
+@FXML
+private void deleteNote() {
+    String selectedNote = noteListView.getSelectionModel().getSelectedItem();
+
+    if (selectedNote == null) {
+        System.out.println("Ingen notat valgt for sletting");
+        return;
+    }
+
+    // Splitter opp teksten for å få tak i tidsstempelet
+    String[] noteParts = selectedNote.split("\\| ");
+    String timeStamp = noteParts[2]; // Henter ut tidsstempelet
+
+    try {
+        boolean deleted = noteHandler.deleteNoteFromJson(timeStamp, "notes.json");
+
+        if (deleted) {
+            noteListView.getItems().remove(selectedNote); // Fjern notatet fra UI
+            savedNoteLabel.setText("Notat slettet");
+        } else {
+            savedNoteLabel.setText("Notat ikke funnet");
+        }
+
+    } catch (IOException e) {
+        System.out.println("Feil ved sletting av notat: " + e.getMessage());
+    }
+}
+
+
+
+
     
 }

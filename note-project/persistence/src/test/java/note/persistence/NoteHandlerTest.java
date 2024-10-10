@@ -15,48 +15,85 @@ import java.time.format.DateTimeFormatter;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for NoteHandler-class.
+ * The class tests the functionality of writing to and reading from a JSON-file.
+ */
 public class NoteHandlerTest {
 
     private NoteHandler noteHandler;
     private final String testFileName = "testNotes.json";
     private final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    /**
+     * Setting up the test environment
+     */
     @BeforeEach
     public void setUp() {
         noteHandler = new NoteHandler();
     }
 
+
+    /**
+     * Deletes file after each test, so that previous tests don't
+     * interfere with other tests
+     */
     @AfterEach
     public void tearDown() {
-        // Rydde opp etter tester ved å slette testfilen
         File testFile = new File(testFileName);
         if (testFile.exists()) {
             testFile.delete();
         }
     }
 
+    /**
+     * Tests if writeToJson writes all notes correctly to the json-file,
+     * and if the title and content matches what is expected
+     * 
+     * @throws IOException if an IO error happens while writing to file
+     */
     @Test
     public void testWriteToJson() throws IOException {
-        // Arrange
-        String noteId = String.valueOf(System.currentTimeMillis());
-        Map<String, String> noteData = new HashMap<>();
-        noteData.put("title", "Test Note");
-        noteData.put("content", "This is a test note.");
-        noteData.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
 
-        // Act
-        noteHandler.writeToJson(noteData, testFileName, noteId);
+        String noteId1 = String.valueOf(System.currentTimeMillis());
+        Map<String, String> noteData1 = new HashMap<>();
+        noteData1.put("title", "Test Note");
+        noteData1.put("content", "This is a test note.");
+        noteData1.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
 
-        // Assert
+        String noteId2 = String.valueOf(System.currentTimeMillis() + 1);
+        Map<String, String> noteData2 = new HashMap<>();
+        noteData2.put("title", "Test Note2");
+        noteData2.put("content", "This is a test note2.");
+        noteData2.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
+
+        String noteId3 = String.valueOf(System.currentTimeMillis() + 2);
+        Map<String, String> noteData3 = new HashMap<>();
+        noteData3.put("title", "Test Note3");
+        noteData3.put("content", "This is a test note3.");
+        noteData3.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
+
+        noteHandler.writeToJson(noteData1, testFileName, noteId1);
+        noteHandler.writeToJson(noteData2, testFileName, noteId2);
+        noteHandler.writeToJson(noteData3, testFileName, noteId3);
+
         List<Note> notes = noteHandler.readAllNotesFromJson(testFileName);
-        assertEquals(1, notes.size(), "There should be one note in the file");
+        assertEquals(3, notes.size(), "There should be three notes in the file");
         assertEquals("Test Note", notes.get(0).getTitle(), "The title of the note should match");
         assertEquals("This is a test note.", notes.get(0).getContent(), "The content of the note should match");
+
+        assertEquals("Test Note2", notes.get(2).getTitle(), "The title of the note should match");
+        assertEquals("This is a test note3.", notes.get(2).getContent(), "The content of the note should match");
     }
 
+    /**
+     * Tests readAllNotesFromJson to ensure that it reads notes correctly
+     * 
+     * @throws IOException if IO error happens while reading from file
+     */
     @Test
     public void testReadAllNotesFromJson() throws IOException {
-        // Arrange
+
         String noteId1 = String.valueOf(System.currentTimeMillis());
         Map<String, String> noteData1 = new HashMap<>();
         noteData1.put("title", "First Note");
@@ -72,10 +109,8 @@ public class NoteHandlerTest {
         noteHandler.writeToJson(noteData1, testFileName, noteId1);
         noteHandler.writeToJson(noteData2, testFileName, noteId2);
 
-        // Act
         List<Note> notes = noteHandler.readAllNotesFromJson(testFileName);
 
-        // Assert
         assertEquals(2, notes.size(), "There should be two notes in the file");
         assertEquals("First Note", notes.get(0).getTitle(), "The title of the first note should match");
         assertEquals("Second Note", notes.get(1).getTitle(), "The title of the second note should match");

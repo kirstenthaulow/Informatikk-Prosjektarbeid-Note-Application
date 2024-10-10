@@ -26,6 +26,8 @@ We added a persistence module and moved the NoteHandler.java from the core to th
 - New views have been added for switching between different screens (note creation and viewing all saved notes).
 
 ###### Release 2 new user interface, List view of all notes:
+![alt text](<Skjermbilde 2024-10-10 224839.png>)
+![alt text](image-1.png)
 
 ---
 

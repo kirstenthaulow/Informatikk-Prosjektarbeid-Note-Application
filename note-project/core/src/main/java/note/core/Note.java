@@ -8,6 +8,7 @@ public class Note {
     private String title;
     private String content;
     private LocalDateTime timeStamp;
+    private String noteId;
 
     public Note(String title, String content) {
         this.title = title;
@@ -15,10 +16,28 @@ public class Note {
         this.timeStamp = LocalDateTime.now();
     }
 
-    public Note(String title, String content, LocalDateTime timeStamp){
+    public Note(String title, String content, LocalDateTime timeStamp, String noteId){
         this.title = title;
         this.content = content;
         this.timeStamp = timeStamp;
+        this.noteId = noteId;
+    }
+
+    /**
+     * Set note id
+     * 
+     * @param noteId
+     */
+    public void setId(String noteId) {
+        this.noteId = noteId;
+    }
+    
+
+    /** 
+     * @return the note id
+     */
+    public String getId() {
+        return noteId;
     }
 
     /**

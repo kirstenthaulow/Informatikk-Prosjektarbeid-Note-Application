@@ -82,7 +82,7 @@ public class NoteHandlerTest {
         assertEquals("Test Note", notes.get(0).getTitle(), "The title of the note should match");
         assertEquals("This is a test note.", notes.get(0).getContent(), "The content of the note should match");
 
-        assertEquals("Test Note2", notes.get(2).getTitle(), "The title of the note should match");
+        assertEquals("Test Note3", notes.get(2).getTitle(), "The title of the note should match");
         assertEquals("This is a test note3.", notes.get(2).getContent(), "The content of the note should match");
     }
 
@@ -114,5 +114,21 @@ public class NoteHandlerTest {
         assertEquals(2, notes.size(), "There should be two notes in the file");
         assertEquals("First Note", notes.get(0).getTitle(), "The title of the first note should match");
         assertEquals("Second Note", notes.get(1).getTitle(), "The title of the second note should match");
+    }
+
+    /**
+     * Tests the readAllNotesFromJson-method for a non-existent file.
+     * Tests that a non-null list is returned when file does not exist.
+     * 
+     * @throws IOException if an IO error occurs
+     */
+    @Test
+    public void nonExistentFileTest() throws IOException{
+    String nonExistentFileName = "nonExistentNotes.json";
+
+        List<Note> notes = noteHandler.readAllNotesFromJson(nonExistentFileName);
+
+        assertNotNull(notes, "The list of notes should not be null");
+        assertTrue(notes.isEmpty(), "The list of notes should be empty");
     }
 }

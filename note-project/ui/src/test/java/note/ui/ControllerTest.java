@@ -50,7 +50,7 @@ public class ControllerTest extends ApplicationTest {
     private Button allNotesButton;
     private Label savedNoteLabel;
     
-    private Button deleteNoteButton;
+    private Button viewNoteButton;
     private Button editNoteButton;
     private Button newNoteButton;
     private Button searchNoteButton;
@@ -119,14 +119,14 @@ public class ControllerTest extends ApplicationTest {
         // Simulate clicking the switch scene button
         robot.clickOn(allNotesButton);
 
-        deleteNoteButton = lookup("#deleteButton").query();
+        viewNoteButton = lookup("#viewNoteButton").query();
         newNoteButton = lookup("#newNoteButton").query();
         searchField = lookup("#searchField").query();
         searchNoteButton = lookup("#searchNoteButton").query();
         editNoteButton = lookup("#editNoteButton").query();
         noteListView = lookup("#noteListView").query();
 
-        assertNotNull(deleteNoteButton);
+        assertNotNull(viewNoteButton);
         assertNotNull(newNoteButton);
         assertNotNull(searchField);
         assertNotNull(searchNoteButton);

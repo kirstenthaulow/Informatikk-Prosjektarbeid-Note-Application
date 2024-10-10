@@ -10,7 +10,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.NoteAppController">
    <children>
-      <Button fx:id="deleteButton" layoutX="343.0" layoutY="289.0" mnemonicParsing="false" onAction="#saveText" prefWidth="97.5" text="Delete note" />
+      <Button fx:id="deleteButton" layoutX="343.0" layoutY="289.0" mnemonicParsing="false" onAction="#deleteNote" prefWidth="97.5" text="Delete note" />
       <Label layoutX="33.0" layoutY="24.0" text="NOTES">
          <font>
             <Font name="System Bold" size="24.0" />

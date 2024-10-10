@@ -41,6 +41,9 @@ public class NoteAppController {
     @FXML
     private TextField titleArea;
 
+    @FXML
+    private TextField searchField;
+
 
     @FXML
     public void initialize() {

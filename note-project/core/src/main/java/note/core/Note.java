@@ -1,23 +1,40 @@
 package note.core;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Note {
 
     private String title;
     private String content;
     private LocalDateTime timeStamp;
+    private String noteId;
 
-    public Note(String title, String content) {
+    public Note(String title, String content){
         this.title = title;
         this.content = content;
-        this.timeStamp = LocalDateTime.now();
+
+        LocalDateTime time = LocalDateTime.now();
+        this.timeStamp = time;
+
+        this.noteId = String.valueOf(System.currentTimeMillis());
     }
 
-    public Note(String title, String content, LocalDateTime timeStamp){
-        this.title = title;
-        this.content = content;
-        this.timeStamp = timeStamp;
+    /**
+     * Set note id
+     * 
+     * @param noteId
+     */
+    public void setId(String noteId) {
+        this.noteId = noteId;
+    }
+    
+
+    /** 
+     * @return the note id
+     */
+    public String getId() {
+        return noteId;
     }
 
     /**
@@ -35,7 +52,6 @@ public class Note {
      */
     public void setTitle(String title) {
         this.title = title;
-        setTimeStamp();
     }
 
     /**
@@ -53,7 +69,6 @@ public class Note {
      */
     public void setContent(String content) {
         this.content = content;
-        setTimeStamp();
     }
 
     /**
@@ -67,13 +82,13 @@ public class Note {
     /**
      * Update timestamp
      */
-    public void setTimeStamp() {
-        this.timeStamp = LocalDateTime.now();
+    public void setTimeStamp(LocalDateTime timeStamp) {
+        this.timeStamp = timeStamp;
     }
 
     @Override
     public String toString() {
-        return title + " | " + content + "\n";
+        return title + " | " + timeStamp.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n";
     }
 
     

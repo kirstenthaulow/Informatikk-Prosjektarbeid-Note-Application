@@ -129,4 +129,25 @@ public class NoteAppController {
         });
     }
     
+    @FXML
+    private void filterNotes() {
+    String searchText = searchField.getText().toLowerCase(); 
+
+    try {
+        List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
+        ObservableList<String> filteredNotes = FXCollections.observableArrayList();
+
+        for (Note note : notes) {
+            if (note.getTitle().toLowerCase().contains(searchText) || 
+                note.getContent().toLowerCase().contains(searchText)) { 
+ 
+                filteredNotes.add(note.toString());
+            }
+        }
+
+        noteListView.setItems(filteredNotes);
+    } catch (IOException e) {
+        System.err.println("An error occurred while reading notes: " + e.getMessage());
+    }
+}
 }

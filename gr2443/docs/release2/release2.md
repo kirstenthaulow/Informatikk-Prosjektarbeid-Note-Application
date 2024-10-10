@@ -78,9 +78,9 @@ The following tools are used for testing and quality assurance:
 - ##### SpotBugs: 
   To detect potential bugs and code quality issues.
 #### Coverage Report:
-- Core Module: __ coverage
-- Persistence Module: __ coverage
-- UI Module: __ coverage 
+- Core Module: 81% instruction coverage and 100% branch coverage
+- Persistence Module: 89% instruction coverage and 80% branch coverage
+- UI Module: 79% instruction coverage and 30% branch coverage 
 ---
 ### Documentation, Branching and Workflow
 - Documentation has been updated for all

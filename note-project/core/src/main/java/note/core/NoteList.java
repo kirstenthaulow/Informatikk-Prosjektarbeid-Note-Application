@@ -55,5 +55,7 @@ public class NoteList {
                 .filter(note -> note.getContent().toLowerCase().contains(searchTerm.toLowerCase()))
                 .collect(Collectors.toList());
     }
+
+   
     
 }

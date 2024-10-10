@@ -23,7 +23,7 @@ public class NoteHandler {
      * @param fileName
      * @throws IOException
      */
-    public void writeToJson(Map<String, String> noteData, String fileName) throws IOException {
+    public void writeToJson(Map<String, String> noteData, String fileName, String noteId) throws IOException {
         Map<String, Map<String, String>> notes = new HashMap<>();
     
         if (new File(fileName).exists()) {
@@ -32,8 +32,6 @@ public class NoteHandler {
                 notes = gson.fromJson(reader, type);
             }
         }
-    
-        String noteId = String.valueOf(System.currentTimeMillis());
     
         notes.put(noteId, noteData);
     
@@ -64,10 +62,16 @@ public class NoteHandler {
                 String timeStampString = noteData.get("timeStamp");
                 String title = noteData.get("title");
                 String content = noteData.get("content");
-
+                
                 LocalDateTime timeStamp = LocalDateTime.parse(timeStampString, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
-                Note note = new Note(title, content, timeStamp);
+                Note note = new Note(title, content);
+
+                String noteId = notesMap.keySet().iterator().next();
+
+                note.setId(noteId);
+                note.setTimeStamp(timeStamp);
+
                 notes.add(note);
                 }
 

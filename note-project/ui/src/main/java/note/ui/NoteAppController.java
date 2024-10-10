@@ -19,6 +19,7 @@ import note.core.Note;
 
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +34,7 @@ public class NoteAppController {
     private TextArea noteArea; // Knyttet til fx:id i FXML
 
     @FXML
-    private ListView<String> noteListView; // Knyttet til fx:id i FXML
+    private ListView<Note> noteListView; // Knyttet til fx:id i FXML
 
     @FXML
     private Label savedNoteLabel; // Knyttet til fx:id i FXML
@@ -44,10 +45,15 @@ public class NoteAppController {
     @FXML
     private TextField searchField;
 
+    @FXML
+    private Label noteTitleLabel;
+
+    @FXML
+    private TextArea viewNoteArea;
+
 
     @FXML
     public void initialize() {
-        // note = new Note();
         noteHandler = new NoteHandler();
         System.out.println("Controller init");
     }
@@ -56,22 +62,25 @@ public class NoteAppController {
     private void saveText() {
         Map<String, String> noteData = new HashMap<>();
 
-        this.note = new Note(titleArea.getText(), noteArea.getText()); // Create a new Note object
+        // Create a unique ID for the note
+        String noteId = String.valueOf(System.currentTimeMillis());
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        
-        // Format the LocalDateTime
+
+        // Create a new note object
+        this.note = new Note(titleArea.getText(), noteArea.getText());
+
         String formattedDateTime = note.getTimeStamp().format(formatter);
 
-        noteData.put("timeStamp", formattedDateTime); // Store the note content
+        noteData.put("timeStamp", formattedDateTime); // Store the note date
         noteData.put("content", note.getContent()); // Store the note content
-        noteData.put("title", note.getTitle()); // Store the note content
+        noteData.put("title", note.getTitle()); // Store the note title
         
 
         // Save the note to the JSON file and update the display label
         try {
             System.out.println("saveText()-----------------------");
-            noteHandler.writeToJson(noteData, "notes.json");
+            noteHandler.writeToJson(noteData, "notes.json", noteId);
             savedNoteLabel.setText("Your new note is saved");
             System.out.println("Your note has been saved to notes.json");
         } catch (IOException e) {
@@ -113,13 +122,7 @@ public class NoteAppController {
 
     @FXML
     private void switchToScene3(ActionEvent event) throws Exception {
-        
-        String selectedTitle = noteListView.getSelectionModel().getSelectedItem();
-        if (selectedTitle == null) {
-        
-        savedNoteLabel.setText("No note selected");
-        return;
-    }
+        Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/viewNote.fxml"));
         Parent sceneRoot = loader.load();
 
@@ -130,6 +133,9 @@ public class NoteAppController {
         stage.setScene(scene);
 
         stage.show();
+        
+        NoteAppController controller = loader.getController();
+        controller.showSelectedNote(selectedNote);
     }
 
     @FXML
@@ -139,9 +145,10 @@ public class NoteAppController {
                 List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
                 System.out.println("Notes fetched: " + notes);
     
-                ObservableList<String> noteList = FXCollections.observableArrayList();
+                ObservableList<Note> noteList = FXCollections.observableArrayList();
+                
                 for (Note note : notes) {
-                    noteList.add(note.getTitle());
+                    noteList.add(note);
                 }
     
                 System.out.println("Notater i liste" + noteList);
@@ -152,6 +159,19 @@ public class NoteAppController {
             }
         });
     }
+
+    @FXML
+    private void showSelectedNote(Note selectedNote) {
+        Platform.runLater(() -> {
+            if (selectedNote == null) {
+                savedNoteLabel.setText("No note selected");
+                return;
+            }
+
+            noteTitleLabel.setText(selectedNote.getTitle());
+            viewNoteArea.setText(selectedNote.getContent());
+        });
+    }
     
     @FXML
     private void filterNotes() {
@@ -159,13 +179,13 @@ public class NoteAppController {
 
     try {
         List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
-        ObservableList<String> filteredNotes = FXCollections.observableArrayList();
+        ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
 
         for (Note note : notes) {
             if (note.getTitle().toLowerCase().contains(searchText) || 
                 note.getContent().toLowerCase().contains(searchText)) { 
  
-                filteredNotes.add(note.toString());
+                filteredNotes.add(note);
             }
         }
 

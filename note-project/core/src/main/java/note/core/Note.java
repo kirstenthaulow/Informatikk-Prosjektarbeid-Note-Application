@@ -1,6 +1,7 @@
 package note.core;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Note {
 
@@ -73,7 +74,7 @@ public class Note {
 
     @Override
     public String toString() {
-        return title + " | " + content + "\n";
+        return title + " | " + content + " | " + timeStamp.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")) + "\n";
     }
 
     

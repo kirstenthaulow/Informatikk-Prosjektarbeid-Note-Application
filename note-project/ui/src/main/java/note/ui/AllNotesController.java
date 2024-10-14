@@ -13,9 +13,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
@@ -23,7 +21,6 @@ import note.persistence.NoteHandler;
 
 public class AllNotesController {
     
-    private Note note;
     private NoteHandler noteHandler;
 
     @FXML

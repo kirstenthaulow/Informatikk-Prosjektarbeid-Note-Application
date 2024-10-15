@@ -31,7 +31,7 @@ public class MainViewController {
     private TextArea noteArea;
 
     @FXML
-    private Button allNotes;
+    private Button allNotesButton;
 
     @FXML
     private Label savedNoteLabel;

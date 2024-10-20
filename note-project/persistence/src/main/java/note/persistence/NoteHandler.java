@@ -50,7 +50,6 @@ public class NoteHandler {
         for (Note note : notes) {
             if (note.getTitle().equals(newNote.getTitle())) {
                 note.setContent(newNote.getContent());
-                note.setTimeStamp(newNote.getTimeStamp());
                 noteExists = true;
                 break;
             }

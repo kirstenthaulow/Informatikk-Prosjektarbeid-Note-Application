@@ -1,4 +1,5 @@
 module note.core {
-    requires com.google.gson;
+    requires transitive com.google.gson;
     exports note.core;
+    exports note.serializers;
 }

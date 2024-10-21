@@ -1,7 +1,14 @@
 package note.ui;
 
+import java.io.BufferedWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -18,6 +25,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
 import note.persistence.NoteHandler;
+import note.serializers.NoteTypeAdapter;
 
 public class AllNotesController {
     
@@ -100,7 +108,7 @@ public class AllNotesController {
     }
 
 
-        @FXML
+    @FXML
     private void filterNotes() {
     String searchText = searchField.getText().toLowerCase(); 
 
@@ -120,5 +128,42 @@ public class AllNotesController {
     } catch (IOException e) {
         System.err.println("An error occurred while reading notes: " + e.getMessage());
     }
+    }
+
+   @FXML
+    private void deleteNote() {
+    Platform.runLater(() -> {
+        try {
+            Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
+            
+            if (selectedNote == null) {
+                System.out.println("No note selected for deletion");
+                return; 
+            }
+
+            List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
+
+            boolean noteRemoved = notes.removeIf(note -> note.getTitle().equalsIgnoreCase(selectedNote.getTitle()));
+
+            if (noteRemoved) {
+                try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream("notes.json"), StandardCharsets.UTF_8))) {
+                    Gson gson = new GsonBuilder()
+                        .registerTypeAdapter(Note.class, new NoteTypeAdapter())
+                        .create();
+                    gson.toJson(notes, writer);
+                }
+                
+                noteListView.getItems().remove(selectedNote);
+                System.out.println("Note deleted successfully!");
+
+
+            } else {
+                System.out.println("Note not found in the list.");
+            }
+
+        } catch (IOException e) {
+            System.err.println("An error occurred while deleting the note: " + e.getMessage());
+        }
+    });
 }
 }

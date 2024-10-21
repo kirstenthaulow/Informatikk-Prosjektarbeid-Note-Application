@@ -77,35 +77,42 @@ public class AllNotesControllerTest extends ApplicationTest {
         Platform.runLater(() -> noteListView.getItems().clear());
     }
 
- @Test
+    @Test
     public void testShowAllNotes() {
-
-        // Vent til JavaFX har utført endringene i GUI
+        // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
-
-        // Hent elementene fra noteListView etter at showAllNotes har kjørt
-        
-
+    
+        // Clear the note list before adding new notes
+        Platform.runLater(() -> {
+            noteListView.getItems().clear();
+        });
+    
+        // Wait for the clear operation to complete
+        WaitForAsyncUtils.waitForFxEvents();
+    
         // Add notes to the list view for testing
         Platform.runLater(() -> {
             noteListView.getItems().addAll(
-            new Note("Test Note 1", "This is the first test note"),
-            new Note("Test Note 2", "This is the second test note")
+                new Note("Test Note 1", "This is the first test note"),
+                new Note("Test Note 2", "This is the second test note")
             );
         });
-
-        ObservableList<Note> items = noteListView.getItems();
-
+    
+        // Wait for the add operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-        // Sjekk at listen ikke er tom og inneholder riktig antall notater
-        assertNotNull(items);
+    
+        // Get the items from the noteListView
+        ObservableList<Note> items = noteListView.getItems();
+    
+        // Check that the list is not empty and contains the correct number of notes
+        assertNotNull(items, "The note list should not be null");
         assertEquals(2, items.size(), "Should have 2 notes");
-
-        // Verifiser at første notat har korrekt tittel og innhold
+    
+        // Verify that the first note has the correct title and content
         assertEquals("Test Note 1", items.get(0).getTitle());
         assertEquals("This is the first test note", items.get(0).getContent());
-
-        // Verifiser at andre notat har korrekt tittel og innhold
+    
+        // Verify that the second note has the correct title and content
         assertEquals("Test Note 2", items.get(1).getTitle());
         assertEquals("This is the second test note", items.get(1).getContent());
     }

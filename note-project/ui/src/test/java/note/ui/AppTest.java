@@ -16,11 +16,11 @@ public class AppTest extends ApplicationTest {
 
     @Test
     public void testLoginScreenLoaded() {
-        assertThat(lookup("#saveNote").tryQuery()).isPresent();
+        assertThat(lookup("#saveNoteButton").tryQuery()).isPresent();
         assertThat(lookup("#noteArea").tryQuery()).isPresent();
-        assertThat(lookup("#allNotes").tryQuery()).isPresent();
+        assertThat(lookup("#allNotesButton").tryQuery()).isPresent();
         assertThat(lookup("#savedNoteLabel").tryQuery()).isPresent();
-        assertThat(lookup("#titleArea").tryQuery()).isPresent();
+        assertThat(lookup("#titleField").tryQuery()).isPresent();
     }
 
     

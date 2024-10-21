@@ -72,11 +72,6 @@ public class ViewNoteController {
     @FXML
     protected void showSelectedNote(Note selectedNote) {
         Platform.runLater(() -> {
-            if (selectedNote == null) {
-                savedNoteLabel.setText("No note selected");
-                return;
-            }
-
             noteTitleLabel.setText(selectedNote.getTitle());
             viewNoteArea.setText(selectedNote.getContent());
         });

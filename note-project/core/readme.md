@@ -2,6 +2,28 @@
 
 The core module is responsible for the logic of the Noteapp. It contains the [Note.java](note-project/core/src/main/java/note/core/Note.java), which stores a note's title, content, and timestamp. It updates the timestamp whenever the title or content is modified. The module also contains the class [NoteList.java](note-project/core/src/main/java/note/core/NoteList.java), which manages a collection of Note objects. It supports adding, removing, and retrieving notes, while ensuring no duplicates. Additionally, it allows filtering notes by a search term within their content.
 
+## Core Structure
+
+```bash
+src/
+  └── main/
+      └── java/
+          └── note/
+              └── core/
+                  ├── Note.java
+                  ├── NoteList.java
+                  └── serializers/
+                      └── NoteTypeAdapter.java
+                  └── module-info.java
+  └── test/
+      └── java/
+          └── note/
+              └── core/
+                  ├── NoteListTest.java
+                  └── NoteTest.java
+```
+---
+
 ### Note.java
 The [Note](note-project/core/src/main/java/note/core/Note.java) class represents individual notes
 - ##### Title: 
@@ -27,7 +49,9 @@ The [NoteTypeAdaptor](note-project/core/src/main/java/note/serializers/NoteList.
   Converts a Note object into a JSON object. It writes two fields: title and content. 
 - ##### Deserialization
   Reads a JSON object and reconstructs it into a Note object by extracting title and content fields. 
-  
+
+---
+
 ## Testing
 
 ### NoteListTest

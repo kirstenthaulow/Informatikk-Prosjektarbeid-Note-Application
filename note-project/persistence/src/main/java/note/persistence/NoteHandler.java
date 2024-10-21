@@ -102,4 +102,21 @@ public class NoteHandler {
             return new ArrayList<>();
         }
     }
+
+    public void deleteNoteFromJson(String title, String fileName) throws IOException {
+        List<Note> notes = readAllNotesFromJson(fileName);
+        
+        boolean noteRemoved = notes.removeIf(note -> note.getTitle().equalsIgnoreCase(title));
+
+        if (noteRemoved) {
+            try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+                gson.toJson(notes, writer); 
+                System.out.println("Note titled '" + title + "' has been deleted from " + fileName);
+            } catch (Exception e) {
+                System.out.println("Error writing to file: " + e.getMessage());
+            }
+        } else {
+            System.out.println("No note found with the title: " + title);
+        }
+    }
 }

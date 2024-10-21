@@ -22,5 +22,6 @@
       <Button fx:id="searchNoteButton" layoutX="187.0" layoutY="404.0" mnemonicParsing="false" onAction="#filterNotes" text="Search" />
       <Text layoutX="33.0" layoutY="396.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search for notes:" />
       <ListView fx:id="noteListView" layoutX="29.0" layoutY="89.0" prefHeight="218.0" prefWidth="287.0" />
+      <Button id="deleteNoteButton" layoutX="343.0" layoutY="371.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="98.0" text="Delete Note" onAction="#deleteNote" />
    </children>
 </AnchorPane>

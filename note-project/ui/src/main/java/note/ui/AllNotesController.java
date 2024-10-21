@@ -121,4 +121,25 @@ public class AllNotesController {
         System.err.println("An error occurred while reading notes: " + e.getMessage());
     }
 }
+
+
+@FXML
+    private void deleteNote() {
+        Platform.runLater(() -> {
+            try {
+                Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
+                
+                if (selectedNote == null) {
+                    System.out.println("No note selected for deletion");
+                    return;
+                }
+
+                noteHandler.deleteNoteFromJson(selectedNote.getTitle(), "notes.json");
+                noteListView.getItems().remove(selectedNote);
+
+            } catch (IOException e) {
+                System.err.println("An error occurred while deleting the note: " + e.getMessage());
+            }
+        });
+    }
 }

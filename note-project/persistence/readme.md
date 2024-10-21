@@ -2,6 +2,24 @@
 
 The persistance module i responsible for managing the storage and retrieval of notes in JSON format. It contains the [NoteHandler.java](persistance/src/main/java/note/persistance/NoteHandler.java), which handles reading from and writing to JSOn files. This module ensures that notes are persisted between sessions by saving and loading data to and from local files. Notes are now stored as a list of objects, making it easier to manage and retrieve them.
 
+## Persistence Structure
+
+```bash
+src/
+  └── main/
+      └── java/
+          └── note/
+              └── persistence/
+                  ├── NoteHandler.java
+                  └── module-info.java
+  └── test/
+      └── java/
+          └── note/
+              └── persistence/
+                  ├── NoteHandlerTest.java
+```
+---
+
 ### NoteHandler.java
 The [NoteHandler](persistance/src/main/java/note/persistance/NoteHandler.java) class provides functionality for: 
 - ##### Saving notes: ##### 
@@ -15,7 +33,9 @@ The [NoteHandler](persistance/src/main/java/note/persistance/NoteHandler.java) c
 
 - ##### File Handling: #####
   The class manages reading from and writing to the JSON file while handling potential errors like missing files or reading issues. 
-  
+
+---
+
 ### Testing
 The test class [NoteHandlerTest](persistance/src/main/test/note/persistance/NoteHandlerTest.java), focuses on verifying the functionality of the NoteHandler class, which is responsible for reading from and writing to a JSON file. The tests cover the following:
 

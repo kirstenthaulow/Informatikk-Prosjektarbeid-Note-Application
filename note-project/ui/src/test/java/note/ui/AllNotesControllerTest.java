@@ -12,6 +12,10 @@ import org.junit.jupiter.api.Test;
 import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -70,15 +74,24 @@ public class AllNotesControllerTest extends ApplicationTest {
         searchNoteButton = lookup("#searchNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
-    }
+        }
 
-    @AfterEach
-    public void clearNoteList() {
+        @AfterEach
+        public void clearNoteList() {
         Platform.runLater(() -> noteListView.getItems().clear());
-    }
+        WaitForAsyncUtils.waitForFxEvents();
 
-    @Test
-    public void testShowAllNotes() {
+        // Clear the JSON file as well
+        Path jsonFilePath = Paths.get("notes.json");
+        try {
+            Files.write(jsonFilePath, "[]".getBytes());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        }
+
+        @Test
+        public void testShowAllNotes() {
         // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
     
@@ -174,5 +187,22 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertTrue(originalNumberofItems > currentNumberofItems);
     }
 
-    
+    @Test
+    public void testDeleteNoteWithNullSelection() {
+        // Ensure no note is selected
+        Platform.runLater(() -> noteListView.getSelectionModel().clearSelection());
+        WaitForAsyncUtils.waitForFxEvents();
+
+        int listSize = noteListView.getItems().size();
+        // Click on delete note button
+        robot.clickOn(deleteNoteButton);
+
+        // Wait for all JavaFX events to complete
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Verify that no exception is thrown and the list remains unchanged
+        int currentNumberofItems = noteListView.getItems().size();
+        assertEquals(listSize, currentNumberofItems, "The note list should remain unchanged when no note is selected");
+    }
+
 }

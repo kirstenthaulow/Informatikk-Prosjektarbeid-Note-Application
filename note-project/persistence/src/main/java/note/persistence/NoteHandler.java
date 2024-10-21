@@ -1,19 +1,21 @@
 package note.persistence;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.*;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import note.core.Note;
+import note.serializers.NoteTypeAdapter;
 
 
 public class NoteHandler {
-    private final Gson gson = new Gson();
+    private final Gson gson = new GsonBuilder()
+    .registerTypeAdapter(Note.class, new NoteTypeAdapter())
+    .create();
 
 
     /**
@@ -23,24 +25,51 @@ public class NoteHandler {
      * @param fileName
      * @throws IOException
      */
-    public void writeToJson(Map<String, String> noteData, String fileName, String noteId) throws IOException {
-        Map<String, Map<String, String>> notes = new HashMap<>();
+    public void writeToJson(Note newNote, String fileName) throws IOException {
+        List<Note> notes = new ArrayList<>();
     
-        if (new File(fileName).exists()) {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
-                Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
+        // Check if file exists and load existing notes
+        File file = new File(fileName);
+        if (file.exists()) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+                Type type = new TypeToken<List<Note>>() {}.getType();
                 notes = gson.fromJson(reader, type);
+    
+                // Handle case where the file content is null or invalid
+                if (notes == null) {
+                    notes = new ArrayList<>();
+                }
+            } catch (Exception e) {
+                System.out.println("Error reading file: " + e.getMessage());
+                notes = new ArrayList<>(); // Create an empty list if reading failed
             }
         }
     
-        notes.put(noteId, noteData);
+        // Check if a note with the same title already exists and update it
+        boolean noteExists = false;
+        for (Note note : notes) {
+            if (note.getTitle().equals(newNote.getTitle())) {
+                note.setContent(newNote.getContent());
+                noteExists = true;
+                break;
+            }
+        }
     
-        // Write the updated notes map back to the JSON file
+        // If the note does not exist, add it
+        if (!noteExists) {
+            notes.add(newNote);
+        }
+    
+        // Write the updated notes list back to the JSON file
         try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
             gson.toJson(notes, writer);
+            writer.close();
             System.out.println("Your note has been saved to " + fileName);
+        } catch (Exception e) {
+            System.out.println("Error writing to file: " + e.getMessage());
         }
     }
+    
 
     public List<Note> readAllNotesFromJson(String fileName) throws IOException {
         if (!new File(fileName).exists()) {
@@ -49,30 +78,22 @@ public class NoteHandler {
         }
 
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
-            Type type = new TypeToken<Map<String, Map<String, String>>>() {}.getType();
-            Map<String, Map<String, String>> notesMap = gson.fromJson(reader, type);
+            Type type = new TypeToken<List<Note>>() {}.getType();
+            List<Note> notesList = gson.fromJson(reader, type);
 
-            if (notesMap == null || notesMap.isEmpty()) {
+            if (notesList == null || notesList.isEmpty()) {
                 System.out.println("No notes available");
                 return new ArrayList<>();
             }
 
             List<Note> notes = new ArrayList<>();
-            for (Map<String, String> noteData : notesMap.values()){
-                String timeStampString = noteData.get("timeStamp");
-                String title = noteData.get("title");
-                String content = noteData.get("content");
-                
-                LocalDateTime timeStamp = LocalDateTime.parse(timeStampString, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+            for (Note note : notesList){
+                String title = note.getTitle();
+                String content = note.getContent();
 
-                Note note = new Note(title, content);
+                Note newNote = new Note(title, content);
 
-                String noteId = notesMap.keySet().iterator().next();
-
-                note.setId(noteId);
-                note.setTimeStamp(timeStamp);
-
-                notes.add(note);
+                notes.add(newNote);
                 }
 
             return notes;

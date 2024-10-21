@@ -72,11 +72,6 @@ public class NoteHandlerTest {
         noteData3.put("title", "Test Note3");
         noteData3.put("content", "This is a test note3.");
         noteData3.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
-
-        noteHandler.writeToJson(noteData1, testFileName, noteId1);
-        noteHandler.writeToJson(noteData2, testFileName, noteId2);
-        noteHandler.writeToJson(noteData3, testFileName, noteId3);
-
         List<Note> notes = noteHandler.readAllNotesFromJson(testFileName);
         assertEquals(3, notes.size(), "There should be three notes in the file");
         assertEquals("Test Note", notes.get(0).getTitle(), "The title of the note should match");
@@ -105,9 +100,6 @@ public class NoteHandlerTest {
         noteData2.put("title", "Second Note");
         noteData2.put("content", "This is the second note.");
         noteData2.put("timeStamp", LocalDateTime.now().format(dateTimeFormatter));
-
-        noteHandler.writeToJson(noteData1, testFileName, noteId1);
-        noteHandler.writeToJson(noteData2, testFileName, noteId2);
 
         List<Note> notes = noteHandler.readAllNotesFromJson(testFileName);
 

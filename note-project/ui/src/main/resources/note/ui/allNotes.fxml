@@ -18,10 +18,10 @@
       </Label>
       <Button fx:id="newNoteButton" layoutX="343.0" layoutY="330.0" mnemonicParsing="false" onAction="#switchToMainView" text="Write new note" />
       <Label layoutX="33.0" layoutY="59.0" text="Showing all notes:" />
-      <TextField fx:id="searchField" layoutX="30.0" layoutY="404.0" onKeyReleased="#filterNotes"/>
-      <Button fx:id="searchNoteButton" layoutX="187.0" layoutY="404.0" mnemonicParsing="false" text="Search" onAction="#filterNotes" />
+      <TextField fx:id="searchField" layoutX="30.0" layoutY="404.0" onKeyReleased="#filterNotes" />
+      <Button fx:id="searchNoteButton" layoutX="187.0" layoutY="404.0" mnemonicParsing="false" onAction="#filterNotes" text="Search" />
       <Text layoutX="33.0" layoutY="396.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search for notes:" />
-      <!-- <Button fx:id="editNoteButton" layoutX="343.0" layoutY="249.0" mnemonicParsing="false" onAction="#saveText" prefWidth="97.5" text="Edit note" setVisibility="false" /> -->
       <ListView fx:id="noteListView" layoutX="29.0" layoutY="89.0" prefHeight="218.0" prefWidth="287.0" />
+      <!-- <Button fx:id="editNoteButton" layoutX="343.0" layoutY="392.0" mnemonicParsing="false" onAction="#switchToViewNote" prefWidth="97.5" text="Edit note" /> -->
    </children>
 </AnchorPane>

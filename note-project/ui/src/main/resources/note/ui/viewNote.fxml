@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="viewNotePane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.ViewNoteController">
+<AnchorPane fx:id="viewNoteRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.ViewNoteController">
    <children>
       <Button fx:id="writeNewNoteButton" layoutX="145.0" layoutY="391.0" mnemonicParsing="false" onAction="#switchToMainView" text="Write new note" />
       <Label layoutX="33.0" layoutY="24.0" text="View note">

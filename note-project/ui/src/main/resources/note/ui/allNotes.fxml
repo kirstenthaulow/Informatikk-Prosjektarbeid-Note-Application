@@ -8,7 +8,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.AllNotesController">
+<AnchorPane fx:id="allNotesRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.AllNotesController">
    <children>
       <Button fx:id="viewNoteButton" layoutX="343.0" layoutY="289.0" mnemonicParsing="false" onAction="#switchToViewNote" prefWidth="97.5" text="View note" />
       <Label layoutX="33.0" layoutY="24.0" text="NOTES">
@@ -22,6 +22,6 @@
       <Button fx:id="searchNoteButton" layoutX="187.0" layoutY="404.0" mnemonicParsing="false" onAction="#filterNotes" text="Search" />
       <Text layoutX="33.0" layoutY="396.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search for notes:" />
       <ListView fx:id="noteListView" layoutX="29.0" layoutY="89.0" prefHeight="218.0" prefWidth="287.0" />
-      <Button id="deleteNoteButton" layoutX="343.0" layoutY="371.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="98.0" text="Delete Note" onAction="#deleteNote" />
+      <Button fx:id="deleteNoteButton" layoutX="343.0" layoutY="371.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="98.0" text="Delete Note" onAction="#deleteNote" />
    </children>
 </AnchorPane>

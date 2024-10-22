@@ -57,11 +57,17 @@ public class AllNotesController {
         stage.setScene(scene);
 
         stage.show();
-    }
+        }
 
-    @FXML
-    private void switchToViewNote(ActionEvent event) throws Exception {
+        @FXML
+        private void switchToViewNote(ActionEvent event) throws Exception {
         Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
+        
+        if (selectedNote == null) {
+            System.out.println("No note selected to view");
+            return;
+        }
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/viewNote.fxml"));
         Parent sceneRoot = loader.load();
 
@@ -75,10 +81,10 @@ public class AllNotesController {
         
         ViewNoteController controller = loader.getController();
         controller.showSelectedNote(selectedNote);
-    }
+        }
 
-    @FXML
-    protected void showAllNotes() {
+        @FXML
+        protected void showAllNotes() {
         Platform.runLater(() -> {
             try {
                 List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");

@@ -42,7 +42,6 @@ public class AllNotesControllerTest extends ApplicationTest {
     private Button viewNoteButton;
     private Button newNoteButton;
     private TextField searchField;
-    private Button searchNoteButton;
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
 
@@ -71,38 +70,37 @@ public class AllNotesControllerTest extends ApplicationTest {
         viewNoteButton = lookup("#viewNoteButton").query();
         newNoteButton = lookup("#newNoteButton").query();
         searchField = lookup("#searchField").query();
-        searchNoteButton = lookup("#searchNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
-        }
+    }
 
-        @AfterEach
-        public void clearNoteList() {
-        Platform.runLater(() -> noteListView.getItems().clear());
+    @AfterEach
+    public void clearNoteList() {
+    Platform.runLater(() -> noteListView.getItems().clear());
+    WaitForAsyncUtils.waitForFxEvents();
+
+    // Clear the JSON file as well
+    Path jsonFilePath = Paths.get("notes.json");
+    try {
+        Files.write(jsonFilePath, "[]".getBytes());
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+
+    @Test
+    public void testShowAllNotes() {
+    // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
 
-        // Clear the JSON file as well
-        Path jsonFilePath = Paths.get("notes.json");
-        try {
-            Files.write(jsonFilePath, "[]".getBytes());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        }
-
-        @Test
-        public void testShowAllNotes() {
-        // Ensure the JavaFX application thread has completed any pending tasks
-        WaitForAsyncUtils.waitForFxEvents();
-    
         // Clear the note list before adding new notes
         Platform.runLater(() -> {
             noteListView.getItems().clear();
         });
-    
+
         // Wait for the clear operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Add notes to the list view for testing
         Platform.runLater(() -> {
             noteListView.getItems().addAll(
@@ -110,24 +108,92 @@ public class AllNotesControllerTest extends ApplicationTest {
                 new Note("Test Note 2", "This is the second test note")
             );
         });
-    
+
         // Wait for the add operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Get the items from the noteListView
         ObservableList<Note> items = noteListView.getItems();
-    
+
         // Check that the list is not empty and contains the correct number of notes
         assertNotNull(items, "The note list should not be null");
         assertEquals(2, items.size(), "Should have 2 notes");
-    
+
         // Verify that the first note has the correct title and content
         assertEquals("Test Note 1", items.get(0).getTitle());
         assertEquals("This is the first test note", items.get(0).getContent());
-    
+
         // Verify that the second note has the correct title and content
         assertEquals("Test Note 2", items.get(1).getTitle());
         assertEquals("This is the second test note", items.get(1).getContent());
+        AllNotesController controller = loader.getController();
+        controller.filterNotes();
+    }
+    @Test
+    public void testFilterNotes() {
+        Platform.runLater(() -> {
+            // Add notes to the list view
+            noteListView.getItems().add(new Note("Team meeting", "Meeting with team members"));
+            noteListView.getItems().add(new Note("Project plan", "Draft project outline"));
+            noteListView.getItems().add(new Note("Filter Notes", "gr2443"));
+    
+            System.out.println("______________________________________________");
+            System.out.println("Before filtering: " + noteListView.getItems());
+        });
+    
+        // Wait for JavaFX thread to complete its tasks
+        WaitForAsyncUtils.waitForFxEvents();
+    
+        Platform.runLater(() -> {
+            // Write specific text to filter single note
+            searchField.setText("gr2443");
+            // Explicitly call the filterNotes method
+            AllNotesController controller = loader.getController();
+            controller.filterNotes();
+    
+            // Print the list view contents after filtering
+            System.out.println("After filtering: " + noteListView.getItems());
+            System.out.println("______________________________________________");
+        });
+    
+        // Wait for JavaFX thread to complete its tasks
+        WaitForAsyncUtils.waitForFxEvents();
+    
+        Platform.runLater(() -> {
+            // Verify that the filtered list contains the correct number of notes
+            assertEquals(1, noteListView.getItems().size());
+        });
+    
+        // Ensure all UI operations are completed
+        WaitForAsyncUtils.waitForFxEvents();
+        // Add a note to the list view
+        // Platform.runLater(() -> {
+        //     Note filterNote = new Note("Filter Notes", "gr2443");
+        //     // Add a note to the list view
+        //     noteListView.getItems().add(filterNote);
+        // });
+
+        // System.out.println("______________________________________________");
+        // System.out.println(noteListView.getItems());
+        // WaitForAsyncUtils.waitForFxEvents();
+
+        // robot.clickOn(searchField);
+        // robot.write("gr2443");
+        // // Click on the search field and write specific text to filter single note
+        // Platform.runLater(() -> {
+        //     robot.clickOn(searchField);
+        //     robot.write("gr2443");
+        //     WaitForAsyncUtils.waitForFxEvents();
+        // });
+
+        // System.out.println(noteListView.getItems());
+        // System.out.println("______________________________________________");
+        // WaitForAsyncUtils.waitForFxEvents();
+        
+        // // Verify that the filtered list contains the correct number of notes
+        // Platform.runLater(() -> {
+        //     assertEquals(1, noteListView.getItems().size());
+        // });
     }
 
     @Test
@@ -204,5 +270,4 @@ public class AllNotesControllerTest extends ApplicationTest {
         int currentNumberofItems = noteListView.getItems().size();
         assertEquals(listSize, currentNumberofItems, "The note list should remain unchanged when no note is selected");
     }
-
 }

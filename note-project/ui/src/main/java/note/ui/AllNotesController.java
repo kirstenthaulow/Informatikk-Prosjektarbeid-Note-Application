@@ -59,8 +59,8 @@ public class AllNotesController {
         stage.show();
         }
 
-        @FXML
-        private void switchToViewNote(ActionEvent event) throws Exception {
+    @FXML
+    private void switchToViewNote(ActionEvent event) throws Exception {
         Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
         
         if (selectedNote == null) {
@@ -81,10 +81,10 @@ public class AllNotesController {
         
         ViewNoteController controller = loader.getController();
         controller.showSelectedNote(selectedNote);
-        }
+    }
 
-        @FXML
-        protected void showAllNotes() {
+    @FXML
+    protected void showAllNotes() {
         Platform.runLater(() -> {
             try {
                 List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
@@ -106,30 +106,30 @@ public class AllNotesController {
     }
 
 
-        @FXML
-    private void filterNotes() {
-    String searchText = searchField.getText().toLowerCase(); 
+    @FXML
+    public void filterNotes() {
+        String searchText = searchField.getText().toLowerCase(); 
 
-    try {
-        List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
-        ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
+        try {
+            List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
+            ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
 
-        for (Note note : notes) {
-            if (note.getTitle().toLowerCase().contains(searchText) || 
-                note.getContent().toLowerCase().contains(searchText)) { 
- 
-                filteredNotes.add(note);
+            for (Note note : notes) {
+                if (note.getTitle().toLowerCase().contains(searchText) || 
+                    note.getContent().toLowerCase().contains(searchText)) { 
+    
+                    filteredNotes.add(note);
+                }
             }
+
+            noteListView.setItems(filteredNotes);
+        } catch (IOException e) {
+            System.err.println("An error occurred while reading notes: " + e.getMessage());
         }
-
-        noteListView.setItems(filteredNotes);
-    } catch (IOException e) {
-        System.err.println("An error occurred while reading notes: " + e.getMessage());
     }
-}
 
 
-@FXML
+    @FXML
     private void deleteNote() {
         Platform.runLater(() -> {
             try {

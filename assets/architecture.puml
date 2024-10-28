@@ -1,31 +1,45 @@
-@startuml 
+@startuml
 
-note-project
-title "Note-project project structure" 
-
-[Core Module] -down-> [Ui Module] : Depends
-[Core Module] -down-> [Persistence Module] : Depends
-[Persistence Module] -down-> [Ui Module] : Depends
-
-
-package note.core {
-    card "Class Note"
-    card "Class NoteList"   
+component "Core Layer" as core {
+  package note.core
 }
 
-package note.persistence {
-    card "Class NoteHandler"
-    file "notes.json file"  
+component "Persistence Layer" as persistence {
+  package note.persistence
 }
 
-package note.ui {
-    card "Class App"
-    card "Class NoteAppController"
+core ..> persistence : "Uses"
+
+component "Gson Library" as gson {
 }
 
+persistence ..> gson : "Uses"
 
-[Ui Module] -right- note.ui
-[Persistence Module] -right- note.persistence
-[Core Module] -right- note.core
+component "UI Layer" as fxui {
+  package note.ui
+}
+
+fxui ..> core : "Uses"
+fxui ..> persistence : "Uses"
+
+component "JavaFX" as javafx {
+  component "FXML" as fxml {
+  }
+}
+
+fxui ..> javafx : "Depends on"
+fxui ..> fxml : "Depends on"
+
+component "REST API Layer" as restapi {
+  package note.restapi
+}
+
+restapi ..> core : "Uses"
+restapi ..> persistence : "Uses"
+
+component "JAX-RS Library" as jaxrs {
+}
+
+restapi ..> jaxrs : "Depends on"
 
 @enduml

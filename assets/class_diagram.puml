@@ -1,0 +1,44 @@
+@startuml
+package "UI Layer" {
+  class App
+  class AllNotesController
+  class MainViewController
+  class ViewNoteController
+}
+
+package "Core Layer" {
+  class Note {
+    +String title
+    +String content
+    +Date timestamp
+  }
+  class NoteList {
+    +List<Note> notes
+    +addNote()
+    +removeNote()
+    +getNotes()
+  }
+}
+
+package "Persistence Layer" {
+  class NoteHandler {
+    +loadNotes()
+    +saveNotes()
+  }
+}
+
+package "REST API" {
+  ' No classes defined yet
+}
+
+App --> MainViewController
+MainViewController --> AllNotesController
+MainViewController --> ViewNoteController
+AllNotesController --> NoteList
+ViewNoteController --> Note
+
+NoteList --> Note
+NoteList --> NoteHandler
+NoteHandler --> Note
+
+@enduml

@@ -1,62 +1,69 @@
 package note.core;
 
+/**
+ * Represents a note with a title and content.
+ */
 public class Note {
 
     private String title;
     private String content;
 
-    public Note(String title, String content){
+    /**
+     * Constructs a new Note with the specified title and content.
+     *
+     * @param title   the title of the note
+     * @param content the content of the note
+     */
+    public Note(String title, String content) {
         this.title = title;
         this.content = content;
     }
 
     /**
-     * 
-     * @return title of note
+     * Returns the title of the note.
+     *
+     * @return the title of the note
      */
     public String getTitle() {
         return title;
     }
 
     /**
-     * Set title of note and update timestamp
-     * 
-     * @param title
+     * Sets the title of the note.
+     *
+     * @param title the new title of the note
      */
     public void setTitle(String title) {
         this.title = title;
     }
 
     /**
-     * 
-     * @return content of note
+     * Returns the content of the note.
+     *
+     * @return the content of the note
      */
     public String getContent() {
         return content;
     }
 
     /**
-     * Set content of note and update timestamp
-     * 
-     * @param content
+     * Sets the content of the note.
+     *
+     * @param content the new content of the note
      */
     public void setContent(String content) {
         this.content = content;
     }
 
+    /**
+     * Returns a string representation of the note.
+     * The string consists of the title followed by a newline character.
+     *
+     * @return a string representation of the note
+     */
     @Override
     public String toString() {
         return title + "\n";
     }
 
-    
-
-    
-
-    
-
-
-
-    
-    
 }

@@ -110,7 +110,7 @@ public class NoteHandler {
                 notes.add(newNote);
                 }
 
-            return notes;
+            return new ArrayList<>(notes);
         } catch (IOException e) {
             System.err.println("An error occurred while reading notes: " + e.getMessage());
             return new ArrayList<>();

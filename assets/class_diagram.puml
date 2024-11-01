@@ -1,44 +1,108 @@
 @startuml
-package "UI Layer" {
-  class App
-  class AllNotesController
-  class MainViewController
-  class ViewNoteController
-}
 
 package "Core Layer" {
   class Note {
-    +String title
-    +String content
-    +Date timestamp
+    - String title
+    - String content
+    + getTitle()
+    + setTitle()
+    + getContent()
+    + setContent()
+    + toString()
   }
+  
   class NoteList {
-    +List<Note> notes
-    +addNote()
-    +removeNote()
-    +getNotes()
+    - List noteList
+    + addNote()
+    + removeNote()
+    + getNoteList()
+    + filterNotes()
   }
 }
 
 package "Persistence Layer" {
   class NoteHandler {
-    +loadNotes()
-    +saveNotes()
+    - Gson gson
+    + writeToJson()
+    +readAllNotesFromJson()
+    + deleteNoteFromJson()
   }
 }
 
-package "REST API" {
-  ' No classes defined yet
+package "UI Layer" {
+  class App {
+    + start()
+    + main()
+  }
+  class AllNotesController {
+    - NoteHandler noteHandler
+    - Button viewNoteButton
+    - Button newNoteButton
+    - TextField searchField
+    - Button searchNoteButton
+    - ListView noteListView
+    + initialize()
+    + switchToMainView()
+    + switchToViewNote()
+    + showAllNotes()
+    + filterNotes()
+    + deleteNote()
+    
+  }
+  class MainViewController {
+    - Note note
+    - NoteHandler noteHandler
+    - Button saveNoteButton
+    - TextArea noteArea
+    - Button allNotesButton
+    - Label savedNoteLabel
+    - TextField titleField
+    + initialize()
+    + saveText()
+    + switchToAllNotes()
+    
+  }
+  class ViewNoteController {
+    - TextArea viewNoteArea
+    - Button showAllNotesButton
+    - Label savedNoteLabel
+    - Label noteTitleLabel
+    + switchToMainView()
+    + switchToAllNotes()
+    + showSelectedNote()
+    + editText()
+    
+  }
+}
+
+package "REST API Layer" {
+  class NoteController{
+    - NoteRepository noteRepository
+    + getAllNotes()
+    + getNoteByTitle()
+    + createNote()
+    + updateNote
+    + deleteNoteByTitle()
+  }
+
+  class NoteRepository{
+    + findByTitleIgnoreCase()
+  }
+  
+  class RestServerApplication {
+    + corsConfigurer()
+    + addCorsMappings()
+  }
 }
 
 App --> MainViewController
 MainViewController --> AllNotesController
-MainViewController --> ViewNoteController
+AllNotesController --> ViewNoteController
 AllNotesController --> NoteList
 ViewNoteController --> Note
-
-NoteList --> Note
 NoteList --> NoteHandler
 NoteHandler --> Note
+NoteController --> NoteList
+RestServerApplication --> NoteController
 
 @enduml

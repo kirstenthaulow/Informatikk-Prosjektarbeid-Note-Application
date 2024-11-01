@@ -3,8 +3,9 @@
     "java.compile.nullAnalysis.mode": "automatic",
     "conventionalCommits.scopes": [
         "persistence",
-        "Core",
+        "core",
         "ui",
-        "Test"
+        "test",
+        "rest"
     ]
 }

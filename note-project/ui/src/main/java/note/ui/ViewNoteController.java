@@ -125,10 +125,8 @@ public class ViewNoteController {
 
         // Save the note to the JSON file and update the display label
         try {
-            System.out.println("editText()-----------------------");
             noteHandler.writeToJson(note, "notes.json");
             savedNoteLabel.setText("Your edit is saved");
-            System.out.println("Your note has been saved to notes.json");
         } catch (IOException e) {
             System.err.println("An error occurred while saving note: " + e.getMessage());
         }

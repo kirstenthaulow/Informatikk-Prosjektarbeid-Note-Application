@@ -12,18 +12,25 @@ import note.core.Note;
 import note.serializers.NoteTypeAdapter;
 
 
+
+/**
+ * The NoteHandler class provides methods to handle notes stored in a JSON file.
+ * It allows writing, reading, and deleting notes.
+*/
 public class NoteHandler {
     private final Gson gson = new GsonBuilder()
     .registerTypeAdapter(Note.class, new NoteTypeAdapter())
     .create();
 
 
+
     /**
-     * Method for writing notes to Json-file
-     * 
-     * @param noteData
-     * @param fileName
-     * @throws IOException
+     * Writes a new note to a JSON file. If the file already exists, it loads the existing notes,
+     * updates the note if it already exists, or adds the new note if it does not exist.
+     *
+     * @param newNote  the new note to be written to the JSON file
+     * @param fileName the name of the JSON file to write to
+     * @throws IOException if an I/O error occurs
      */
     public void writeToJson(Note newNote, String fileName) throws IOException {
         List<Note> notes = new ArrayList<>();
@@ -71,6 +78,13 @@ public class NoteHandler {
     }
     
 
+    /**
+     * Reads all notes from a JSON file and returns them as a list of Note objects.
+     *
+     * @param fileName the name of the JSON file to read from
+     * @return a list of Note objects read from the JSON file, or an empty list if the file does not exist or contains no notes
+     * @throws IOException if an I/O error occurs while reading the file
+     */
     public List<Note> readAllNotesFromJson(String fileName) throws IOException {
         if (!new File(fileName).exists()) {
             System.out.println("The file does not exist");
@@ -103,6 +117,13 @@ public class NoteHandler {
         }
     }
 
+    /**
+     * Deletes a note with the specified title from the JSON file.
+     *
+     * @param title    the title of the note to be deleted
+     * @param fileName the name of the JSON file from which the note will be deleted
+     * @throws IOException if an I/O error occurs while reading or writing the file
+     */
     public void deleteNoteFromJson(String title, String fileName) throws IOException {
         List<Note> notes = readAllNotesFromJson(fileName);
         

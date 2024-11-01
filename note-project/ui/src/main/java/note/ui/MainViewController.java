@@ -52,13 +52,10 @@ public class MainViewController {
     private void saveText() {
         // Create a new note object
         this.note = new Note(titleField.getText(), noteArea.getText());
-
         // Save the note to the JSON file and update the display label
         try {
-            System.out.println("saveText()-----------------------");
             noteHandler.writeToJson(note, "notes.json");
             savedNoteLabel.setText("Your new note is saved");
-            System.out.println("Your note has been saved to notes.json");
         } catch (IOException e) {
             System.err.println("An error occurred while saving note: " + e.getMessage());
         }

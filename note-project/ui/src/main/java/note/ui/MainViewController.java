@@ -1,9 +1,6 @@
 package note.ui;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,11 +18,12 @@ import note.persistence.NoteHandler;
 
 /**
  * The MainViewController class is responsible for handling user interactions
- * with the main view of the note application. It manages the creation and saving
+ * with the main view of the note application. It manages the creation and
+ * saving
  * of notes, as well as switching to the "All Notes" view.
  */
 public class MainViewController {
-    
+
     private Note note;
     private NoteHandler noteHandler;
 
@@ -44,9 +42,6 @@ public class MainViewController {
     @FXML
     private TextField titleField;
 
-
-
-
     /**
      * Initializes the controller class. This method is automatically called
      * after the FXML file has been loaded. It sets up the NoteHandler and
@@ -61,10 +56,13 @@ public class MainViewController {
 
     /**
      * Saves the text from the title field and note area into a new note object.
-     * The note is then written to a JSON file and a confirmation message is displayed.
-     * If an error occurs during the save process, an error message is printed to the console.
+     * The note is then written to a JSON file and a confirmation message is
+     * displayed.
+     * If an error occurs during the save process, an error message is printed to
+     * the console.
      *
-     * @throws IOException if an error occurs while writing the note to the JSON file.
+     * @throws IOException if an error occurs while writing the note to the JSON
+     *                     file.
      */
     @FXML
     private void saveText() {
@@ -86,7 +84,8 @@ public class MainViewController {
      * for the new scene and calls the method to display all notes.
      *
      * @param event The action event triggered by the user.
-     * @throws Exception If there is an error during loading the FXML file or setting the scene.
+     * @throws Exception If there is an error during loading the FXML file or
+     *                   setting the scene.
      */
     @FXML
     private void switchToAllNotes(ActionEvent event) throws Exception {
@@ -107,5 +106,3 @@ public class MainViewController {
     }
 
 }
-
-

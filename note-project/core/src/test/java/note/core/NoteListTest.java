@@ -1,13 +1,8 @@
 package note.core;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,8 +28,9 @@ public class NoteListTest {
 
     /**
      * Tests the addNote method of the NoteList class.
-     * Ensures that a note can be added to the list, 
-     * and that adding a null note or a duplicate note throws an IllegalArgumentException.
+     * Ensures that a note can be added to the list,
+     * and that adding a null note or a duplicate note throws an
+     * IllegalArgumentException.
      */
     @Test
     public void testAddNote() {
@@ -48,7 +44,8 @@ public class NoteListTest {
     /**
      * Tests the removeNote method of the NoteList class.
      * Ensures that a note can be removed from the list,
-     * and that removing a note that is not in the list throws an IllegalArgumentException.
+     * and that removing a note that is not in the list throws an
+     * IllegalArgumentException.
      */
     @Test
     public void testRemoveNote() {

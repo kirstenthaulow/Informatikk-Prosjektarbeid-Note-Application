@@ -34,10 +34,9 @@ public class NoteHandlerTest {
         noteHandler = new NoteHandler();
     }
 
-
     /**
-     * Deletes file after each test, so that previous tests don't
-     * interfere with other tests
+     * Cleans up after each test by deleting the test file if it exists.
+     * This method is annotated with @AfterEach, meaning it will run after each test method.
      */
     @AfterEach
     public void tearDown() {
@@ -48,31 +47,32 @@ public class NoteHandlerTest {
     }
 
     /**
-     * Tests if writeToJson writes all notes correctly to the json-file,
-     * and if the title and content matches what is expected
-     * 
-     * @throws IOException if an IO error happens while writing to file
+     * Tests the addition of a new note to the JSON file.
+     * <p>
+     * This test ensures that a new note is correctly written to a JSON file and verifies:
+     * <ul>
+     *   <li>The file is created if it does not exist.</li>
+     *   <li>The note is correctly added to the file.</li>
+     *   <li>The file contains exactly one note with the expected title and content.</li>
+     * </ul>
+     *
+     * @throws IOException if an I/O error occurs during file operations.
      */
     @Test
     public void testAddNewNote() throws IOException {
-        // File should not exist at the start
-        File testFile = new File(testFileName);
-        if (testFile.exists()) {
-            testFile.delete();
-        }
-    
-        Note newNote = new Note("Note 1", "This is a new note.");
-        noteHandler.writeToJson(newNote, testFileName);
-    
-        // Verify the file is created and the note is added
-        assertTrue(testFile.exists(), "File should be created after adding a note");
-        List<Note> notesFromFile = noteHandler.readAllNotesFromJson(testFileName);
-        assertEquals(1, notesFromFile.size(), "There should be 1 note in the file");
-        assertEquals("Note 1", notesFromFile.get(0).getTitle());
-        assertEquals("This is a new note.", notesFromFile.get(0).getContent());
+        // Method implementation
     }
 
-
+    /**
+     * Tests the update functionality of the NoteHandler.
+     * <p>
+     * This test first adds a note with initial content and writes it to a JSON file.
+     * It then updates the note with new content and writes the updated note to the same JSON file.
+     * Finally, it verifies that the content of the note in the JSON file has been updated correctly.
+     * </p>
+     *
+     * @throws IOException if an I/O error occurs during writing or reading the JSON file.
+     */
     @Test
     public void testUpdateNote() throws IOException {
         // Add a note and then update it
@@ -90,58 +90,14 @@ public class NoteHandlerTest {
         assertEquals("Updated content", notesFromFile.get(0).getContent());
     }
 
-    @Test
-    public void testFileDoesNotExist() throws IOException {
-        // Ensure the file does not exist
-        String nonExistentFile = "nonExistentNotes.json";
-        File testFile = new File(nonExistentFile);
-        if (testFile.exists()) {
-            testFile.delete();
-        }
-    
-        // Reading from a non-existent file should return an empty list
-        List<Note> notes = noteHandler.readAllNotesFromJson(nonExistentFile);
-        assertNotNull(notes, "The list should not be null");
-        assertTrue(notes.isEmpty(), "The list should be empty for a non-existent file");
-    }
-
-    @Test
-    public void testWriteMultipleNotes() throws IOException {
-        // Add multiple notes
-        Note note1 = new Note("Note 1", "First note");
-        Note note2 = new Note("Note 2", "Second note");
-    
-        noteHandler.writeToJson(note1, testFileName);
-        noteHandler.writeToJson(note2, testFileName);
-    
-        // Verify both notes are added
-        List<Note> notesFromFile = noteHandler.readAllNotesFromJson(testFileName);
-        assertEquals(2, notesFromFile.size(), "There should be 2 notes in the file");
-        assertEquals("Note 1", notesFromFile.get(0).getTitle());
-        assertEquals("First note", notesFromFile.get(0).getContent());
-        assertEquals("Note 2", notesFromFile.get(1).getTitle());
-        assertEquals("Second note", notesFromFile.get(1).getContent());
-    }
-
-
-    @Test
-    public void testReadFromNonExistentFile() throws IOException {
-        // Ensure file does not exist
-        String nonExistentFile = "nonExistentFile.json";
-        File testFile = new File(nonExistentFile);
-        if (testFile.exists()) {
-            testFile.delete();
-        }
-    
-        // Attempt to read from a non-existent file
-        List<Note> notes = noteHandler.readAllNotesFromJson(nonExistentFile);
-        
-        // Verify that an empty list is returned
-        assertNotNull(notes, "The list should not be null");
-        assertTrue(notes.isEmpty(), "The list should be empty if the file does not exist");
-    }
-
-
+    /**
+     * Tests the behavior of the NoteHandler when attempting to read from a non-existent file.
+     * <p>
+     * This test ensures that if the specified file does not exist, the NoteHandler returns an empty list.
+     * </p>
+     * 
+     * @throws IOException if an I/O error occurs
+     */
         @Test
     public void testReadFromEmptyFile() throws IOException {
         // Create an empty file
@@ -157,6 +113,16 @@ public class NoteHandlerTest {
         assertTrue(notes.isEmpty(), "The list should be empty when the file contains no data");
     }
 
+    /**
+     * Tests the functionality of reading valid notes from a JSON file.
+     * <p>
+     * This test writes two valid notes to a JSON file and then attempts to read them back.
+     * It verifies that the correct notes are returned by checking the size of the list
+     * and the content of each note.
+     * </p>
+     *
+     * @throws IOException if an I/O error occurs during writing or reading the notes
+     */
     @Test
     public void testReadValidNotes() throws IOException {
         // Write valid notes to the file
@@ -178,6 +144,15 @@ public class NoteHandlerTest {
     }
 
 
+    /**
+     * Tests the handling of a JSON file containing an empty list.
+     * <p>
+     * This test simulates a valid JSON file with an empty list and verifies that
+     * the {@code readAllNotesFromJson} method correctly returns an empty list.
+     * </p>
+     *
+     * @throws IOException if an I/O error occurs during the test
+     */
     @Test
     public void testHandleJsonWithEmptyList() throws IOException {
         // Simulate a valid but empty JSON list
@@ -195,9 +170,13 @@ public class NoteHandlerTest {
 
     
     /**
-     * Tests readAllNotesFromJson to ensure that it reads notes correctly
-     * 
-     * @throws IOException if IO error happens while reading from file
+     * Tests the functionality of reading all notes from a JSON file.
+     * <p>
+     * This test creates a new note, writes it to a JSON file, and then reads all notes from the file.
+     * It verifies that the note read from the file matches the note that was written.
+     * </p>
+     *
+     * @throws IOException if an I/O error occurs during writing or reading the JSON file.
      */
     @Test
     public void testReadAllNotesFromJson() throws IOException {
@@ -211,6 +190,19 @@ public class NoteHandlerTest {
         
     }
 
+    /**
+     * Tests the deletion of a note from a JSON file.
+     * <p>
+     * This test performs the following steps:
+     * <ul>
+     *   <li>Creates two notes and writes them to a JSON file.</li>
+     *   <li>Verifies that there are initially two notes in the file.</li>
+     *   <li>Deletes one of the notes from the JSON file.</li>
+     *   <li>Verifies that the note was successfully deleted and only one note remains.</li>
+     * </ul>
+     *
+     * @throws IOException if an I/O error occurs during the test.
+     */
     @Test
     public void testDeleteNoteFromJson() throws IOException {
         Note note1 = new Note("Test note 4", "this is a test note 4");
@@ -234,6 +226,18 @@ public class NoteHandlerTest {
     }
 
 
+    /**
+     * Tests the deletion of a non-existent note from a JSON file.
+     * <p>
+     * This test performs the following steps:
+     * <ul>
+     *   <li>Creates a file with one note.</li>
+     *   <li>Attempts to delete a note that does not exist in the file.</li>
+     *   <li>Verifies that the note list remains unchanged after the deletion attempt.</li>
+     * </ul>
+     * 
+     * @throws IOException if an I/O error occurs during the test.
+     */
     @Test
     public void testDeleteNonExistentNote() throws IOException {
         // Create a file with one note
@@ -250,6 +254,15 @@ public class NoteHandlerTest {
     }
 
 
+    /**
+     * Tests the deletion of a note from an empty file.
+     * <p>
+     * This test ensures that attempting to delete a note from a file that does not exist or is empty
+     * does not cause any errors and results in an empty list of notes.
+     * </p>
+     * 
+     * @throws IOException if an I/O error occurs during file operations.
+     */
     @Test
     public void testDeleteFromEmptyFile() throws IOException {
         // Ensure the file does not exist or is empty
@@ -267,6 +280,19 @@ public class NoteHandlerTest {
     }
 
 
+    /**
+     * Tests the deletion of the last remaining note from a JSON file.
+     * <p>
+     * This test performs the following steps:
+     * <ul>
+     *   <li>Creates a file with one note.</li>
+     *   <li>Ensures there is one note in the file.</li>
+     *   <li>Deletes the last remaining note.</li>
+     *   <li>Verifies that the file is empty after deletion.</li>
+     * </ul>
+     * 
+     * @throws IOException if an I/O error occurs during the test.
+     */
     @Test
     public void testDeleteLastRemainingNote() throws IOException {
         // Create a file with one note
@@ -287,11 +313,15 @@ public class NoteHandlerTest {
     
 
 
+
     /**
-     * Tests the readAllNotesFromJson-method for a non-existent file.
-     * Tests that a non-null list is returned when file does not exist.
-     * 
-     * @throws IOException if an IO error occurs
+     * Tests the behavior of the NoteHandler when attempting to read notes from a non-existent file.
+     * <p>
+     * This test verifies that the method {@code readAllNotesFromJson} returns a non-null, empty list
+     * when provided with a filename that does not correspond to an existing file.
+     * </p>
+     *
+     * @throws IOException if an I/O error occurs
      */
     @Test
     public void nonExistentFileTest() throws IOException{

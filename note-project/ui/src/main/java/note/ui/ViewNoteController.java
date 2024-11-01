@@ -1,6 +1,5 @@
 package note.ui;
 
-
 import java.io.IOException;
 
 import javafx.application.Platform;
@@ -22,7 +21,6 @@ import note.persistence.NoteHandler;
  * Handles user interactions and updates the UI accordingly.
  */
 public class ViewNoteController {
-    
 
     Note note;
     NoteHandler noteHandler = new NoteHandler();
@@ -32,20 +30,21 @@ public class ViewNoteController {
 
     @FXML
     private Button showAllNotesButton;
-    
+
     @FXML
     private Label savedNoteLabel;
-    
+
     @FXML
     private Label noteTitleLabel;
 
-
     /**
      * Handles the action event to switch the current view to the main view.
-     * This method loads the "mainview.fxml" file, sets the new scene, and displays it.
+     * This method loads the "mainview.fxml" file, sets the new scene, and displays
+     * it.
      * 
      * @param event the action event triggered by the user interaction
-     * @throws Exception If there is an error during loading the FXML file or setting the scene.
+     * @throws Exception If there is an error during loading the FXML file or
+     *                   setting the scene.
      */
     @FXML
     private void switchToMainView(ActionEvent event) throws Exception {
@@ -63,11 +62,14 @@ public class ViewNoteController {
 
     /**
      * Handles the action event to switch the current view to the "All Notes" view.
-     * This method loads the "allNotes.fxml" file, sets the new scene, and displays it.
-     * It also retrieves the controller for the new scene and calls the `showAllNotes` method.
+     * This method loads the "allNotes.fxml" file, sets the new scene, and displays
+     * it.
+     * It also retrieves the controller for the new scene and calls the
+     * `showAllNotes` method.
      *
      * @param event The action event triggered by the user interaction.
-     * @throws Exception If there is an error during loading the FXML file or setting the scene.
+     * @throws Exception If there is an error during loading the FXML file or
+     *                   setting the scene.
      */
     @FXML
     private void switchToAllNotes(ActionEvent event) throws Exception {
@@ -87,7 +89,6 @@ public class ViewNoteController {
 
     }
 
-    
     /**
      * Updates the UI to display the selected note's title and content.
      * This method is executed on the JavaFX Application Thread.
@@ -105,13 +106,17 @@ public class ViewNoteController {
     /**
      * Handles the editing of the note text.
      * <p>
-     * This method creates a new Note object with the current title and text from the UI,
-     * saves the note to a JSON file, and updates the display label to indicate that the
-     * note has been saved. If an error occurs during the save process, an error message
+     * This method creates a new Note object with the current title and text from
+     * the UI,
+     * saves the note to a JSON file, and updates the display label to indicate that
+     * the
+     * note has been saved. If an error occurs during the save process, an error
+     * message
      * is printed to the console.
      * </p>
      * 
-     * @throws IOException if an error occurs while saving the note to the JSON file.
+     * @throws IOException if an error occurs while saving the note to the JSON
+     *                     file.
      */
     @FXML
     private void editText() {

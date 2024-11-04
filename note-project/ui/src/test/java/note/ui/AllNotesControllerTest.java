@@ -48,6 +48,12 @@ public class AllNotesControllerTest extends ApplicationTest {
 
     private FxRobot robot = new FxRobot();
     
+    /**
+     * Sets up the stage and loads the FXML file for the test.
+     *
+     * @param stage the primary stage for this application
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
@@ -63,9 +69,11 @@ public class AllNotesControllerTest extends ApplicationTest {
 
         AllNotesController controller = loader.getController();
         controller.showAllNotes();
-
     }
 
+    /**
+     * Initializes the buttons and other UI components before each test.
+     */
     @BeforeEach
     public void initButtons() {
         viewNoteButton = lookup("#viewNoteButton").query();
@@ -74,10 +82,13 @@ public class AllNotesControllerTest extends ApplicationTest {
         searchNoteButton = lookup("#searchNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
-        }
+    }
 
-        @AfterEach
-        public void clearNoteList() {
+    /**
+     * Clears the note list and the JSON file after each test.
+     */
+    @AfterEach
+    public void clearNoteList() {
         Platform.runLater(() -> noteListView.getItems().clear());
         WaitForAsyncUtils.waitForFxEvents();
 
@@ -88,10 +99,13 @@ public class AllNotesControllerTest extends ApplicationTest {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        }
+    }
 
-        @Test
-        public void testShowAllNotes() {
+    /**
+     * Tests the showAllNotes method to ensure it displays all notes correctly.
+     */
+    @Test
+    public void testShowAllNotes() {
         // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
     
@@ -130,6 +144,11 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertEquals("This is the second test note", items.get(1).getContent());
     }
 
+    /**
+     * Tests the switch to the main view when the new note button is clicked.
+     *
+     * @throws Exception if an error occurs during the test
+     */
     @Test
     public void testSwitchToMainView() throws Exception {
         // Click on new note button
@@ -143,6 +162,11 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
+    /**
+     * Tests the switch to the view note scene when a note is selected and the view note button is clicked.
+     *
+     * @throws Exception if an error occurs during the test
+     */
     @Test
     public void testSwitchToViewNote() throws Exception {
         // Add a note to the list view
@@ -163,6 +187,9 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
+    /**
+     * Tests the deletion of a note from the list view.
+     */
     @Test
     public void testDeleteNote() {
         // Add a note to the list view
@@ -187,6 +214,9 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertTrue(originalNumberofItems > currentNumberofItems);
     }
 
+    /**
+     * Tests the deletion of a note when no note is selected.
+     */
     @Test
     public void testDeleteNoteWithNullSelection() {
         // Ensure no note is selected

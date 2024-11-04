@@ -15,19 +15,14 @@ import org.testfx.util.WaitForAsyncUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
 import note.core.NoteList;
@@ -41,13 +36,11 @@ public class AllNotesControllerTest extends ApplicationTest {
 
     private Button viewNoteButton;
     private Button newNoteButton;
-    private TextField searchField;
-    private Button searchNoteButton;
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
 
     private FxRobot robot = new FxRobot();
-    
+
     /**
      * Sets up the stage and loads the FXML file for the test.
      *
@@ -78,8 +71,6 @@ public class AllNotesControllerTest extends ApplicationTest {
     public void initButtons() {
         viewNoteButton = lookup("#viewNoteButton").query();
         newNoteButton = lookup("#newNoteButton").query();
-        searchField = lookup("#searchField").query();
-        searchNoteButton = lookup("#searchNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
     }
@@ -108,37 +99,36 @@ public class AllNotesControllerTest extends ApplicationTest {
     public void testShowAllNotes() {
         // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Clear the note list before adding new notes
         Platform.runLater(() -> {
             noteListView.getItems().clear();
         });
-    
+
         // Wait for the clear operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Add notes to the list view for testing
         Platform.runLater(() -> {
             noteListView.getItems().addAll(
-                new Note("Test Note 1", "This is the first test note"),
-                new Note("Test Note 2", "This is the second test note")
-            );
+                    new Note("Test Note 1", "This is the first test note"),
+                    new Note("Test Note 2", "This is the second test note"));
         });
-    
+
         // Wait for the add operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Get the items from the noteListView
         ObservableList<Note> items = noteListView.getItems();
-    
+
         // Check that the list is not empty and contains the correct number of notes
         assertNotNull(items, "The note list should not be null");
         assertEquals(2, items.size(), "Should have 2 notes");
-    
+
         // Verify that the first note has the correct title and content
         assertEquals("Test Note 1", items.get(0).getTitle());
         assertEquals("This is the first test note", items.get(0).getContent());
-    
+
         // Verify that the second note has the correct title and content
         assertEquals("Test Note 2", items.get(1).getTitle());
         assertEquals("This is the second test note", items.get(1).getContent());
@@ -163,7 +153,8 @@ public class AllNotesControllerTest extends ApplicationTest {
     }
 
     /**
-     * Tests the switch to the view note scene when a note is selected and the view note button is clicked.
+     * Tests the switch to the view note scene when a note is selected and the view
+     * note button is clicked.
      *
      * @throws Exception if an error occurs during the test
      */

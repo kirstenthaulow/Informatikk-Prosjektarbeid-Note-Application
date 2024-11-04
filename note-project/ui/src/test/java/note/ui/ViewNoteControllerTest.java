@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.api.FxRobot;
@@ -13,18 +12,14 @@ import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 
 import javafx.application.Platform;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.core.NoteList;
 import note.persistence.NoteHandler;
 
 public class ViewNoteControllerTest extends ApplicationTest {
@@ -35,7 +30,6 @@ public class ViewNoteControllerTest extends ApplicationTest {
     private TextArea viewNoteArea;
     private Button showAllNotesButton;
     private Label savedNoteLabel;
-    private Label noteTitleLabel;
     private Button saveEditButton;
     private Button writeNewNoteButton;
 
@@ -69,7 +63,6 @@ public class ViewNoteControllerTest extends ApplicationTest {
         viewNoteArea = lookup("#viewNoteArea").query();
         showAllNotesButton = lookup("#showAllNotesButton").query();
         savedNoteLabel = lookup("#savedNoteLabel").query();
-        noteTitleLabel = lookup("#noteTitleLabel").query();
         saveEditButton = lookup("#saveEditButton").query();
         writeNewNoteButton = lookup("#writeNewNoteButton").query();
     }

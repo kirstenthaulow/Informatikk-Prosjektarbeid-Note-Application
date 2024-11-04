@@ -53,6 +53,13 @@ public class MainViewControllerTest extends ApplicationTest {
         allNotesButton = lookup("#allNotesButton").query();
     }
 
+
+    /**
+     * Tests the save button functionality.
+     * Verifies that UI components exist, simulates user input,
+     * clicks the save button, waits for JavaFX events to complete,
+     * and checks that the save message is displayed.
+     */
     @Test
     public void testSaveButton() {
         // Check that UI components exist
@@ -76,6 +83,13 @@ public class MainViewControllerTest extends ApplicationTest {
         assertEquals("Your new note is saved", savedNoteLabel.getText());
     }
 
+    /**
+     * Tests the functionality of switching to the "All Notes" view.
+     * Simulates a click on the "All Notes" button, waits for JavaFX events to complete,
+     * and verifies that the scene has switched to the "allNotes.fxml" view.
+     *
+     * @throws Exception if any error occurs during the test execution
+     */
     @Test
     public void testSwitchToAllNotes() throws Exception {
         // Click on all notes button

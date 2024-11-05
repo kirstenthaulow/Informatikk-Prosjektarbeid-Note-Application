@@ -112,7 +112,7 @@ public class dataAccessLayer {
     }
 
 
-    public boolean updateNoteHTTP(String title, Note updatedNote) {
+    public boolean updateNote(String title, Note updatedNote) {
         connect("/notes/title/" + title);
         try {
             URL url = new URL(uri.toString() + "/notes/title/" + title);
@@ -124,6 +124,21 @@ public class dataAccessLayer {
                 byte[] input = jsonInputString.getBytes("utf-8");
                 os.write(input, 0, input.length);
             }
+
+            return conn.getResponseCode() == HttpURLConnection.HTTP_OK;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    
+    public boolean deleteNoteByTitle(String title) {
+        connect("/notes/title/" + title);
+        try {
+            URL url = new URL(uri.toString() + "/notes/title/" + title);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("DELETE");
 
             return conn.getResponseCode() == HttpURLConnection.HTTP_OK;
         } catch (IOException e) {

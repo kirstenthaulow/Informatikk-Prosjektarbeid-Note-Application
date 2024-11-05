@@ -20,17 +20,22 @@ This is group 43's project in the course IT1901. We have made a note app that le
 </div>
 
 ---
+### **_Project Structure_**
+
+Her legges til en struktur når alt er ferdig.
+A more detailed structure overview for each module can be found in the documentation for each module. 
 
 ## _Release Documentation_
 __[- Release 1 -](/gr2443/docs/release1/release1.md)__
 __[- Release 2 -](/gr2443/docs/release2/release2.md)__
 __[- Release 3 -](/gr2443/docs/release3/release3.md)__
 
-## Further documentation about the modules
+## Further documentation about each module
 The project has further documentation about each module. The documentation can be found inside each module. 
 __[- Core module -](note-project\core\readme.md)__
 __[- Persistence module -](note-project\persistence\readme.md)__
 __[- UI module -](note-project\ui\readme.md)__
+__[- rest module -](note-project\rest\readme.md)__
 
 
 ---

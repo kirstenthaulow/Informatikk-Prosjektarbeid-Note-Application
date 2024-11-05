@@ -14,10 +14,13 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.lang.reflect.Type;
 
+
 public class dataAccessLayer {
 
     private static final String SERVER_URL = "http://localhost:3000/note-project"; // hvilken local host egentlig? 
     private URI uri;
+    private final Gson gson = new Gson();
+
 
     private void connect(String endpoint) {
         try {
@@ -34,7 +37,37 @@ public class dataAccessLayer {
         }
     }
 
-    
+
+    public boolean addNote(Note note) {
+        connect("/notes");
+        try {
+            URL url = new URL(uri.toString() + "/notes");
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+
+            String jsonInputString = gson.toJson(note);
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = jsonInputString.getBytes("utf-8");
+                os.write(input, 0, input.length);
+            }
+
+            return conn.getResponseCode() == HttpURLConnection.HTTP_CREATED;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
     
 
+    
+
+
+
+
+ 
+
 }
+
+

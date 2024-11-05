@@ -86,6 +86,32 @@ public class dataAccessLayer {
     }
 
 
+    public Optional<Note> getNoteByTitle(String title) {
+        connect("/notes/title/" + title);
+        try {
+            URL url = new URL(uri.toString() + "/notes/title/" + title);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setRequestProperty("Accept", "application/json");
+
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                Scanner scanner = new Scanner(conn.getInputStream());
+                StringBuilder response = new StringBuilder();
+                while (scanner.hasNext()) {
+                    response.append(scanner.nextLine());
+                }
+                scanner.close();
+
+                Note note = gson.fromJson(response.toString(), Note.class);
+                return Optional.of(note);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
+    }
+
+
     
 
     

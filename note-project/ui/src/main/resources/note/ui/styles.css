@@ -1,0 +1,13 @@
+.button {
+    -fx-background-color: #457b9d;
+    -fx-text-fill: #ffffff; 
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI";
+    -fx-border-color: #434343;
+    -fx-border-width: 2px;
+    -fx-border-style: solid;
+    -fx-border-radius: 4px;
+    }
+
+
+

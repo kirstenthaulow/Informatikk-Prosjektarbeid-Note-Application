@@ -87,7 +87,9 @@ public class dataAccessLayer {
 
     public boolean updateNote(String title, Note updatedNote) {
         try {
-            HttpURLConnection conn = setupConnection("/notes/title/" + title, "PUT");
+            String encodedTitle;
+            encodedTitle = title.replace(" ","%20");
+            HttpURLConnection conn = setupConnection("/notes/title/" + encodedTitle, "PUT");
             String jsonInputString = gson.toJson(updatedNote);
             try (OutputStream os = conn.getOutputStream()) {
                 byte[] input = jsonInputString.getBytes("utf-8");
@@ -102,7 +104,9 @@ public class dataAccessLayer {
 
     public boolean deleteNoteByTitle(String title) {
         try {
-            HttpURLConnection conn = setupConnection("/notes/title/" + title, "DELETE");
+            String encodedTitle;
+            encodedTitle = title.replace(" ","%20");
+            HttpURLConnection conn = setupConnection("/notes/title/" + encodedTitle, "DELETE");
             return conn.getResponseCode() == HttpURLConnection.HTTP_OK;
         } catch (IOException e) {
             e.printStackTrace();

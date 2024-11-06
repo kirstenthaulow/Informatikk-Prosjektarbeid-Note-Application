@@ -1,7 +1,5 @@
 package note.ui;
 
-import java.io.IOException;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +12,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
 import note.access.dataAccessLayer;
 
 public class MainViewController {

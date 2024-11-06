@@ -108,7 +108,7 @@ public class ViewNoteControllerTest extends ApplicationTest{
         WaitForAsyncUtils.waitForFxEvents();
 
         // Verify that the save message is displayed
-        assertEquals("Your edit is saved", savedNoteLabel.getText());
+        assertEquals("Your new note is edited", savedNoteLabel.getText());
     }
 
     @Test

@@ -81,7 +81,7 @@ public class ViewNoteController {
         try {
             if (dataAccessLayer.updateNote(noteTitleLabel.getText(), note)) {
                 savedNoteLabel.setText("Your edit is saved via REST API");
-                System.out.println("Your note has been saved via REST API");
+                System.out.println("Your new note is edited");
             } else {
                 System.err.println("Failed to save the edited note");
                 savedNoteLabel.setText("Failed to save edit");

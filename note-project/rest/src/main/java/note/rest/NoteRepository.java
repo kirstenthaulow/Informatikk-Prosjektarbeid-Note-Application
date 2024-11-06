@@ -1,4 +1,4 @@
-package rest;
+package note.rest;
 
 import note.core.Note;
 import org.springframework.data.jpa.repository.JpaRepository;

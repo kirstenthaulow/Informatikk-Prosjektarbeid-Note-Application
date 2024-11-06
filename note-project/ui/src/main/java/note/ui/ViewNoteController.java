@@ -1,8 +1,5 @@
 package note.ui;
 
-
-import java.io.IOException;
-
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,13 +12,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
+import note.access.dataAccessLayer;
 
 public class ViewNoteController {
     
 
     Note note;
-    NoteHandler noteHandler = new NoteHandler();
+    private dataAccessLayer dataAccessLayer = new dataAccessLayer();
 
     @FXML
     private TextArea viewNoteArea;
@@ -79,17 +76,18 @@ public class ViewNoteController {
 
     @FXML
     private void editText() {
-        // Create a new note object
         this.note = new Note(noteTitleLabel.getText(), viewNoteArea.getText());
 
-        // Save the note to the JSON file and update the display label
         try {
-            System.out.println("editText()-----------------------");
-            noteHandler.writeToJson(note, "notes.json");
-            savedNoteLabel.setText("Your edit is saved");
-            System.out.println("Your note has been saved to notes.json");
-        } catch (IOException e) {
-            System.err.println("An error occurred while saving note: " + e.getMessage());
+            if (dataAccessLayer.updateNote(noteTitleLabel.getText(), note)) {
+                savedNoteLabel.setText("Your edit is saved via REST API");
+                System.out.println("Your note has been saved via REST API");
+            } else {
+                System.err.println("Failed to save the edited note");
+                savedNoteLabel.setText("Failed to save edit");
+            }
+        } catch (Exception e) {
+            System.err.println("An error occurred while saving the edited note: " + e.getMessage());
         }
     }
 }

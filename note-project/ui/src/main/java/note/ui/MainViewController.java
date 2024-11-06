@@ -1,9 +1,6 @@
 package note.ui;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,11 +15,12 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
 import note.persistence.NoteHandler;
+import note.access.dataAccessLayer;
 
 public class MainViewController {
     
     private Note note;
-    private NoteHandler noteHandler;
+    private dataAccessLayer dataAccessLayer;
 
     @FXML
     private Button saveNoteButton;
@@ -44,8 +42,8 @@ public class MainViewController {
 
     @FXML
     public void initialize() {
-        noteHandler = new NoteHandler();
-        System.out.println("Controller init");
+        dataAccessLayer = new dataAccessLayer();
+        System.out.println("Controller initialized with dataAccessLayer");
     }
 
     @FXML
@@ -54,13 +52,12 @@ public class MainViewController {
         this.note = new Note(titleField.getText(), noteArea.getText());
 
         // Save the note to the JSON file and update the display label
-        try {
-            System.out.println("saveText()-----------------------");
-            noteHandler.writeToJson(note, "notes.json");
-            savedNoteLabel.setText("Your new note is saved");
-            System.out.println("Your note has been saved to notes.json");
-        } catch (IOException e) {
-            System.err.println("An error occurred while saving note: " + e.getMessage());
+        if (dataAccessLayer.addNote(note)) {  // Use addNoteHTTP method
+            savedNoteLabel.setText("Your new note is saved via REST API");
+            System.out.println("Your note has been saved via REST API");
+        } else {
+            System.err.println("An error occurred while saving note");
+            savedNoteLabel.setText("Failed to save note");
         }
     }
 

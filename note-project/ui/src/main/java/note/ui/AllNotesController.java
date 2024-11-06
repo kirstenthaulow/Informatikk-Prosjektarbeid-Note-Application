@@ -1,6 +1,5 @@
 package note.ui;
 
-import java.io.IOException;
 import java.util.List;
 
 import javafx.application.Platform;
@@ -17,11 +16,11 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
+import note.access.dataAccessLayer;
 
 public class AllNotesController {
     
-    private NoteHandler noteHandler;
+   private dataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;
@@ -41,8 +40,9 @@ public class AllNotesController {
 
     @FXML
     public void initialize() {
-        noteHandler = new NoteHandler();
-        System.out.println("Controller init");
+        dataAccessLayer = new dataAccessLayer();
+        System.out.println("Controller initialized with dataAccesLayer");
+        showAllNotes();
     }
 
     @FXML
@@ -57,10 +57,11 @@ public class AllNotesController {
         stage.setScene(scene);
 
         stage.show();
-        }
+    }
+    
 
-        @FXML
-        private void switchToViewNote(ActionEvent event) throws Exception {
+    @FXML
+    private void switchToViewNote(ActionEvent event) throws Exception {
         Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
         
         if (selectedNote == null) {
@@ -81,55 +82,54 @@ public class AllNotesController {
         
         ViewNoteController controller = loader.getController();
         controller.showSelectedNote(selectedNote);
-        }
+    }
 
-        @FXML
-        protected void showAllNotes() {
+    @FXML
+    protected void showAllNotes() {
         Platform.runLater(() -> {
             try {
-                List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
-                System.out.println("Notes fetched: " + notes);
-    
-                ObservableList<Note> noteList = FXCollections.observableArrayList();
-                
-                for (Note note : notes) {
-                    noteList.add(note);
+                List<Note> notes = dataAccessLayer.getAllNotes(); 
+                if (notes != null) {
+                    ObservableList<Note> noteList = FXCollections.observableArrayList(notes);
+                    noteListView.setItems(noteList);
+                    System.out.println("Notes fetched from REST API: " + noteList);
+                } else {
+                    System.err.println("Failed to fetch notes from REST API");
                 }
-    
-                System.out.println("Notater i liste" + noteList);
-                noteListView.setItems(noteList); // Sett listen kun én gang
-                
             } catch (Exception e) {
-                System.err.println("An error occurred while reading notes: " + e.getMessage());
+                System.err.println("An error occurred while fetching notes: " + e.getMessage());
             }
         });
     }
 
 
-        @FXML
+
+    @FXML
     private void filterNotes() {
-    String searchText = searchField.getText().toLowerCase(); 
+        try {
+            String searchText = searchField.getText().toLowerCase();
+            List<Note> notes = dataAccessLayer.getAllNotes();
+            if (notes != null) {
+                ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
 
-    try {
-        List<Note> notes = noteHandler.readAllNotesFromJson("notes.json");
-        ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
+                for (Note note : notes) {
+                    if (note.getTitle().toLowerCase().contains(searchText) || 
+                        note.getContent().toLowerCase().contains(searchText)) {
+                        filteredNotes.add(note);
+                    }
+                }
 
-        for (Note note : notes) {
-            if (note.getTitle().toLowerCase().contains(searchText) || 
-                note.getContent().toLowerCase().contains(searchText)) { 
- 
-                filteredNotes.add(note);
+                noteListView.setItems(filteredNotes);
+            } else {
+                System.err.println("Failed to fetch notes for filtering");
             }
+        } catch (Exception e) {
+            System.err.println("An error occurred while filtering notes: " + e.getMessage());
         }
-
-        noteListView.setItems(filteredNotes);
-    } catch (IOException e) {
-        System.err.println("An error occurred while reading notes: " + e.getMessage());
     }
-}
 
 
-@FXML
+    @FXML
     private void deleteNote() {
         Platform.runLater(() -> {
             try {
@@ -140,10 +140,13 @@ public class AllNotesController {
                     return;
                 }
 
-                noteHandler.deleteNoteFromJson(selectedNote.getTitle(), "notes.json");
-                noteListView.getItems().remove(selectedNote);
-
-            } catch (IOException e) {
+                if (dataAccessLayer.deleteNoteByTitle(selectedNote.getTitle())) {
+                    noteListView.getItems().remove(selectedNote);
+                    System.out.println("Note deleted from REST API");
+                } else {
+                    System.err.println("Failed to delete note from REST API");
+                }
+            } catch (Exception e) {
                 System.err.println("An error occurred while deleting the note: " + e.getMessage());
             }
         });

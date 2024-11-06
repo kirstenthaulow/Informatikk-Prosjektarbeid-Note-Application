@@ -1,20 +1,24 @@
 package note.core;
 
-/**
- * Represents a note with a title and content.
- */
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "note")
 public class Note {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String title;
     private String content;
 
-    /**
-     * Constructs a new Note with the specified title and content.
-     *
-     * @param title   the title of the note
-     * @param content the content of the note
-     */
-    public Note(String title, String content) {
+    public Note(){}
+    public Note(String title, String content){
         this.title = title;
         this.content = content;
     }

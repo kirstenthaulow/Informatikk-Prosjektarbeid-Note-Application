@@ -3,4 +3,5 @@ module note.core {
     requires transitive jakarta.persistence;
     exports note.core;
     exports note.serializers;
+    opens note.core to com.google.gson;
 }

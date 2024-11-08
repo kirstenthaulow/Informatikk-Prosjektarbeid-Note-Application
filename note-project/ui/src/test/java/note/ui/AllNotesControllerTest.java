@@ -171,6 +171,8 @@ public class AllNotesControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         int originalNumberofItems = noteListView.getItems().size();
 
+        assertTrue(noteListView.getItems().contains(testNote), "The note should be added to the list view");
+
         // Select the note
         Platform.runLater(() -> noteListView.getSelectionModel().select(testNote));
         WaitForAsyncUtils.waitForFxEvents();
@@ -184,7 +186,8 @@ public class AllNotesControllerTest extends ApplicationTest {
         int currentNumberofItems = noteListView.getItems().size();
 
         // Verify that the note is deleted from the list view
-        assertTrue(originalNumberofItems > currentNumberofItems);
+        assertTrue(!noteListView.getItems().contains(testNote), "The note should be deleted from the list view");
+        assertEquals(originalNumberofItems - 1, currentNumberofItems, "The number of notes should be reduced by 1");
     }
 
     @Test
@@ -205,4 +208,22 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertEquals(listSize, currentNumberofItems, "The note list should remain unchanged when no note is selected");
     }
 
+   
+        @Test
+        public void testSwitchWithNoNoteSelected() throws Exception {
+            // Ensure no note is selected
+            Platform.runLater(() -> noteListView.getSelectionModel().clearSelection());
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Click on view note button
+            Platform.runLater(() -> robot.clickOn(viewNoteButton));
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Verify that the label displays the correct message
+            Label allNotesLabel = lookup("#allNotesLabel").query();
+            assertEquals("No note selected to view", allNotesLabel.getText(), "The label should indicate no note is selected");
+        }
+
 }
+
+

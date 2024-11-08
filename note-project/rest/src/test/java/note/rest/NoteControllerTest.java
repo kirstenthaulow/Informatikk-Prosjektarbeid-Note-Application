@@ -99,6 +99,12 @@ public class NoteControllerTest {
         assertEquals(2, notes.size());
         assertEquals("Shopping List", notes.get(0).getTitle());
         assertEquals("Recipe", notes.get(1).getTitle());
+
+        // Attempt to delete a non-existent note
+        mockMvc.perform(MockMvcRequestBuilders.delete("/note-project/notes/title/NonExistentNote")
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isNotFound())
+                .andReturn();
     }
 
     @Test

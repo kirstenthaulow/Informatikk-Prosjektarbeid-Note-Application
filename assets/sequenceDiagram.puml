@@ -1,0 +1,31 @@
+@startuml sequenceDiagram
+
+title Sequence Diagram for Note Creation and Display
+
+actor User
+
+User -> UI : User input, press "Save Note"-button
+UI -> MainViewController : saveText()
+AllNotesController -> AllNotesController
+MainViewController -> DataAccessLayer : addNote(note)
+
+DataAccessLayer -> RESTAPI : POST(localhost:8080/note-project/notes) body: json note)
+RESTAPI -> "Remote notes.json file" : createNote(note as json)
+"Remote notes.json file" -> RESTAPI : Success response
+RESTAPI -> DataAccessLayer : HTTP OK response
+DataAccessLayer -> MainViewController : True (No exception)
+MainViewController -> UI : Update savedNoteLabel
+
+User -> UI : Press "Show All Notes"-button
+UI -> MainViewController : switchToAllNotes()
+MainViewController -> AllNotesController : showAllNotes()
+AllNotesController -> DataAccessLayer : getAllNotes()
+DataAccessLayer -> RESTAPI : GET(localhost:8080/note-project/notes)
+RESTAPI -> "Remote notes.json file" : Retrieve notes
+"Remote notes.json file" -> RESTAPI : Notes as JSON stream
+RESTAPI -> DataAccessLayer : Notes as InputStream
+DataAccessLayer -> AllNotesController : List of Notes
+AllNotesController -> UI : Display list of notes to user
+
+
+@enduml

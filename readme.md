@@ -11,6 +11,7 @@ This is group 43's project in the course IT1901. We have made a note app that le
 - [**_Springboot 3.1.5_**](https://mvnrepository.com/search?q=spring+boot)
 - [**_Gson 2.9.1_**](https://mvnrepository.com/artifact/com.google.code.gson/gson)
 
+ Note: We did experience for one of the tests in rest module that it returned one error for the PCs running on Java 21, but not on 17. Prior to this we have not had any problems with also running the program on Java 21.
 
 <div style="display: flex; align-items: center;">
     <a href="https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2443/gr2443?new" style="display: flex; align-items: center;">

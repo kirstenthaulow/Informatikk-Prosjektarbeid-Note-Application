@@ -12,6 +12,7 @@ module note.rest {
     requires transitive note.core;
     requires spring.web;
     requires spring.webmvc;
+    
 
     //opens note.rest to ALLUNNAMED;
     //opens note.rest.exceptions to ALLUNNAMED;

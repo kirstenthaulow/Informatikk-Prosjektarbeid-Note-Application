@@ -1,0 +1,32 @@
+@startuml core
+package note.core {
+    class Note {
+        - String title
+        - String content
+        + Note(String title, String content)
+        + String getTitle()
+        + void setTitle(String title)
+        + String getContent()
+        + void setContent(String content)
+        + String toString()
+    }
+
+    class NoteList {
+        - List<Note> noteList
+        + void addNote(Note note)
+        + void removeNote(Note note)
+        + List<Note> getNoteList()
+    }
+}
+
+package note.serializers {
+    class NoteTypeAdapter {
+        + void write(JsonWriter jsonWriter, Note note)
+        + Note read(JsonReader jsonReader)
+    }
+}
+
+note.core.NoteList --> note.core.Note
+note.serializers.NoteTypeAdapter ..> note.core.Note : uses
+
+@enduml

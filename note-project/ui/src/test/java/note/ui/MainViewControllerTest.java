@@ -11,6 +11,8 @@ import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 
+
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -19,6 +21,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.core.Note;
+import note.access.DataAccessLayer;
 
 public class MainViewControllerTest extends ApplicationTest {
 
@@ -73,8 +77,30 @@ public class MainViewControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
 
         // Verify that the save message is displayed
-        assertEquals("Your new note is saved", savedNoteLabel.getText());
+        assertEquals("Your new note has been saved", savedNoteLabel.getText());
     }
+
+    @Test
+    public void testSaveNoteWithDuplicateTitle() {
+        // Opprett et notat med samme tittel for å skape en konflikt
+        Note conflictNote = new Note("Conflict Title", "Existing content");
+        DataAccessLayer dal = new DataAccessLayer();
+        dal.addNote(conflictNote);
+    
+        // Simuler brukerinput som vil skape en konflikt
+        Platform.runLater(() -> {
+            titleField.setText("Conflict Title");
+            noteArea.setText("This note will conflict");
+            saveNoteButton.fire();
+        });
+    
+        WaitForAsyncUtils.waitForFxEvents();
+    
+        // Verifiser at konflikten er fanget opp
+        assertEquals("Note with this title already exists.", savedNoteLabel.getText());
+    }
+
+
 
     @Test
     public void testSwitchToAllNotes() throws Exception {

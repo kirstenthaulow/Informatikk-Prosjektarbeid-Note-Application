@@ -5,21 +5,32 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="mainViewRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.MainViewController">
+<AnchorPane fx:id="mainViewRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" style="-fx-background-color: #ffffff;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.MainViewController">
    <children>
-      <Button fx:id ="saveNoteButton" layoutX="145.0" layoutY="391.0" mnemonicParsing="false" onAction="#saveText" text="Save Note" />
-      <Label layoutX="33.0" layoutY="24.0" text="NOTES">
+      <Button fx:id="saveNoteButton" layoutX="144.0" layoutY="395.0" mnemonicParsing="false" onAction="#saveText" text="Save Note" />
+      <TextArea fx:id="noteArea" layoutX="33.0" layoutY="144.0" prefHeight="215.0" prefWidth="400.0" />
+      <Button fx:id="allNotesButton" layoutX="32.0" layoutY="395.0" mnemonicParsing="false" onAction="#switchToAllNotes" text="Show All Notes" />
+      <Label layoutX="35.0" layoutY="127.0" text="Write a new note here:">
          <font>
-            <Font name="System Bold" size="24.0" />
-         </font>
-      </Label>
-      <TextArea fx:id="noteArea" layoutX="31.0" layoutY="135.0" prefHeight="215.0" prefWidth="400.0" />
-      <Button fx:id = "allNotesButton" layoutX="33.0" layoutY="391.0" mnemonicParsing="false" onAction="#switchToAllNotes" text="Show All Notes" />
-      <Label layoutX="33.0" layoutY="118.0" text="Write a new note here:" />
-      <Label fx:id="savedNoteLabel" layoutX="33.0" layoutY="354.0" prefHeight="17.0" prefWidth="147.0" />
-      <Label layoutX="32.0" layoutY="70.0" text="Note title" />
-      <TextField fx:id="titleField" layoutX="32.0" layoutY="87.0" />
+            <Font name="Segoe UI Bold" size="12.0" />
+         </font></Label>
+      <Label fx:id="savedNoteLabel" layoutX="33.0" layoutY="358.0" prefHeight="25.0" prefWidth="400.0" />
+      <Label layoutX="32.0" layoutY="71.0" styleClass="text" text="Note title:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Label>
+      <TextField fx:id="titleField" layoutX="32.0" layoutY="88.0" />
+      <Pane prefHeight="55.0" prefWidth="465.0" style="-fx-background-color: #1E3859;">
+         <children>
+            <Label layoutX="194.0" layoutY="10.0" text="NOTES" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>

@@ -1,7 +1,5 @@
 package note.ui;
 
-import java.io.IOException;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +12,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
 import note.access.dataAccessLayer;
 
 public class MainViewController {
@@ -52,11 +49,12 @@ public class MainViewController {
         this.note = new Note(titleField.getText(), noteArea.getText());
 
         // Save the note to the JSON file and update the display label
-        if (dataAccessLayer.addNote(note)) {  // Use addNoteHTTP method
-            savedNoteLabel.setText("Your new note is saved via REST API");
-            System.out.println("Your note has been saved via REST API");
+        String result = dataAccessLayer.addNote(note);
+        if ("CREATED".equals(result)) {
+            savedNoteLabel.setText("Your new note has been saved");
+        } else if ("CONFLICT".equals(result)) {
+            savedNoteLabel.setText("Note with this title already exists.");
         } else {
-            System.err.println("An error occurred while saving note");
             savedNoteLabel.setText("Failed to save note");
         }
     }

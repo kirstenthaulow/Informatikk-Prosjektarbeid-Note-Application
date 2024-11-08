@@ -12,6 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -36,6 +37,9 @@ public class AllNotesController {
 
     @FXML
     private ListView<Note> noteListView;
+
+    @FXML
+    private Label allNotesLabel;
 
 
     @FXML
@@ -65,7 +69,7 @@ public class AllNotesController {
         Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
         
         if (selectedNote == null) {
-            System.out.println("No note selected to view");
+            allNotesLabel.setText("No note selected to view");
             return;
         }
 
@@ -136,15 +140,15 @@ public class AllNotesController {
                 Note selectedNote = noteListView.getSelectionModel().getSelectedItem();
                 
                 if (selectedNote == null) {
-                    System.out.println("No note selected for deletion");
+                    allNotesLabel.setText("No note selected");
                     return;
                 }
 
                 if (dataAccessLayer.deleteNoteByTitle(selectedNote.getTitle())) {
                     noteListView.getItems().remove(selectedNote);
-                    System.out.println("Note deleted from REST API");
+                    allNotesLabel.setText("Note deleted");
                 } else {
-                    System.err.println("Failed to delete note from REST API");
+                    allNotesLabel.setText("Failed to delete note");
                 }
             } catch (Exception e) {
                 System.err.println("An error occurred while deleting the note: " + e.getMessage());

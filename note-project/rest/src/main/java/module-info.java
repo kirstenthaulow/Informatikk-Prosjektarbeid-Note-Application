@@ -6,7 +6,6 @@ module note.rest {
     requires spring.context;
     requires spring.data.rest.core;
     requires spring.data.commons;
-    requires spring.data.jpa;
     requires jakarta.persistence;
     requires com.google.gson; 
     requires java.net.http;

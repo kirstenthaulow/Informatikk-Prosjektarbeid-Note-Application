@@ -1,0 +1,103 @@
+# Note-project
+## Project description 
+---
+The Note app is an application that allows users to create, manage and organize personal notes. The apps main screen displays a area where the user can write its new note and save it. Or the user can navigate to another view that shows all the notes in a list view, with each note showing its title. Users can select any note to view its full content along with its title. 
+
+Users have the opportunity to add, edit, or delete notes. The user can edit the note directly in the note when selected to show. A search function allows for case-sensitive title searches, making it easy to locate specific notes.
+
+The app doesnt allow duplicates in titles, we chosed to do this because it creates an unique ID for each title. It is also a natural choice considering that the user only can view the titles of the notes in the list view. This also make the way to edit a note more convinient. 
+
+---
+## User Interface
+A look into how to app looks like under different interactions with the application. 
+#### The Main view
+Mainview is the first page the user sees when they open the app. It gives the user 2 choices: to write a new note or to look into their prior notes.This is done by pressing the "show all notes" button.
+
+![mainView](/gr2443\docs\release3\resources\release3_mainView.png)
+
+#### AllNotes view
+This is the page the user access when pressing the "show all notes" button in the main view. Here you can see a list of all the the notes the user has written in a easy and readable way.
+ The user can search through the notes by using searching up titles. This filters the notes by its title and shows the notes that its title matches the prompt. The user can also delete notes and view the content of selected note.
+
+![allNotesView](/gr2443\docs\release3\resources\release3_allNotesView.png)
+
+#### viewNote view
+This is the page that shows up when the user has selected a note and pressed the "view note" button. Here the user can see the notes full content and edit the conent if they want to.
+
+![viewNoteView](/gr2443\docs\release3\resources\release3_viewNoteView.png)
+
+### Filter Notes
+Example of how it looks when the user filters notes by title.
+![filterNoteView](/gr2443\docs\release3\resources\release3_filterNoteView.png)
+
+
+---
+## How to run the app
+Here is a tutorial on how to run the project with maven
+
+```bash
+# navigate to the apps directory
+cd note-project #(if not)
+
+# access the rest module
+cd rest
+
+# run spring boot
+mvn spring-boot:run
+
+# run clean and install
+mvn clean install #-DskipTests if you want to skip tests
+
+# access the ui module
+cd ui
+
+# run the app
+mvn javafx:run
+```
+
+## How to run tests and jacoco reports
+It is also possible to  run tests for each module if thats wanted. You can do that by using `mvn clean install` or by using `mvn test` if you only want tu run the tests.
+```bash
+# navigate to the apps directory
+cd note-project #(if not)
+
+# Note:
+# If you want to run the tests for the UI module or 
+# the whole project you have to start the springboot server
+# prior to running the tests:
+# access the rest module
+cd rest
+# run spring boot
+mvn spring-boot:run
+
+# if you want to run tests in a specific module, navigate to
+# the desired directory:
+cd core
+# or
+cd ui
+# or
+cd persistence
+# or
+cd rest
+
+# run tests
+mvn test
+```
+
+##### How to run Jacoco report
+
+To create a Jacoco report, you have to first run the test in the module you want to see the results from. Then follow the steps below:
+
+```bash
+# navigate to the apps directory
+cd note-project #(if not)
+
+# run the Jacoco command
+mvn jacoco:report
+```
+
+You can access the results in `target/site/jacoco/index.html`.Located in the module you wish seeing the results from. Summary and reflection of test results can be found in the [release3.md](gr2443\docs\release3\release3.md).
+
+
+
+

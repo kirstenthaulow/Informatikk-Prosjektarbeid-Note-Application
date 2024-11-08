@@ -49,8 +49,11 @@ public class MainViewController {
         this.note = new Note(titleField.getText(), noteArea.getText());
 
         // Save the note to the JSON file and update the display label
-        if (dataAccessLayer.addNote(note)) {  // Use addNoteHTTP method
+        String result = dataAccessLayer.addNote(note);
+        if ("CREATED".equals(result)) {
             savedNoteLabel.setText("Your new note has been saved");
+        } else if ("CONFLICT".equals(result)) {
+            savedNoteLabel.setText("Note with this title already exists.");
         } else {
             savedNoteLabel.setText("Failed to save note");
         }

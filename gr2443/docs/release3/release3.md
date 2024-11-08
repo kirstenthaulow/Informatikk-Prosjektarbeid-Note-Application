@@ -48,23 +48,14 @@ This is an overview over new methods in classes that already existed in release 
   New method added in the ViewNoteController that makes it possible to now edit previous notes.
 
 ---
+## Team Management
 
-## Task management
-In release 3, there were to clear parts: Developing the REST-API and enhancing the application with additional features based on user stories.
+In release 3, we structured our development process by breaking down tasks into individual issues, withe ach team member taking primary responsibility for sepcific issues. However, we didnt establish any "strict" boundaries between REST API and functionality developement between group members. Instead we maintained a close collaboration accross all areas. 
 
-We have c
----
-## Methods for code quality
+Pair programming was used selectivly, depending on the task. Task assignment was primarly based on each persons interests and knowledge, leading to a natural divison of work woithout the need for random assignments methods. 
 
+We tracked our tasks through weekly documentation that outlined each members assignments. Our team met two to three times a week on average to work together and set goals for upcoming week. While this apporeach worked well, we recognized that some of our goals could have been a bit more specific, as they sometimes was a bit too broad and felt hard to overcome at times. 
 
----
-## Tests
+Decisions regarding the applications direction were made during the regular mettings, where we discussed plans and agreed ont the next step. We did not find this problematic in any way. 
 
----
-## Using Gitlab as management and workflow tool
-
----
-## New classes and methods in release 3
-
----
-## user interfad
+Throughout the project, we did fave som unexpected challenges, primarily around coordinating schedules that suited everyone. We used when2meet reguraly to find times that worked for the entire team. Additionally, understanding the requirements was sometimes challenging, and we frequently had to consult with out acadameic advisor to clarify these and ensure we met the ecpected standards.

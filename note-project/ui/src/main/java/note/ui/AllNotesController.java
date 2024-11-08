@@ -17,11 +17,11 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.access.dataAccessLayer;
+import note.access.DataAccessLayer;
 
 public class AllNotesController {
     
-   private dataAccessLayer dataAccessLayer;
+   private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;
@@ -44,7 +44,7 @@ public class AllNotesController {
 
     @FXML
     public void initialize() {
-        dataAccessLayer = new dataAccessLayer();
+        dataAccessLayer = new DataAccessLayer();
         System.out.println("Controller initialized with dataAccesLayer");
         showAllNotes();
     }

@@ -13,7 +13,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.lang.reflect.Type;
 
-public class dataAccessLayer {
+public class DataAccessLayer {
 
     private static final String SERVER_URL = "http://localhost:8080/note-project";
     private final Gson gson = new Gson();

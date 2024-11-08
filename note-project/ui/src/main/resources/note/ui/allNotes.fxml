@@ -39,5 +39,6 @@
             </Label>
          </children>
       </Pane>
+      <Label fx:id="allNotesLabel" layoutX="30.0" layoutY="363.0" prefHeight="17.0" prefWidth="255.0" />
    </children>
 </AnchorPane>

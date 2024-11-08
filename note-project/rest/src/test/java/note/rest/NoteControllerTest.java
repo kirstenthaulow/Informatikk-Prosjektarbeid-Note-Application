@@ -54,28 +54,34 @@ public class NoteControllerTest {
         note3.setTitle("Recipe");
         note3.setContent("2 cups flour, 1 cup sugar.");
 
+        clearNotes();
         setupDefaultNotes();
     }
 
     @Test
     public void testGetAllNotes() throws Exception {
         List<Note> notes = getNotes("/note-project/notes");
-        assertEquals(2, notes.size());
+        assertEquals(3, notes.size());
         it = notes.iterator();
         assertEquals("Shopping List", it.next().getTitle());
         assertEquals("Workout Plan", it.next().getTitle());
+        assertEquals("Recipe", it.next().getTitle());
     }
 
     @Test
     public void testCreateNote() throws Exception {
-        // Add a new note (recipe)
+        // Add a new note (duplicate of note1)
+        Note duplicateNote = new Note();
+        duplicateNote.setTitle("Shopping List");
+        duplicateNote.setContent("Buy milk, eggs, and bread.");
+
         mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(gson.toJson(note3)))
-                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .content(gson.toJson(duplicateNote)))
+                .andExpect(MockMvcResultMatchers.status().isConflict())
                 .andReturn();
 
-        // Check if the note was added
+        // Check if the note was not added
         List<Note> notes = getNotes("/note-project/notes");
         assertEquals(3, notes.size());
     }
@@ -90,8 +96,9 @@ public class NoteControllerTest {
 
         // Check if the note was deleted
         List<Note> notes = getNotes("/note-project/notes");
-        assertEquals(1, notes.size());
+        assertEquals(2, notes.size());
         assertEquals("Shopping List", notes.get(0).getTitle());
+        assertEquals("Recipe", notes.get(1).getTitle());
     }
 
     @Test
@@ -106,30 +113,35 @@ public class NoteControllerTest {
                 .andReturn();
 
         // Verify update
-        Note updatedNote = getNotes("/note-project/notes/title/" + note1.getTitle()).get(0);
+        Note updatedNote = getSingleNote("/note-project/notes/title/" + note1.getTitle());
         assertEquals("Buy milk, eggs, bread, and coffee.", updatedNote.getContent());
     }
 
     @Test
     public void testGetNoteByTitle() throws Exception {
-        Note fetchedNote = getNotes("/note-project/notes/title/Shopping%20List").get(0);
-        assertEquals("Shopping List", fetchedNote.getTitle());
-        assertEquals("Buy milk, eggs, and bread.", fetchedNote.getContent());
+        Note fetchedNote = getSingleNote("/note-project/notes/title/Recipe");
+        assertEquals("Recipe", fetchedNote.getTitle());
+        assertEquals("2 cups flour, 1 cup sugar.", fetchedNote.getContent());
     }
 
-    private List<Note> getNotes(String url) {
-        String jsonNotes;
-        try {
-            jsonNotes = mockMvc.perform(MockMvcRequestBuilders.get(url)
-                    .accept(MediaType.APPLICATION_JSON))
-                    .andExpect(MockMvcResultMatchers.status().isOk())
-                    .andReturn()
-                    .getResponse()
-                    .getContentAsString();
-        } catch (Exception e) {
-            throw new RuntimeException("Could not fetch notes", e);
-        }
+    private List<Note> getNotes(String url) throws Exception {
+        String jsonNotes = mockMvc.perform(MockMvcRequestBuilders.get(url)
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
         return List.of(gson.fromJson(jsonNotes, Note[].class));
+    }
+
+    private Note getSingleNote(String url) throws Exception {
+        String jsonNote = mockMvc.perform(MockMvcRequestBuilders.get(url)
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        return gson.fromJson(jsonNote, Note.class);
     }
 
     private void setupDefaultNotes() throws Exception {
@@ -146,6 +158,22 @@ public class NoteControllerTest {
                 .content(gson.toJson(note2)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andReturn();
+
+        // Add note3
+        mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(gson.toJson(note3)))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
     }
-    
+
+    private void clearNotes() throws Exception {
+        List<Note> notes = getNotes("/note-project/notes");
+        for (Note note : notes) {
+            mockMvc.perform(MockMvcRequestBuilders.delete("/note-project/notes/title/" + note.getTitle())
+                    .accept(MediaType.APPLICATION_JSON))
+                    .andExpect(MockMvcResultMatchers.status().isOk())
+                    .andReturn();
+        }
+    }
 }

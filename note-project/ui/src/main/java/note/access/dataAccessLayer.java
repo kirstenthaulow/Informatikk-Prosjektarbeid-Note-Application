@@ -18,7 +18,7 @@ public class DataAccessLayer {
     private static final String SERVER_URL = "http://localhost:8080/note-project";
     private final Gson gson = new Gson();
 
-    private HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
+    protected HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
         URL url = new URL(SERVER_URL + endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod(method);

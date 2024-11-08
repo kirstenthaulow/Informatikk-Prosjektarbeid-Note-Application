@@ -17,20 +17,5 @@ public class RestServerApplication {
     SpringApplication.run(RestServerApplication.class, args);
   }
 
-  /**
-   * Configures Cross-Origin Resource Sharing (CORS) settings for the application.
-   *
-   * @return registry The CorsRegistry to configure.
-   */
-  @Bean
-  public WebMvcConfigurer corsConfigurer() {
-    return new WebMvcConfigurer() {
-      @Override
-      public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/note-project/**")
-            .allowedOrigins("http://localhost:3000")
-            .allowedMethods("PUT", "POST", "GET", "DELETE");
-      }
-    };
-  }
+  
 }

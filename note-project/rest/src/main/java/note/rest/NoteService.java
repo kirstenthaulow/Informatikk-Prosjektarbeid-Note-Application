@@ -15,7 +15,11 @@ import java.util.Optional;
 @Service
 public class NoteService {
     private final Gson gson = new Gson();
-    private final String fileName = "notes.json";
+    private String fileName = "notes.json"; // Default file name
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
 
     public List<Note> getAllNotes() {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {

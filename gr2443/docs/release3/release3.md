@@ -48,6 +48,24 @@ This is an overview over new methods in classes that already existed in release 
   New method added in the ViewNoteController that makes it possible to now edit previous notes.
 
 ---
+
+## Release 3 user interface
+
+
+## Tests
+- Unit tests i every module to ensure
+  that the layers function correctly.
+
+- Test coverage is verified using JaCoCo
+  to ensure the app's modules are well-tested. More information about how to find JaCoCo reports can be found [here](/note-project\readme.md).
+
+## Methods for code quality
+
+Through the project we have used Checkstyle and Spotbugs to maintain a hight code quality within our project. The use of checkstyle, along with JavaDoc comments, has significantly enhanced the readability of the code.
+(NORA SKRIVER MER HER)
+
+
+
 ## Team Management
 
 In release 3, we structured our development process by breaking down tasks into individual issues, withe ach team member taking primary responsibility for sepcific issues. However, we didnt establish any "strict" boundaries between REST API and functionality developement between group members. Instead we maintained a close collaboration accross all areas. 
@@ -59,3 +77,14 @@ We tracked our tasks through weekly documentation that outlined each members ass
 Decisions regarding the applications direction were made during the regular mettings, where we discussed plans and agreed ont the next step. We did not find this problematic in any way. 
 
 Throughout the project, we did fave som unexpected challenges, primarily around coordinating schedules that suited everyone. We used when2meet reguraly to find times that worked for the entire team. Additionally, understanding the requirements was sometimes challenging, and we frequently had to consult with out acadameic advisor to clarify these and ensure we met the ecpected standards.
+
+### Using GitLab as Tool For Workflow
+
+In this project the team has learned a lot about using GitLab as a tool for team development. At the start few of us had any experience with GitLab. Out limited experience did make it hard for us in the start to understand how things worked and were supposed to do. But over time we felt that it got easier.
+
+By the time we were done with Release 2 we had learned about issues, branching and the use of approval from the other on the team. We began working in seperate branches, moving away from the reliance on the master branch. This shift were a big help for us.
+
+As we continued working on we started using even more of the funtionalities in GitLab. We started using milestines and labels. We also started using a standarized commit message format called "conventional commits". We continued using this approach through release 2 and 3.
+
+---
+

@@ -19,11 +19,9 @@ class NoteServiceTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        // Oppretter en midlertidig fil for testing og initialiserer NoteService
         tempFile = File.createTempFile("test-notes", ".json");
         noteService = new NoteService();
         
-        // Setter filnavnet til NoteService til tempFile
         noteService.setFileName(tempFile.getAbsolutePath());
     }
 
@@ -99,4 +97,3 @@ class NoteServiceTest {
         assertFalse(foundNote.isPresent(), "Deleted note should not be found");
     }
 }
-

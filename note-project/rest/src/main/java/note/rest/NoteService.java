@@ -15,11 +15,10 @@ import java.util.Optional;
 @Service
 public class NoteService {
     private final Gson gson = new Gson();
-    private final String fileName = "notes.json";
-    private String test_fileName;
+    private String fileName = "notes.json"; // Default file name
 
     public void setFileName(String fileName) {
-        this.test_fileName = fileName;
+        this.fileName = fileName;
     }
 
     public List<Note> getAllNotes() {

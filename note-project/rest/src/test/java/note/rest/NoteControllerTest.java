@@ -34,18 +34,14 @@ public class NoteControllerTest {
 
     @BeforeEach
     public void setup() {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+        // Ensure consistent setup across platforms
+        this.mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
     }
 
     @Test
     public void testGetAllNotes() throws Exception {
-        Note note1 = new Note();
-        note1.setTitle("Note 1");
-        note1.setContent("Content 1");
-
-        Note note2 = new Note();
-        note2.setTitle("Note 2");
-        note2.setContent("Content 2");
+        Note note1 = new Note("Note 1", "Content 1");
+        Note note2 = new Note("Note 2", "Content 2");
 
         Mockito.when(noteService.getAllNotes()).thenReturn(Arrays.asList(note1, note2));
 
@@ -57,9 +53,7 @@ public class NoteControllerTest {
 
     @Test
     public void testGetNoteByTitle_Found() throws Exception {
-        Note note = new Note();
-        note.setTitle("Test Note");
-        note.setContent("Test Content");
+        Note note = new Note("Test Note", "Test Content");
 
         Mockito.when(noteService.getNoteByTitle(anyString())).thenReturn(Optional.of(note));
 
@@ -79,43 +73,39 @@ public class NoteControllerTest {
 
     @Test
     public void testCreateNote_Success() throws Exception {
-        Note note = new Note();
-        note.setTitle("New Note");
-        note.setContent("New Content");
+        Note note = new Note("New Note", "New Content");
 
         Mockito.when(noteService.saveNote(any(Note.class))).thenReturn(true);
 
+        String jsonContent = "{\"title\":\"New Note\",\"content\":\"New Content\"}";
+
         mockMvc.perform(post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"title\":\"New Note\",\"content\":\"New Content\"}"))
+                .content(jsonContent))
                 .andExpect(status().isCreated())
                 .andExpect(content().string("Note created successfully"));
     }
 
     @Test
     public void testCreateNote_Conflict() throws Exception {
-        Note note = new Note();
-        note.setTitle("Existing Note");
-        note.setContent("Existing Content");
-
         Mockito.when(noteService.saveNote(any(Note.class))).thenReturn(false);
+
+        String jsonContent = "{\"title\":\"Existing Note\",\"content\":\"Existing Content\"}";
 
         mockMvc.perform(post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"title\":\"Existing Note\",\"content\":\"Existing Content\"}"))
+                .content(jsonContent))
                 .andExpect(status().isConflict())
                 .andExpect(content().string("Note with this title already exists."));
     }
 
     @Test
     public void testUpdateNote() throws Exception {
-        Note updatedNote = new Note();
-        updatedNote.setTitle("Updated Note");
-        updatedNote.setContent("Updated Content");
+        String jsonContent = "{\"title\":\"Updated Note\",\"content\":\"Updated Content\"}";
 
         mockMvc.perform(put("/note-project/notes/title/Existing Note")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"title\":\"Updated Note\",\"content\":\"Updated Content\"}"))
+                .content(jsonContent))
                 .andExpect(status().isOk())
                 .andExpect(content().string("Note updated successfully"));
     }

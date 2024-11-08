@@ -23,11 +23,25 @@
   -fx-padding: 0px;
 }
 
-.custom-listview .list-cell:hover { 
- -fx-background-color: #c8d8fa;
+/* Hover-effekt for cellene */
+.list-cell:hover {
+  -fx-background-color: #e0e0e0;
 }
 
-.custom-listview .list-cell:focused {
-  -fx-background-color: #abc3f5;
-  -fx-text-fill: black;
+/* Valgte celler */
+.list-cell:focused {
+  -fx-background-color: #d6e7f6;
+  -fx-text-fill: #232323;
+}
+
+/* Valgte celler */
+.list-cell:selected {
+  -fx-background-color: #73b9f3;
+  -fx-text-fill: #232323;
+}
+
+.label {
+  -fx-wrap-text: true;
+  -fx-max-width: 400px; /* Sett maksimal bredde for Label */
+  -fx-alignment: bottom-left;
 }

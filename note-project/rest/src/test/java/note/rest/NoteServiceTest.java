@@ -37,11 +37,21 @@ class NoteServiceTest {
         note.setTitle("Test Note");
         note.setContent("This is a test note");
 
-        noteService.saveNote(note);
+        // Save the note for the first time
+        boolean firstSaveResult = noteService.saveNote(note);
+        assertTrue(firstSaveResult, "First save should succeed");
 
         List<Note> notes = noteService.getAllNotes();
         assertEquals(1, notes.size(), "There should be one note in the list");
         assertEquals("Test Note", notes.get(0).getTitle());
+
+        // Attempt to save the same note again
+        boolean secondSaveResult = noteService.saveNote(note);
+        assertFalse(secondSaveResult, "Second save should fail because the note already exists");
+
+        // Verify that the list still contains only one note
+        notes = noteService.getAllNotes();
+        assertEquals(1, notes.size(), "There should still be only one note in the list");
     }
 
     @Test

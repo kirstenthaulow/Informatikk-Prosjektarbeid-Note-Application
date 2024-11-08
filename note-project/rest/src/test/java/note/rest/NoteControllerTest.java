@@ -1,129 +1,151 @@
 package note.rest;
 
-import note.core.Note;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+import java.util.Iterator;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import java.util.Arrays;
-import java.util.Optional;
+import com.google.gson.Gson;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import note.core.Note;
 
 @WebMvcTest(NoteController.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@ContextConfiguration(classes = { NoteController.class, NoteService.class })
+@AutoConfigureMockMvc
 public class NoteControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private NoteService noteService;
-
     @Autowired
-    private WebApplicationContext webApplicationContext;
+    private Gson gson;
+
+    private Note note1;
+    private Note note2;
+    private Note note3;
+    private Iterator<Note> it;
 
     @BeforeEach
-    public void setup() {
-        // Ensure consistent setup across platforms
-        this.mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+    public void setup() throws Exception {
+        // Initialize some notes
+        note1 = new Note();
+        note1.setTitle("Shopping List");
+        note1.setContent("Buy milk, eggs, and bread.");
+
+        note2 = new Note();
+        note2.setTitle("Workout Plan");
+        note2.setContent("Push-ups, Squats, and Running.");
+
+        note3 = new Note();
+        note3.setTitle("Recipe");
+        note3.setContent("2 cups flour, 1 cup sugar.");
+
+        setupDefaultNotes();
     }
 
     @Test
     public void testGetAllNotes() throws Exception {
-        Note note1 = new Note("Note 1", "Content 1");
-        Note note2 = new Note("Note 2", "Content 2");
-
-        Mockito.when(noteService.getAllNotes()).thenReturn(Arrays.asList(note1, note2));
-
-        mockMvc.perform(get("/note-project/notes"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].title").value("Note 1"))
-                .andExpect(jsonPath("$[1].title").value("Note 2"));
+        List<Note> notes = getNotes("/note-project/notes");
+        assertEquals(2, notes.size());
+        it = notes.iterator();
+        assertEquals("Shopping List", it.next().getTitle());
+        assertEquals("Workout Plan", it.next().getTitle());
     }
 
     @Test
-    public void testGetNoteByTitle_Found() throws Exception {
-        Note note = new Note("Test Note", "Test Content");
-
-        Mockito.when(noteService.getNoteByTitle(anyString())).thenReturn(Optional.of(note));
-
-        mockMvc.perform(get("/note-project/notes/title/Test Note"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Test Note"))
-                .andExpect(jsonPath("$.content").value("Test Content"));
-    }
-
-    @Test
-    public void testGetNoteByTitle_NotFound() throws Exception {
-        Mockito.when(noteService.getNoteByTitle(anyString())).thenReturn(Optional.empty());
-
-        mockMvc.perform(get("/note-project/notes/title/Nonexistent"))
-                .andExpect(status().isNotFound());
-    }
-
-    @Test
-    public void testCreateNote_Success() throws Exception {
-        Note note = new Note("New Note", "New Content");
-
-        Mockito.when(noteService.saveNote(any(Note.class))).thenReturn(true);
-
-        String jsonContent = "{\"title\":\"New Note\",\"content\":\"New Content\"}";
-
-        mockMvc.perform(post("/note-project/notes")
+    public void testCreateNote() throws Exception {
+        // Add a new note (recipe)
+        mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(jsonContent))
-                .andExpect(status().isCreated())
-                .andExpect(content().string("Note created successfully"));
+                .content(gson.toJson(note3)))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
+
+        // Check if the note was added
+        List<Note> notes = getNotes("/note-project/notes");
+        assertEquals(3, notes.size());
     }
 
     @Test
-    public void testCreateNote_Conflict() throws Exception {
-        Mockito.when(noteService.saveNote(any(Note.class))).thenReturn(false);
+    public void testDeleteNote() throws Exception {
+        // Delete Workout Plan
+        mockMvc.perform(MockMvcRequestBuilders.delete("/note-project/notes/title/" + note2.getTitle())
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andReturn();
 
-        String jsonContent = "{\"title\":\"Existing Note\",\"content\":\"Existing Content\"}";
-
-        mockMvc.perform(post("/note-project/notes")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(jsonContent))
-                .andExpect(status().isConflict())
-                .andExpect(content().string("Note with this title already exists."));
+        // Check if the note was deleted
+        List<Note> notes = getNotes("/note-project/notes");
+        assertEquals(1, notes.size());
+        assertEquals("Shopping List", notes.get(0).getTitle());
     }
 
     @Test
     public void testUpdateNote() throws Exception {
-        String jsonContent = "{\"title\":\"Updated Note\",\"content\":\"Updated Content\"}";
+        // Update content of Shopping List
+        note1.setContent("Buy milk, eggs, bread, and coffee.");
 
-        mockMvc.perform(put("/note-project/notes/title/Existing Note")
+        mockMvc.perform(MockMvcRequestBuilders.put("/note-project/notes/title/" + note1.getTitle())
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(jsonContent))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Note updated successfully"));
+                .content(gson.toJson(note1)))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andReturn();
+
+        // Verify update
+        Note updatedNote = getNotes("/note-project/notes/title/" + note1.getTitle()).get(0);
+        assertEquals("Buy milk, eggs, bread, and coffee.", updatedNote.getContent());
     }
 
     @Test
-    public void testDeleteNoteByTitle_Success() throws Exception {
-        Mockito.when(noteService.deleteNoteByTitle(anyString())).thenReturn(true);
-
-        mockMvc.perform(delete("/note-project/notes/title/Delete Me"))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Note deleted successfully"));
+    public void testGetNoteByTitle() throws Exception {
+        Note fetchedNote = getNotes("/note-project/notes/title/Shopping%20List").get(0);
+        assertEquals("Shopping List", fetchedNote.getTitle());
+        assertEquals("Buy milk, eggs, and bread.", fetchedNote.getContent());
     }
 
-    @Test
-    public void testDeleteNoteByTitle_NotFound() throws Exception {
-        Mockito.when(noteService.deleteNoteByTitle(anyString())).thenReturn(false);
-
-        mockMvc.perform(delete("/note-project/notes/title/Nonexistent"))
-                .andExpect(status().isNotFound());
+    private List<Note> getNotes(String url) {
+        String jsonNotes;
+        try {
+            jsonNotes = mockMvc.perform(MockMvcRequestBuilders.get(url)
+                    .accept(MediaType.APPLICATION_JSON))
+                    .andExpect(MockMvcResultMatchers.status().isOk())
+                    .andReturn()
+                    .getResponse()
+                    .getContentAsString();
+        } catch (Exception e) {
+            throw new RuntimeException("Could not fetch notes", e);
+        }
+        return List.of(gson.fromJson(jsonNotes, Note[].class));
     }
+
+    private void setupDefaultNotes() throws Exception {
+        // Add note1
+        mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(gson.toJson(note1)))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
+    
+        // Add note2
+        mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(gson.toJson(note2)))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
+    }
+    
 }

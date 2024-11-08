@@ -51,13 +51,10 @@ public class MainViewController {
         // Save the note to the JSON file and update the display label
         String result = dataAccessLayer.addNote(note);
         if ("CREATED".equals(result)) {
-            savedNoteLabel.setText("Your new note is saved via REST API");
-            System.out.println("Your note has been saved via REST API");
+            savedNoteLabel.setText("Your new note has been saved");
         } else if ("CONFLICT".equals(result)) {
             savedNoteLabel.setText("Note with this title already exists.");
-            System.out.println("Note with this title already exists.");
         } else {
-            System.err.println("An error occurred while saving note");
             savedNoteLabel.setText("Failed to save note");
         }
     }

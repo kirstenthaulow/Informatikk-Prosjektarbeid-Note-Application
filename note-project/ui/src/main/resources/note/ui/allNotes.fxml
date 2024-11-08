@@ -1,27 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="allNotesRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.AllNotesController">
+<AnchorPane fx:id="allNotesRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="465.0" style="-fx-background-color: #ffffff;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="note.ui.AllNotesController">
    <children>
-      <Button fx:id="viewNoteButton" layoutX="343.0" layoutY="289.0" mnemonicParsing="false" onAction="#switchToViewNote" prefWidth="97.5" text="View note" />
-      <Label layoutX="33.0" layoutY="24.0" text="NOTES">
-         <font>
-            <Font name="System Bold" size="24.0" />
-         </font>
-      </Label>
+      <Button fx:id="viewNoteButton" layoutX="343.0" layoutY="289.0" mnemonicParsing="false" onAction="#switchToViewNote" prefWidth="97.5" styleClass="my-button" text="View note" />
       <Button fx:id="newNoteButton" layoutX="343.0" layoutY="330.0" mnemonicParsing="false" onAction="#switchToMainView" text="Write new note" />
-      <Label layoutX="33.0" layoutY="59.0" text="Showing all notes:" />
-      <TextField fx:id="searchField" layoutX="30.0" layoutY="404.0" onKeyReleased="#filterNotes" />
-      <Button fx:id="searchNoteButton" layoutX="187.0" layoutY="404.0" mnemonicParsing="false" onAction="#filterNotes" text="Search" />
-      <Text layoutX="33.0" layoutY="396.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search for notes:" />
-      <ListView fx:id="noteListView" layoutX="29.0" layoutY="89.0" prefHeight="218.0" prefWidth="287.0" />
-      <Button fx:id="deleteNoteButton" layoutX="343.0" layoutY="371.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="98.0" text="Delete Note" onAction="#deleteNote" />
+      <Label layoutX="33.0" layoutY="95.0" text="ALL NOTES">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font></Label>
+      <TextField fx:id="searchField" layoutX="27.0" layoutY="404.0" onKeyReleased="#filterNotes" />
+      <Button fx:id="searchNoteButton" layoutX="184.0" layoutY="404.0" mnemonicParsing="false" onAction="#filterNotes" text="Search" />
+      <Text layoutX="30.0" layoutY="396.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search for notes:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Text>
+      <ListView fx:id="noteListView" layoutX="30.0" layoutY="123.0" prefHeight="234.0" prefWidth="287.0">
+         <styleClass>
+            <String fx:value="custom-listview" />
+            <String fx:value="list-cell" />
+         </styleClass></ListView>
+      <Button fx:id="deleteNoteButton" layoutX="343.0" layoutY="371.0" mnemonicParsing="false" onAction="#deleteNote" prefHeight="25.0" prefWidth="98.0" text="Delete Note" />
+      <Pane prefHeight="55.0" prefWidth="465.0" style="-fx-background-color: #1E3859;">
+         <children>
+            <Label layoutX="194.0" layoutY="10.0" text="NOTES" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Label fx:id="allNotesLabel" layoutX="30.0" layoutY="355.0" prefHeight="25.0" prefWidth="287.0" />
    </children>
 </AnchorPane>

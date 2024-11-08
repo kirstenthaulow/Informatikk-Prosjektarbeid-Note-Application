@@ -34,10 +34,18 @@ public class NoteService {
             .findFirst();
     }
 
-    public void saveNote(Note note) {
+    public boolean saveNote(Note note) {
+        if (noteExists(note.getTitle())) {
+            return false;
+        }
         List<Note> notes = getAllNotes();
         notes.add(note);
         writeNotesToFile(notes);
+        return true;
+    }
+
+    public boolean noteExists(String title) {
+        return getNoteByTitle(title).isPresent();
     }
 
     public void updateNoteByTitle(String title, Note updatedNote) {
@@ -52,13 +60,6 @@ public class NoteService {
         writeNotesToFile(notes);
     }
 
-    private void writeNotesToFile(List<Note> notes) {
-        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
-            gson.toJson(notes, writer);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
     public boolean deleteNoteByTitle(String title) {
         List<Note> notes = getAllNotes();
         boolean removed = notes.removeIf(note -> note.getTitle().equalsIgnoreCase(title));
@@ -66,5 +67,13 @@ public class NoteService {
             writeNotesToFile(notes);
         }
         return removed;
+    }
+
+    private void writeNotesToFile(List<Note> notes) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+            gson.toJson(notes, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -30,9 +30,12 @@ public class NoteController {
     }
 
     @PostMapping("/notes")
-    public ResponseEntity<Note> createNote(@RequestBody Note newNote) {
-        noteService.saveNote(newNote);
-        return ResponseEntity.status(HttpStatus.CREATED).body(newNote);
+    public ResponseEntity<String> createNote(@RequestBody Note newNote) {
+        if (noteService.saveNote(newNote)) {
+            return ResponseEntity.status(HttpStatus.CREATED).body("Note created successfully");
+        } else {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Note with this title already exists.");
+        }
     }
 
     @PutMapping("/notes/title/{title}")
@@ -40,6 +43,7 @@ public class NoteController {
         noteService.updateNoteByTitle(title, updatedNote);
         return ResponseEntity.ok("Note updated successfully");
     }
+
     @DeleteMapping("/notes/title/{title}")
     public ResponseEntity<String> deleteNoteByTitle(@PathVariable String title) {
         boolean deleted = noteService.deleteNoteByTitle(title);

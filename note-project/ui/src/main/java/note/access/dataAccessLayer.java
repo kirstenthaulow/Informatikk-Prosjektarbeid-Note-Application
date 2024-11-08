@@ -29,7 +29,7 @@ public class dataAccessLayer {
         return conn;
     }
 
-    public boolean addNote(Note note) {
+    public String addNote(Note note) {
         try {
             HttpURLConnection conn = setupConnection("/notes", "POST");
             String jsonInputString = gson.toJson(note);
@@ -37,10 +37,17 @@ public class dataAccessLayer {
                 byte[] input = jsonInputString.getBytes("utf-8");
                 os.write(input, 0, input.length);
             }
-            return conn.getResponseCode() == HttpURLConnection.HTTP_CREATED;
+            int responseCode = conn.getResponseCode();
+            if (responseCode == HttpURLConnection.HTTP_CREATED) {
+                return "CREATED";
+            } else if (responseCode == HttpURLConnection.HTTP_CONFLICT) {
+                return "CONFLICT";
+            } else {
+                return "ERROR";
+            }
         } catch (IOException e) {
             e.printStackTrace();
-            return false;
+            return "ERROR";
         }
     }
 

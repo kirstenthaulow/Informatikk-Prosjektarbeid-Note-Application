@@ -13,18 +13,23 @@ A look into how to app looks like under different interactions with the applicat
 #### The Main view
 Mainview is the first page the user sees when they open the app. It gives the user 2 choices: to write a new note or to look into their prior notes.This is done by pressing the "show all notes" button.
 
-![mainView](/assets\release3_mainView.png)
+![mainView](/gr2443\docs\release3\resources\release3_mainView.png)
 
 #### AllNotes view
 This is the page the user access when pressing the "show all notes" button in the main view. Here you can see a list of all the the notes the user has written in a easy and readable way.
  The user can search through the notes by using searching up titles. This filters the notes by its title and shows the notes that its title matches the prompt. The user can also delete notes and view the content of selected note.
 
-![allNotesView](/assets\release3_allNotesView.png)
+![allNotesView](/gr2443\docs\release3\resources\release3_allNotesView.png)
 
 #### viewNote view
 This is the page that shows up when the user has selected a note and pressed the "view note" button. Here the user can see the notes full content and edit the conent if they want to.
 
-![viewNoteView](/assets\release3_viewNoteView.png)
+![viewNoteView](/gr2443\docs\release3\resources\release3_viewNoteView.png)
+
+### Filter Notes
+Example of how it looks when the user filters notes by title.
+![filterNoteView](/gr2443\docs\release3\resources\release3_filterNoteView.png)
+
 
 ---
 ## How to run the app

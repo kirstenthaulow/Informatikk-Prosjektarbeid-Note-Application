@@ -49,9 +49,6 @@ This is an overview over new methods in classes that already existed in release 
 
 ---
 
-## Release 3 user interface
-
-
 ## Tests
 - Unit tests i every module to ensure
   that the layers function correctly.
@@ -76,7 +73,7 @@ We tracked our tasks through weekly documentation that outlined each members ass
 
 Decisions regarding the applications direction were made during the regular mettings, where we discussed plans and agreed ont the next step. We did not find this problematic in any way. 
 
-Throughout the project, we did fave som unexpected challenges, primarily around coordinating schedules that suited everyone. We used when2meet reguraly to find times that worked for the entire team. Additionally, understanding the requirements was sometimes challenging, and we frequently had to consult with out acadameic advisor to clarify these and ensure we met the ecpected standards.
+Read more about our challenges in the project in the [challenges.md](/gr2443\docs\release3\challenges.md)
 
 ### Using GitLab as Tool For Workflow
 

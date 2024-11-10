@@ -23,6 +23,7 @@ This is group 43's project in the course IT1901. We have made a note app that le
 ---
 ### Project Structure
 ```
+gr2443
 ├── assets
 ├── gr2443
 │   └── docs
@@ -36,49 +37,20 @@ This is group 43's project in the course IT1901. We have made a note app that le
 │   ├── core
 │   │   └── src
 │   │       ├── main
-│   │       │   └── java
-│   │       │       └── note
-│   │       │           ├── core
-│   │       │           └── serializers
 │   │       └── test
-│   │           └── java
-│   │               └── note
-│   │                   ├── core
-│   │                   └── serializers
 │   ├── persistence
 │   │   └── src
 │   │       ├── main
-│   │       │   └── java
-│   │       │       └── note
-│   │       │           └── persistence
 │   │       └── test
-│   │           └── java
-│   │               └── note
-│   │                   └── persistence
 │   ├── rest
 │   │   └── src
 │   │       ├── main
-│   │       │   └── java
-│   │       │       └── note
-│   │       │           └── rest
 │   │       └── test
-│   │           └── java
-│   │               └── note
-│   │                   └── rest
 │   └── ui
 │       └── src
 │           ├── main
-│           │   ├── java
-│           │   │   └── note
-│           │   │       ├── access
-│           │   │       └── ui
-│           │   └── resources
-│           │       └── note
-│           │           └── ui
 │           └── test
-│               └── java
-│                   └── note
-│                       └── ui
+
 ```
 
 

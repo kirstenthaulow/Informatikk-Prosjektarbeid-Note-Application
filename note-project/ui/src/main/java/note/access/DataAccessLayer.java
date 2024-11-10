@@ -77,7 +77,7 @@ public class DataAccessLayer {
             HttpURLConnection conn = setupConnection("/notes", "GET");
             conn.setRequestProperty("Accept", "application/json");
             if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                try (Scanner scanner = new Scanner(conn.getInputStream())) {
+                try (Scanner scanner = new Scanner(conn.getInputStream(), "UTF-8")) {
                     StringBuilder response = new StringBuilder();
                     while (scanner.hasNext()) {
                         response.append(scanner.nextLine());
@@ -104,7 +104,7 @@ public class DataAccessLayer {
             HttpURLConnection conn = setupConnection("/notes/title/" + title, "GET");
             conn.setRequestProperty("Accept", "application/json");
             if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                try (Scanner scanner = new Scanner(conn.getInputStream())) {
+                try (Scanner scanner = new Scanner(conn.getInputStream(), "UTF-8")) {
                     StringBuilder response = new StringBuilder();
                     while (scanner.hasNext()) {
                         response.append(scanner.nextLine());

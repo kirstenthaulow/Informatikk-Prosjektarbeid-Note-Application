@@ -4,10 +4,19 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
 import note.core.Note;
 import note.serializers.NoteTypeAdapter;
 
@@ -111,6 +120,7 @@ public class NoteHandler {
                 Note newNote = new Note(title, content);
 
                 notes.add(newNote);
+            }
             }
 
             return new ArrayList<>(notes);

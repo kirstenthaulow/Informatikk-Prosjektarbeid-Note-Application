@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.api.FxRobot;
@@ -61,6 +62,14 @@ public class MainViewControllerTest extends ApplicationTest {
         allNotesButton = lookup("#allNotesButton").query();
     }
 
+    @AfterEach
+    public void clearData() {
+        DataAccessLayer dal = new DataAccessLayer();
+        for (Note note : dal.getAllNotes()) {
+            dal.deleteNoteByTitle(note.getTitle());
+        }
+    }
+
     @Test
     public void testSaveButton() {
         // Check that UI components exist
@@ -71,7 +80,7 @@ public class MainViewControllerTest extends ApplicationTest {
         assertNotNull(savedNoteLabel);
         
         // Simulate user input
-        robot.clickOn(titleField).write("Test Title");
+        robot.clickOn(titleField).write("Unique test Title");
         robot.clickOn(noteArea).write("This is a test note");
 
         // Click on save button

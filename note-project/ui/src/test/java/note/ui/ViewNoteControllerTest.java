@@ -4,12 +4,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+
+import note.core.Note;
+
+import com.google.gson.Gson;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -32,6 +39,7 @@ public class ViewNoteControllerTest extends ApplicationTest {
     private Label savedNoteLabel;
     private Button saveEditButton;
     private Button writeNewNoteButton;
+    private Label noteTitleLabel;
 
     private FxRobot robot = new FxRobot();
 
@@ -104,12 +112,25 @@ public class ViewNoteControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
+    @Test
+    public void testSaveEdit() {
+        Platform.runLater(() -> {
+            noteTitleLabel.setText("Testnotat");
+            viewNoteArea.setText("Testnotat innhold");
+        });
+
+        WaitForAsyncUtils.waitForFxEvents();
+
+        assertEquals("Testnotat innhold", viewNoteArea.getText());
+    }
+    
     /**
      * Tests the save edit button functionality.
      */
     @Test
     public void testSaveEditButton() {
         // Simulate user editing the note
+
         Platform.runLater(() -> {
             viewNoteArea.setText("Edited note content");
             saveEditButton.fire();
@@ -120,6 +141,8 @@ public class ViewNoteControllerTest extends ApplicationTest {
 
         // Verify that the save message is displayed
         assertEquals("Your edit is saved", savedNoteLabel.getText());
+        assertEquals("Edited note content", viewNoteArea.getText());
+        assertEquals("Testnotat", noteTitleLabel.getText());
     }
 
     /**

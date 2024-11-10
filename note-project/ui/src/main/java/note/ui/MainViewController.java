@@ -13,19 +13,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.access.DataAccessLayer;
 import note.core.Note;
-import note.access.dataAccessLayer;
 
-/**
- * The MainViewController class is responsible for handling user interactions
- * with the main view of the note application. It manages the creation and
- * saving
- * of notes, as well as switching to the "All Notes" view.
- */
 public class MainViewController {
 
     private Note note;
-    private dataAccessLayer dataAccessLayer;
+    private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button saveNoteButton;
@@ -48,22 +42,17 @@ public class MainViewController {
      * prints a message to the console indicating that the controller has been
      * initialized.
      */
+
     @FXML
     public void initialize() {
-        dataAccessLayer = new dataAccessLayer();
-        System.out.println("Controller initialized with dataAccessLayer");
+        dataAccessLayer = new DataAccessLayer();
+        System.out.println("Controller initialized with DataAccessLayer");
     }
 
-    /**
-     * Saves the text from the title field and note area into a new note object.
-     * The note is then written to a JSON file and a confirmation message is
-     * displayed.
-     * If an error occurs during the save process, an error message is printed to
-     * the console.
-     *
-     * @throws IOException if an error occurs while writing the note to the JSON
-     *                     file.
-     */
+    public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {
+        this.dataAccessLayer = dataAccessLayer;
+    }
+
     @FXML
     private void saveText() {
         // Create a new note object

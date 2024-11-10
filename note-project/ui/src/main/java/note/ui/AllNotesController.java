@@ -17,7 +17,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.access.dataAccessLayer;
+import note.access.DataAccessLayer;
 
 /**
  * Controller for managing all notes in the application.
@@ -25,8 +25,8 @@ import note.access.dataAccessLayer;
  * deleting notes.
  */
 public class AllNotesController {
-
-    private dataAccessLayer dataAccessLayer;
+    
+   private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;
@@ -54,8 +54,8 @@ public class AllNotesController {
      */
     @FXML
     public void initialize() {
-        dataAccessLayer = new dataAccessLayer();
-        System.out.println("Controller initialized with dataAccesLayer");
+        dataAccessLayer = new DataAccessLayer();
+        System.out.println("Controller initialized with DataAccesLayer");
         showAllNotes();
     }
 

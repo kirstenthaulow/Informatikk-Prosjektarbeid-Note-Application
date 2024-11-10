@@ -14,7 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.access.dataAccessLayer;
+import note.access.DataAccessLayer;
 
 /**
  * Controller class for the view note UI.
@@ -23,7 +23,7 @@ import note.access.dataAccessLayer;
 public class ViewNoteController {
 
     Note note;
-    private dataAccessLayer dataAccessLayer = new dataAccessLayer();
+    private DataAccessLayer dataAccessLayer = new DataAccessLayer();
 
     @FXML
     private TextArea viewNoteArea;

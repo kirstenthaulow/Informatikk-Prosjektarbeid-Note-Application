@@ -40,10 +40,28 @@ src/
 The [NoteService](/note-project/rest/src/main/java/note/rest/NoteService.java) provides functionality for manipulating data:
 
 - ##### Saving notes: ##### 
-  Notes are stored as a list of JSON objects, where each note contains the fields "title" and "content". The saveNote() method ensures that new notes are added to the list. This method checks for file existence and handles cases where the file already exists.
+  Notes are stored as a list of JSON objects, where each note contains the fields "title" and "content". The saveNote() method ensures that new notes are added to the list. This method checks for file existence and handles cases where the file already exists. The response for this api call should look like this:
+  ```bash
+  {
+    "title": "Test Title",
+    "content": "Some content"
+  }
+    ``` 
 
 - ##### Reading notes: #####
-  The getAllNotes() method reads all stored notes from a JSON file and returns them as a list of Note objects. If no notes are found, it returns an empty list. There is also a method for getting a specified note, getNoteByTitle(), which is used for opening a note to read it.
+  The getAllNotes() method reads all stored notes from a JSON file and returns them as a list of Note objects. If no notes are found, it returns an empty list. There is also a method for getting a specified note, getNoteByTitle(), which is used for opening a note to read it. The response for this api call should look like this
+  ```bash
+  [
+    {
+    "title": "Test Title",
+    "content": "Some content"
+    },
+    {
+    "title": "Test Title 2",
+    "content": "Some other content"
+    }
+  ]
+    ``` 
 
 - ##### Updating notes: #####
   The updateNoteByTitle() uses the getAllNotes() and finds the one that matches the given note title. It then updates the "content" field of the note with new content provided by the user.

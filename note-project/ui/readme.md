@@ -94,10 +94,4 @@ The ControllerTest class tests key UI functionalities in the JavaFX note-taking 
 ---
 
 
-## User stories
-
-- As a student I should be able to write down my notes and have them saved in a file, so that I can return and review them later.
-- I should be able to switch between creating new notes and viewing all my saved notes.
-- I should be able to filter my notes by title, edit them and delete them.
-
 

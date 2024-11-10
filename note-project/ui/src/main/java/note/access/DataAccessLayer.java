@@ -13,7 +13,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.lang.reflect.Type;
 
-public class dataAccessLayer {
+public class DataAccessLayer {
 
     private static final String SERVER_URL = "http://localhost:8080/note-project";
     private final Gson gson = new Gson();
@@ -26,7 +26,7 @@ public class dataAccessLayer {
      * @return The configured HttpURLConnection.
      * @throws IOException If an I/O error occurs.
      */
-    private HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
+    protected HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
         URL url = new URL(SERVER_URL + endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod(method);

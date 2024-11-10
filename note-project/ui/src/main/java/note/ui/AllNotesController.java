@@ -45,7 +45,7 @@ public class AllNotesController {
     @FXML
     public void initialize() {
         dataAccessLayer = new DataAccessLayer();
-        System.out.println("Controller initialized with dataAccesLayer");
+        System.out.println("Controller initialized with DataAccesLayer");
         showAllNotes();
     }
 

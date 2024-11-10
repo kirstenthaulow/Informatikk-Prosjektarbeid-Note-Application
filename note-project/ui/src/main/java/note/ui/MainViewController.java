@@ -38,7 +38,7 @@ public class MainViewController {
     @FXML
     public void initialize() {
         dataAccessLayer = new DataAccessLayer();
-        System.out.println("Controller initialized with dataAccessLayer");
+        System.out.println("Controller initialized with DataAccessLayer");
     }
 
     public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {

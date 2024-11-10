@@ -21,8 +21,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import note.core.Note;
 import note.access.DataAccessLayer;
+import note.core.Note;
 
 public class MainViewControllerTest extends ApplicationTest {
 
@@ -42,6 +42,10 @@ public class MainViewControllerTest extends ApplicationTest {
         if (root == null) {
             throw new IOException("FXML file not loaded correctly!");
         }
+
+        MainViewController controller = fxmlLoader.getController();
+        DataAccessLayer dataAccessLayer = new DataAccessLayer();
+        controller.setDataAccessLayer(dataAccessLayer);
 
         Scene scene = new Scene(root);
         stage.setScene(scene);

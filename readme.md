@@ -22,9 +22,65 @@ This is group 43's project in the course IT1901. We have made a note app that le
 
 ---
 ### Project Structure
+```
+├── assets
+├── gr2443
+│   └── docs
+│       ├── release1
+│       ├── release2
+│       └── release3
+│           └── diagrams
+├── note-project
+│   ├── .vscode
+│   ├── config
+│   ├── core
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       └── note
+│   │       │           ├── core
+│   │       │           └── serializers
+│   │       └── test
+│   │           └── java
+│   │               └── note
+│   │                   ├── core
+│   │                   └── serializers
+│   ├── persistence
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       └── note
+│   │       │           └── persistence
+│   │       └── test
+│   │           └── java
+│   │               └── note
+│   │                   └── persistence
+│   ├── rest
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       └── note
+│   │       │           └── rest
+│   │       └── test
+│   │           └── java
+│   │               └── note
+│   │                   └── rest
+│   └── ui
+│       └── src
+│           ├── main
+│           │   ├── java
+│           │   │   └── note
+│           │   │       ├── access
+│           │   │       └── ui
+│           │   └── resources
+│           │       └── note
+│           │           └── ui
+│           └── test
+│               └── java
+│                   └── note
+│                       └── ui
+```
 
-Her legges til en struktur når alt er ferdig.
-A more detailed structure overview for each module can be found in the documentation for each module. 
 
 ### Release Documentation
 __[- Release 1 -](/gr2443/docs/release1/release1.md)__

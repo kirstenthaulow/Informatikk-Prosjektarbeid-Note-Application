@@ -62,7 +62,12 @@ This is an overview over new methods in classes that already existed in release 
 ## Methods for code quality
 
 Through the project we have used Checkstyle and Spotbugs to maintain a hight code quality within our project. The use of checkstyle, along with JavaDoc comments, has significantly enhanced the readability of the code.
-(NORA SKRIVER MER HER)
+
+Checkstyle is a tool for enforcing coding stanards and helps maintain best practice. We have used it to maintain a consistent style of code, improve readability and detect potential issues. A few examples of things we have checked for are indentation, line length and parameter and method names. All the checks can be seen in the checkstyle.xml-file in the config-folder.
+
+Spotbugs is a tool we have used for analyzing potential bugs, performance issues, and security vulnerabilities. An example of a bug we got that we fixed was a warning for dodgy code because of not specifying an encoding. This gave us the opportunity to discover and fix this error and better our code.
+
+Lastly we have used JavaDocs to document the classes and methods, so readability and understandability will be better understandable for others.
 
 
 

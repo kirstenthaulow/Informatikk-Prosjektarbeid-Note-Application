@@ -11,8 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import note.core.Note;
 import note.access.DataAccessLayer;
+import note.core.Note;
 
 public class MainViewController {
     
@@ -35,12 +35,14 @@ public class MainViewController {
     private TextField titleField;
 
 
-
-
     @FXML
     public void initialize() {
         dataAccessLayer = new DataAccessLayer();
         System.out.println("Controller initialized with dataAccessLayer");
+    }
+
+    public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {
+        this.dataAccessLayer = dataAccessLayer;
     }
 
     @FXML

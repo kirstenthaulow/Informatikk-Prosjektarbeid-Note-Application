@@ -8,8 +8,46 @@ Users have the opportunity to add, edit, or delete notes. The user can edit the 
 The app doesnt allow duplicates in titles, we chosed to do this because it creates an unique ID for each title. It is also a natural choice considering that the user only can view the titles of the notes in the list view. This also make the way to edit a note more convinient. 
 
 ---
+
+## How to run the app
+Here is a tutorial on how to run the project with maven
+
+```bash
+# navigate to the apps directory
+cd note-project #(if not)
+
+# access the rest module
+cd rest
+
+# run spring boot
+mvn spring-boot:run
+
+# go back to the app folder
+cd ..
+
+# run clean and install
+mvn clean install #-DskipTests if you want to skip tests
+
+# access the ui module
+cd ui
+
+# run the app
+mvn javafx:run
+```
+
+---
+## User stories
+
+- As a student, I should be able to write down my notes and have them saved in a file, so that I can return and review them later.
+- As a student, I should be able to view all my saved notes, so that I can eaasily access them.
+- As a student, I should be able to filter my notes by title, so I can keep them organized.
+- As a student, I should be able to edit my notes that are already made, so that I can take a break from writing my note and come back later to finish it.
+- As a student, I should be able to delete a selected file, so that I can keep my files tidy and organized.
+
+
+
 ## User Interface
-A look into how to app looks like under different interactions with the application. 
+A look into what the app looks like under different interactions with the application. 
 #### The Main view
 Mainview is the first page the user sees when they open the app. It gives the user 2 choices: to write a new note or to look into their prior notes.This is done by pressing the "show all notes" button.
 
@@ -32,28 +70,7 @@ Example of how it looks when the user filters notes by title.
 
 
 ---
-## How to run the app
-Here is a tutorial on how to run the project with maven
 
-```bash
-# navigate to the apps directory
-cd note-project #(if not)
-
-# access the rest module
-cd rest
-
-# run spring boot
-mvn spring-boot:run
-
-# run clean and install
-mvn clean install #-DskipTests if you want to skip tests
-
-# access the ui module
-cd ui
-
-# run the app
-mvn javafx:run
-```
 
 ## How to run tests and jacoco reports
 It is also possible to  run tests for each module if thats wanted. You can do that by using `mvn clean install` or by using `mvn test` if you only want tu run the tests.

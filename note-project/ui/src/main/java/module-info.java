@@ -5,6 +5,7 @@ module note.ui {
     requires javafx.fxml;
     requires javafx.graphics;
     exports note.access;
+    exports note.ui;
 
     opens note.ui to javafx.graphics, javafx.fxml;
 }

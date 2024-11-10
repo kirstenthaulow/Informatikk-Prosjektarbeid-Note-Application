@@ -29,6 +29,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.access.DataAccessLayer;
 import note.core.Note;
 import note.core.NoteList;
 import note.persistence.NoteHandler;
@@ -38,6 +39,7 @@ public class AllNotesControllerTest extends ApplicationTest {
     Note note;
     NoteList noteList;
     NoteHandler noteHandler;
+    DataAccessLayer dataAccessLayer = new DataAccessLayer();
 
     private Button viewNoteButton;
     private Button newNoteButton;
@@ -45,6 +47,7 @@ public class AllNotesControllerTest extends ApplicationTest {
     private Button searchNoteButton;
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
+    private Label allNotesLabel;
 
     private FxRobot robot = new FxRobot();
     
@@ -189,6 +192,9 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertTrue(!noteListView.getItems().contains(testNote), "The note should be deleted from the list view");
         assertEquals(originalNumberofItems - 1, currentNumberofItems, "The number of notes should be reduced by 1");
     }
+
+
+
 
     @Test
     public void testDeleteNoteWithNullSelection() {

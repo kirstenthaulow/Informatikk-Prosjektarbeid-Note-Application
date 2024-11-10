@@ -3,7 +3,7 @@ In the third release, our team has focused on refining and expanding the note-ta
 
 We have introduced several new features in this latest update. Firstly, the user can now delete and edit their previous created notes. We have also updated the interface of the app to make it look more appealing and with buttons that have a clear contrast with the background.
 
-The biggest change in this release is the introduction of the REST API. We have implemented a REST API using Spring Boot, allowing remote access to all note management functionalities. This API includes endpoints for creating, updating and deleting notes. The UI is now configured for interaction with a REST-appi. For more details on the API go [here](/note-project\rest\README.md).
+The biggest change in this release is the introduction of the REST API. We have implemented a REST API using Spring Boot, allowing remote access to all note management functionalities. This API includes endpoints for creating, updating and deleting notes. The UI is now configured for interaction with a REST-appi. For more details on the API go [here](/note-project/rest/README.md).
 
 ---
 
@@ -34,11 +34,11 @@ The user interface has been updated. It has a more modern look with clearer cont
 
 ## New classes and methods
 #### Classes:
-- ##### [NoteController.java](/note-project\rest\src\main\java\note\rest\NoteController.java)
-- ##### [NoteService.java](/note-project\rest\src\main\java\note\rest\NoteService.java)
-- ##### [RestServerApplication.java](/note-project\rest\src\main\java\note\rest\RestServerApplication.java)
+- ##### [NoteController.java](/note-project/rest/src/main/java/note/rest/NoteController.java)
+- ##### [NoteService.java](/note-project/rest/src/main/java/note/rest/NoteService.java)
+- ##### [RestServerApplication.java](/note-project/rest/src/main/java/note/rest/RestServerApplication.java)
 
-More detailed information about each class [here](/note-project\rest\README.md)
+More detailed information about each class [here](/note-project/rest/README.md)
 
 #### Methods
 This is an overview over new methods in classes that already existed in release 2.

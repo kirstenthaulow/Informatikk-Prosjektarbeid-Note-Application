@@ -1,5 +1,5 @@
 # GR2443 - IT1901 - The Note Project
-This is group 43's project in the course IT1901. We have made a note app that lets a user create notes, delete notes, edit notes and search its previous notes. More info about the note project in itself can be found [here](note-project\ui\readme.md).
+This is group 43's project in the course IT1901. We have made a note app that lets a user create notes, delete notes, edit notes and search its previous notes. More info about the note project in itself can be found [here](note-project/readme.md).
 
 ### Technologies used
 - [**_Java_ 17.0.12**](https://www.oracle.com/java/technologies/downloads/#java17)
@@ -33,10 +33,10 @@ __[- Release 3 -](/gr2443/docs/release3/release3.md)__
 
 ### Further documentation about each module
 The project has further documentation about each module. The documentation can be found inside each module. 
-__[- Core module -](note-project\core\readme.md)__
-__[- Persistence module -](note-project\persistence\readme.md)__
-__[- UI module -](note-project\ui\readme.md)__
-__[- rest module -](note-project\rest\readme.md)__
+__[- Core module -](note-project/core/readme.md)__
+__[- Persistence module -](note-project/persistence/readme.md)__
+__[- UI module -](note-project/ui/readme.md)__
+__[- rest module -](note-project/rest/readme.md)__
 
 
 ---

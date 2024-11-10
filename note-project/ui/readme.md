@@ -70,7 +70,7 @@ Defines the layout for displaying the full content of a selected note.
 
 
 ## Testing
-We have several tests for each controller class, the app.java
+There is tests for each controller, the app.java file and the data access layer in the test folder. More about the cover results in the release 3 documentation.
 
 
 ## User stories

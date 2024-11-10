@@ -10,7 +10,7 @@ This is a class diagram for the application. It is an overview of the classes in
 
 
 ## Sequense Diagram
-This is the sequense diagram that shows an user __________. This diagram applies when the server is up and running.
+This is the sequense diagram. This diagram applies when the server is up and running.
 
 ![sequence](resources/sequenceDiagram.png)
 

@@ -1,42 +1,43 @@
-@startuml
+@startuml packageDiagram
 
-component "Core Layer" as core {
-  package note.core
+title "Package Diagram for note-project"
+
+component ui {
+  folder note.ui
+  folder note.access
+}
+component rest {
+  folder note.rest
+}
+component core {
+  folder note.core
+  folder note.serializers
+}
+component fxml
+component javafx
+component gson
+component springboot
+
+note.ui ..> note.access
+note.ui ..> javafx
+note.ui ..> fxml
+note.access ..> note.rest
+note.access ..> gson
+note.rest ..> note.core
+note.rest ..> gson
+
+note.core ..> note.serializers
+note.serializers ..> gson
+note.rest ..> springboot
+
+skinparam component {
+   BackgroundColor #bef7ba|#69a865
+   Shadowing 2
 }
 
-component "Persistence Layer" as persistence {
-  package note.persistence
+skinparam folder {
+  BackgroundColor #a1e6ff|#599ac2
+  Shadowing 2
 }
-
-core ..> persistence : "Uses"
-
-component "Gson Library" as gson
-
-persistence ..> gson : "Uses"
-
-component "UI Layer" as fxui {
-  package note.ui
-}
-
-fxui ..> core : "Uses"
-fxui ..> persistence : "Uses"
-
-component "JavaFX" as javafx {
-  component "FXML" as fxml
-}
-
-fxui ..> javafx : "Depends on"
-fxui ..> fxml : "Depends on"
-
-component "REST API Layer" as restapi {
-  package note.rest
-}
-
-restapi ..> core : "Uses"
-restapi ..> persistence : "Uses"
-
-component "Springboot" as springboot
-
-restapi ..> springboot : "Depends on"
 
 @enduml

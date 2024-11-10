@@ -18,7 +18,7 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/mainView.fxml"));
         Parent root = loader.load();
 
-        primaryStage.setTitle("Notatapp");
+        primaryStage.setTitle("Notes App");
         primaryStage.setScene(new Scene(root, 465, 399)); // Juster størrelsen for å matche FXML
         primaryStage.setHeight(476.0);
         primaryStage.show();

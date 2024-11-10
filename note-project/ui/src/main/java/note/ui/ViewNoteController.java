@@ -14,7 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
+import note.access.dataAccessLayer;
 
 /**
  * Controller class for the view note UI.
@@ -23,7 +23,7 @@ import note.persistence.NoteHandler;
 public class ViewNoteController {
 
     Note note;
-    NoteHandler noteHandler = new NoteHandler();
+    private dataAccessLayer dataAccessLayer = new dataAccessLayer();
 
     @FXML
     private TextArea viewNoteArea;
@@ -120,15 +120,16 @@ public class ViewNoteController {
      */
     @FXML
     private void editText() {
-        // Create a new note object
         this.note = new Note(noteTitleLabel.getText(), viewNoteArea.getText());
 
-        // Save the note to the JSON file and update the display label
         try {
-            noteHandler.writeToJson(note, "notes.json");
-            savedNoteLabel.setText("Your edit is saved");
-        } catch (IOException e) {
-            System.err.println("An error occurred while saving note: " + e.getMessage());
+            if (dataAccessLayer.updateNote(noteTitleLabel.getText(), note)) {
+                savedNoteLabel.setText("Your edit is saved");
+            } else {
+                savedNoteLabel.setText("Failed to save edit");
+            }
+        } catch (Exception e) {
+            System.err.println("An error occurred while saving the edited note: " + e.getMessage());
         }
     }
 }

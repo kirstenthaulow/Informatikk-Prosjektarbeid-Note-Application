@@ -6,15 +6,19 @@ module note.rest {
     requires spring.context;
     requires spring.data.rest.core;
     requires spring.data.commons;
-    requires spring.data.jpa;
     requires jakarta.persistence;
-    requires transitive spring.web;
-    requires transitive spring.webmvc;
-
+    requires com.google.gson; 
+    requires java.net.http;
     requires transitive note.core;
+    requires spring.web;
+    requires spring.webmvc;
+    
 
-    opens rest to spring.beans, spring.context, spring.web, spring.core;
-    opens rest.exceptions to spring.beans, spring.context, spring.web, spring.core;
-    opens note.core to spring.core, spring.beans, spring.context;
-    exports rest;
+    //opens note.rest to ALLUNNAMED;
+    //opens note.rest.exceptions to ALLUNNAMED;
+
+    exports note.rest;
+    opens note.rest to spring.core, spring.beans, spring.context;
+    
+    
 }

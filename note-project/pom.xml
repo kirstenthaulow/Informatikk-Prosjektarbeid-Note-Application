@@ -123,5 +123,6 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>rest</module>
     </modules>
 </project>

@@ -1,6 +1,8 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+    <groupId>it1901</groupId>
+    <artifactId>note-rest</artifactId>
 
     <parent>
         <groupId>it1901</groupId>
@@ -9,7 +11,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>note-rest</artifactId>
+    
 
     <dependencies>
 
@@ -70,27 +72,7 @@
             <artifactId>spring-data-commons</artifactId>
             <version>3.1.5</version>
         </dependency>
-            <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-            <version>3.1.5</version>
-        </dependency>
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <version>2.1.214</version>
-            <scope>runtime</scope>
-        </dependency>
-        <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
-            <version>2.3.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.hibernate</groupId>
-            <artifactId>hibernate-core</artifactId>
-            <version>6.1.6.Final</version>
-        </dependency>
+       
     </dependencies>
 
     <build>
@@ -110,9 +92,9 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.0.0-M7</version>
+                <version>3.1.2</version>
                 <configuration>
-                    <argLine>@{jaCoCoArgLine} --add-opens note-project.rest/rest=ALL-UNNAMED</argLine>
+                    <argLine>@{jaCoCoArgLine} --add-opens note.rest/note.rest=ALL-UNNAMED</argLine>
                 </configuration>
             </plugin>
 
@@ -141,11 +123,12 @@
                 <executions>
                     <execution>
                         <configuration>
-                            <mainClass>rest.RestServerApplication</mainClass>
+                            <mainClass>note.rest.RestServerApplication</mainClass>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
+
         </plugins>
     </build>
 

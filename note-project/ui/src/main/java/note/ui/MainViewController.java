@@ -14,7 +14,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.persistence.NoteHandler;
+import note.access.dataAccessLayer;
 
 /**
  * The MainViewController class is responsible for handling user interactions
@@ -25,7 +25,7 @@ import note.persistence.NoteHandler;
 public class MainViewController {
 
     private Note note;
-    private NoteHandler noteHandler;
+    private dataAccessLayer dataAccessLayer;
 
     @FXML
     private Button saveNoteButton;
@@ -50,8 +50,8 @@ public class MainViewController {
      */
     @FXML
     public void initialize() {
-        noteHandler = new NoteHandler();
-        System.out.println("Controller init");
+        dataAccessLayer = new dataAccessLayer();
+        System.out.println("Controller initialized with dataAccessLayer");
     }
 
     /**
@@ -69,11 +69,13 @@ public class MainViewController {
         // Create a new note object
         this.note = new Note(titleField.getText(), noteArea.getText());
         // Save the note to the JSON file and update the display label
-        try {
-            noteHandler.writeToJson(note, "notes.json");
-            savedNoteLabel.setText("Your new note is saved");
-        } catch (IOException e) {
-            System.err.println("An error occurred while saving note: " + e.getMessage());
+        String result = dataAccessLayer.addNote(note);
+        if ("CREATED".equals(result)) {
+            savedNoteLabel.setText("Your new note has been saved");
+        } else if ("CONFLICT".equals(result)) {
+            savedNoteLabel.setText("Note with this title already exists.");
+        } else {
+            savedNoteLabel.setText("Failed to save note");
         }
     }
 

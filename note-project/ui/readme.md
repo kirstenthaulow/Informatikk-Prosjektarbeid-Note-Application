@@ -1,38 +1,42 @@
 # User Interface
 
-The ui module is responsible for the application's user interface. It contains the [App.java](note-project/ui/src/main/java/note/ui/App.java) class, which is resposible for launching the app, and several controllers, which handles user interactions, connecting the UI to the application's internal logic. The UI i s defined in FXML files located in resources/note/ui folder. The module ensures navigation between views and allows the user to write, view and manage notes, which are saved in JSON.
+The ui module is responsible for the application's user interface. It contains the [App.java](note-project/ui/src/main/java/note/ui/App.java) class, which is resposible for launching the app, and several controllers, which handles user interactions. The UI accesses the internal logic through a REST API. The controllers sends method calls to the data access layer. The data access layer then sends HTTP requests to the noteController int the rest module. Its this way the UI now access the json fil and core logic.The UI i s defined in FXML files located in resources/note/ui folder. The module ensures navigation between views and allows the user to write, view and manage notes, which are saved in a REST API
 
 Tests for the classes in UI is located inside the test folder.
 
-## Description
-This is a simple notes application where users can input teext into a form and save it. Users acan also view previously saved notes, which are stores in the JSON file. The application consists of a main view for creating new notes and a secondary view for viewing all stored notes.
 
 ## UI structure
 ```bash
-src/
-  └── main/
-      └── java/
-          └── note/
-              └── ui/
-                  ├── AllNotesController.java
-                  ├── App.java
-                  ├── MainViewController.java
-                  ├── ViewNoteController.java
-                  └── module-info.java
-  └── resources/
-      └── note/
-          └── ui/
-              ├── allNotes.fxml
-              ├── mainview.fxml
-              └── viewNote.fxml
-test/
-  └── java/
-      └── note/
-          └── ui/
-              ├── AppTest.java
-              └── ControllerTest.java
+ui/
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── note/
+    │   │       ├── access/
+    │   │       │   └── DataAccessLayer.java
+    │   │       └── ui/
+    │   │           ├── AllNotesController.java
+    │   │           ├── App.java
+    │   │           ├── MainViewController.java
+    │   │           ├── ViewNoteController.java
+    │   │           └── module-info.java
+    │   └── resources/
+    │       └── note/
+    │           └── ui/
+    │               ├── allNotes.fxml
+    │               ├── mainview.fxml
+    │               ├── styles.css
+    │               └── viewNote.fxml
+    └── test/
+        └── java/
+            └── note/
+                └── ui/
+target/
 notes.json
 pom.xml
+readme.md
+.gitignore
+
 ```
 
 ---
@@ -66,32 +70,7 @@ Defines the layout for displaying the full content of a selected note.
 
 
 ## Testing
-
-### AppTest.java
-This test ensures the main UI components—such as the "Save Note" button, note area, and title field—are correctly loaded and present when the JavaFX application starts.
-
-### ControllerTest
-The ControllerTest class tests key UI functionalities in the JavaFX note-taking app. It verifies that notes can be saved and displayed correctly, ensuring UI components are initialized and functioning as expected. The tests simulate user actions like entering note details, saving notes, and switching between scenes. /// HER MÅ DET LEGGES TIL MER!!
-
-
----
-## How to run the app
-
-```bash
-# navigate to the modeules-template directory:
-% cd note-project
-
-# maven install:
-% mvn clean install # -DskipTests if you want to skip the tests
-# note: 
-
-# navigate to the ui directory:
-% cd ui
-
-# run the app
-% mvn javafx:run
-```
----
+There is tests for each controller, the app.java file and the data access layer in the test folder. More about the cover results in the release 3 documentation.
 
 
 

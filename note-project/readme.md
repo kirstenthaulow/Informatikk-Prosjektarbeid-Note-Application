@@ -1,6 +1,6 @@
 # Note-project
-## Project description 
 ---
+## Project description 
 The Note app is an application that allows users to create, manage and organize personal notes. The apps main screen displays a area where the user can write its new note and save it. Or the user can navigate to another view that shows all the notes in a list view, with each note showing its title. Users can select any note to view its full content along with its title. 
 
 Users have the opportunity to add, edit, or delete notes. The user can edit the note directly in the note when selected to show. A search function allows for case-sensitive title searches, making it easy to locate specific notes.

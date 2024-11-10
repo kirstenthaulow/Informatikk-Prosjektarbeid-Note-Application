@@ -4,35 +4,39 @@ The ui module is responsible for the application's user interface. It contains t
 
 Tests for the classes in UI is located inside the test folder.
 
-## Description
-This is a simple notes application where users can input teext into a form and save it. Users acan also view previously saved notes, which are stores in the JSON file. The application consists of a main view for creating new notes and a secondary view for viewing all stored notes.
 
 ## UI structure
 ```bash
-src/
-  └── main/
-      └── java/
-          └── note/
-              └── ui/
-                  ├── AllNotesController.java
-                  ├── App.java
-                  ├── MainViewController.java
-                  ├── ViewNoteController.java
-                  └── module-info.java
-  └── resources/
-      └── note/
-          └── ui/
-              ├── allNotes.fxml
-              ├── mainview.fxml
-              └── viewNote.fxml
-test/
-  └── java/
-      └── note/
-          └── ui/
-              ├── AppTest.java
-              └── ControllerTest.java
+ui/
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── note/
+    │   │       ├── access/
+    │   │       │   └── DataAccessLayer.java
+    │   │       └── ui/
+    │   │           ├── AllNotesController.java
+    │   │           ├── App.java
+    │   │           ├── MainViewController.java
+    │   │           ├── ViewNoteController.java
+    │   │           └── module-info.java
+    │   └── resources/
+    │       └── note/
+    │           └── ui/
+    │               ├── allNotes.fxml
+    │               ├── mainview.fxml
+    │               ├── styles.css
+    │               └── viewNote.fxml
+    └── test/
+        └── java/
+            └── note/
+                └── ui/
+target/
 notes.json
 pom.xml
+readme.md
+.gitignore
+
 ```
 
 ---
@@ -66,32 +70,7 @@ Defines the layout for displaying the full content of a selected note.
 
 
 ## Testing
-
-### AppTest.java
-This test ensures the main UI components—such as the "Save Note" button, note area, and title field—are correctly loaded and present when the JavaFX application starts.
-
-### ControllerTest
-The ControllerTest class tests key UI functionalities in the JavaFX note-taking app. It verifies that notes can be saved and displayed correctly, ensuring UI components are initialized and functioning as expected. The tests simulate user actions like entering note details, saving notes, and switching between scenes. /// HER MÅ DET LEGGES TIL MER!!
-
-
----
-## How to run the app
-
-```bash
-# navigate to the modeules-template directory:
-% cd note-project
-
-# maven install:
-% mvn clean install # -DskipTests if you want to skip the tests
-# note: 
-
-# navigate to the ui directory:
-% cd ui
-
-# run the app
-% mvn javafx:run
-```
----
+There is tests for each controller, the app.java file and the data access layer in the test folder. More about the cover results in the release 3 documentation.
 
 
 

@@ -113,7 +113,7 @@ cd note-project #(if not)
 mvn jacoco:report
 ```
 
-You can access the results in `target/site/jacoco/index.html`.Located in the module you wish seeing the results from. Summary and reflection of test results can be found in the [release3.md](gr2443\docs\release3\release3.md).
+You can access the results in `target/site/jacoco/index.html`.Located in the module you wish seeing the results from. Summary and reflection of test results can be found in the [release3.md](gr2443/docs/release3/release3.md).
 
 
 

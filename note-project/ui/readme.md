@@ -1,6 +1,6 @@
 # User Interface
 
-The ui module is responsible for the application's user interface. It contains the [App.java](note-project/ui/src/main/java/note/ui/App.java) class, which is resposible for launching the app, and several controllers, which handles user interactions. The UI accesses the internal logic through a REST API. The controllers sends method calls to the data access layer. The data access layer then sends HTTP requests to the noteController int the rest module. Its this way the UI now access the json fil and core logic.The UI i s defined in FXML files located in resources/note/ui folder. The module ensures navigation between views and allows the user to write, view and manage notes, which are saved in a REST API
+The ui module is responsible for the application's user interface. It contains the [App.java](/note-project/ui/src/main/java/note/ui/App.java) class, which is resposible for launching the app, and several controllers, which handles user interactions, connecting the UI to the application's internal logic. The UI i s defined in FXML files located in resources/note/ui folder. The module ensures navigation between views and allows the user to write, view and manage notes, which are saved in JSON.
 
 Tests for the classes in UI is located inside the test folder.
 

@@ -2,60 +2,51 @@ package note.core;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * A class representing a list of notes.
+ */
 public class NoteList {
-    
+
     private List<Note> noteList = new ArrayList<>();
 
     /**
-     * Add note to list of notes
+     * Adds a note to the list of notes.
      * 
-     * @param note
+     * @param note the note to be added
+     * @throws IllegalArgumentException if the note is null or already exists in the
+     *                                  list
      */
-    public void addNote(Note note){
-        if (note == null){
+    public void addNote(Note note) {
+        if (note == null) {
             throw new IllegalArgumentException("Note is null");
         }
-        if (noteList.contains(note)){
+        if (noteList.contains(note)) {
             throw new IllegalArgumentException("NoteList already contains note");
         }
         noteList.add(note);
     }
 
     /**
-     * Remove note from list of notes
+     * Removes a note from the list of notes.
      * 
-     * @param note
+     * @param note the note to be removed
+     * @throws IllegalArgumentException if the note does not exist in the list
      */
-    public void removeNote(Note note){
-        if (!noteList.contains(note)){
+    public void removeNote(Note note) {
+        if (!noteList.contains(note)) {
             throw new IllegalArgumentException("Note not in note list");
         }
         noteList.remove(note);
     }
 
     /**
+     * Returns a copy of the list of notes.
      * 
-     * @return list of notes
+     * @return a list of notes
      */
     public List<Note> getNoteList() {
         return new ArrayList<>(noteList);
     }
 
-    /**
-     * Filter list of notes by search term
-     * 
-     * @param notes
-     * @param searchTerm
-     * @return filtered list
-     */
-    public List<Note> filterNotes(List<Note> notes, String searchTerm){
-        return notes.stream()
-                .filter(note -> note.getContent().toLowerCase().contains(searchTerm.toLowerCase()))
-                .collect(Collectors.toList());
-    }
-
-   
-    
 }

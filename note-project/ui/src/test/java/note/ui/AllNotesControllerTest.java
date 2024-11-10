@@ -15,19 +15,15 @@ import org.testfx.util.WaitForAsyncUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import note.access.DataAccessLayer;
 import note.core.Note;
@@ -43,14 +39,18 @@ public class AllNotesControllerTest extends ApplicationTest {
 
     private Button viewNoteButton;
     private Button newNoteButton;
-    private TextField searchField;
-    private Button searchNoteButton;
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
     private Label allNotesLabel;
 
     private FxRobot robot = new FxRobot();
-    
+
+    /**
+     * Sets up the stage and loads the FXML file for the test.
+     *
+     * @param stage the primary stage for this application
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
@@ -66,21 +66,24 @@ public class AllNotesControllerTest extends ApplicationTest {
 
         AllNotesController controller = loader.getController();
         controller.showAllNotes();
-
     }
 
+    /**
+     * Initializes the buttons and other UI components before each test.
+     */
     @BeforeEach
     public void initButtons() {
         viewNoteButton = lookup("#viewNoteButton").query();
         newNoteButton = lookup("#newNoteButton").query();
-        searchField = lookup("#searchField").query();
-        searchNoteButton = lookup("#searchNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
-        }
+    }
 
-        @AfterEach
-        public void clearNoteList() {
+    /**
+     * Clears the note list and the JSON file after each test.
+     */
+    @AfterEach
+    public void clearNoteList() {
         Platform.runLater(() -> noteListView.getItems().clear());
         WaitForAsyncUtils.waitForFxEvents();
 
@@ -91,48 +94,55 @@ public class AllNotesControllerTest extends ApplicationTest {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        }
+    }
 
-        @Test
-        public void testShowAllNotes() {
+    /**
+     * Tests the showAllNotes method to ensure it displays all notes correctly.
+     */
+    @Test
+    public void testShowAllNotes() {
         // Ensure the JavaFX application thread has completed any pending tasks
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Clear the note list before adding new notes
         Platform.runLater(() -> {
             noteListView.getItems().clear();
         });
-    
+
         // Wait for the clear operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Add notes to the list view for testing
         Platform.runLater(() -> {
             noteListView.getItems().addAll(
-                new Note("Test Note 1", "This is the first test note"),
-                new Note("Test Note 2", "This is the second test note")
-            );
+                    new Note("Test Note 1", "This is the first test note"),
+                    new Note("Test Note 2", "This is the second test note"));
         });
-    
+
         // Wait for the add operation to complete
         WaitForAsyncUtils.waitForFxEvents();
-    
+
         // Get the items from the noteListView
         ObservableList<Note> items = noteListView.getItems();
-    
+
         // Check that the list is not empty and contains the correct number of notes
         assertNotNull(items, "The note list should not be null");
         assertEquals(2, items.size(), "Should have 2 notes");
-    
+
         // Verify that the first note has the correct title and content
         assertEquals("Test Note 1", items.get(0).getTitle());
         assertEquals("This is the first test note", items.get(0).getContent());
-    
+
         // Verify that the second note has the correct title and content
         assertEquals("Test Note 2", items.get(1).getTitle());
         assertEquals("This is the second test note", items.get(1).getContent());
     }
 
+    /**
+     * Tests the switch to the main view when the new note button is clicked.
+     *
+     * @throws Exception if an error occurs during the test
+     */
     @Test
     public void testSwitchToMainView() throws Exception {
         // Click on new note button
@@ -146,6 +156,12 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
+    /**
+     * Tests the switch to the view note scene when a note is selected and the view
+     * note button is clicked.
+     *
+     * @throws Exception if an error occurs during the test
+     */
     @Test
     public void testSwitchToViewNote() throws Exception {
         // Add a note to the list view
@@ -168,6 +184,9 @@ public class AllNotesControllerTest extends ApplicationTest {
 
 
 
+    /**
+     * Tests the deletion of a note when no note is selected.
+     */
     @Test
     public void testDeleteNoteWithNullSelection() {
         // Ensure no note is selected

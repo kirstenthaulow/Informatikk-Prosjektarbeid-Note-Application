@@ -20,4 +20,4 @@ When the app is run a window should open, like the one in the picture.
 ---
 
 ## __Release 1 user interface:__
-![Bildebeskrivelse](/assets/Release1App.jpeg)
+![Bildebeskrivelse](/gr2443\docs\release1\Release1App.jpeg)

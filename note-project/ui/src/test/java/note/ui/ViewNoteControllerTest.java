@@ -73,6 +73,7 @@ public class ViewNoteControllerTest extends ApplicationTest {
         savedNoteLabel = lookup("#savedNoteLabel").query();
         saveEditButton = lookup("#saveEditButton").query();
         writeNewNoteButton = lookup("#writeNewNoteButton").query();
+        noteTitleLabel = lookup("#noteTitleLabel").query();
     }
 
     /**
@@ -122,13 +123,6 @@ public class ViewNoteControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
 
         assertEquals("Testnotat innhold", viewNoteArea.getText());
-    }
-    
-    /**
-     * Tests the save edit button functionality.
-     */
-    @Test
-    public void testSaveEditButton() {
         // Simulate user editing the note
 
         Platform.runLater(() -> {

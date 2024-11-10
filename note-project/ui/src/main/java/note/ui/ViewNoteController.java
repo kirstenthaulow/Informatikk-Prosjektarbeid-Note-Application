@@ -12,13 +12,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import note.core.Note;
-import note.access.dataAccessLayer;
+import note.access.DataAccessLayer;
 
 public class ViewNoteController {
     
 
     private Note note;
-    private dataAccessLayer dataAccessLayer = new dataAccessLayer();
+    private DataAccessLayer dataAccessLayer = new DataAccessLayer();
 
     @FXML
     private TextArea viewNoteArea;

@@ -11,13 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.access.DataAccessLayer;
 import note.core.Note;
-import note.access.dataAccessLayer;
 
 public class MainViewController {
     
     private Note note;
-    private dataAccessLayer dataAccessLayer;
+    private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button saveNoteButton;
@@ -35,12 +35,14 @@ public class MainViewController {
     private TextField titleField;
 
 
-
-
     @FXML
     public void initialize() {
-        dataAccessLayer = new dataAccessLayer();
-        System.out.println("Controller initialized with dataAccessLayer");
+        dataAccessLayer = new DataAccessLayer();
+        System.out.println("Controller initialized with DataAccessLayer");
+    }
+
+    public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {
+        this.dataAccessLayer = dataAccessLayer;
     }
 
     @FXML

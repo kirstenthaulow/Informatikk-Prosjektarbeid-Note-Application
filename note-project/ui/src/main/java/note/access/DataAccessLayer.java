@@ -13,12 +13,13 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.lang.reflect.Type;
 
-public class dataAccessLayer {
-
+public class DataAccessLayer {
+    
     private static final String SERVER_URL = "http://localhost:8080/note-project";
     private final Gson gson = new Gson();
 
-    private HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
+
+    protected HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
         URL url = new URL(SERVER_URL + endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod(method);
@@ -28,6 +29,7 @@ public class dataAccessLayer {
         }
         return conn;
     }
+
 
     public String addNote(Note note) {
         try {
@@ -51,6 +53,7 @@ public class dataAccessLayer {
         }
     }
 
+
     public List<Note> getAllNotes() {
         List<Note> notes = new ArrayList<>();
         try {
@@ -72,6 +75,7 @@ public class dataAccessLayer {
         return notes;
     }
 
+
     public Optional<Note> getNoteByTitle(String title) {
         try {
             HttpURLConnection conn = setupConnection("/notes/title/" + title, "GET");
@@ -92,6 +96,7 @@ public class dataAccessLayer {
         return Optional.empty();
     }
 
+
     public boolean updateNote(String title, Note updatedNote) {
         try {
             String encodedTitle;
@@ -109,6 +114,7 @@ public class dataAccessLayer {
         }
     }
 
+
     public boolean deleteNoteByTitle(String title) {
         try {
             String encodedTitle;
@@ -120,4 +126,5 @@ public class dataAccessLayer {
             return false;
         }
     }
+
 }

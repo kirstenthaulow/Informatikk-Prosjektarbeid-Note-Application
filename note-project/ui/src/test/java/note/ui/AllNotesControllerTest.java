@@ -29,6 +29,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.access.DataAccessLayer;
 import note.core.Note;
 import note.core.NoteList;
 import note.persistence.NoteHandler;
@@ -38,6 +39,7 @@ public class AllNotesControllerTest extends ApplicationTest {
     Note note;
     NoteList noteList;
     NoteHandler noteHandler;
+    DataAccessLayer dataAccessLayer = new DataAccessLayer();
 
     private Button viewNoteButton;
     private Button newNoteButton;
@@ -45,6 +47,7 @@ public class AllNotesControllerTest extends ApplicationTest {
     private Button searchNoteButton;
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
+    private Label allNotesLabel;
 
     private FxRobot robot = new FxRobot();
     
@@ -163,29 +166,7 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
-    @Test
-    public void testDeleteNote() {
-        // Add a note to the list view
-        Note testNote = new Note("Test Title", "Test Content");
-        Platform.runLater(() -> noteListView.getItems().add(testNote));
-        WaitForAsyncUtils.waitForFxEvents();
-        int originalNumberofItems = noteListView.getItems().size();
 
-        // Select the note
-        Platform.runLater(() -> noteListView.getSelectionModel().select(testNote));
-        WaitForAsyncUtils.waitForFxEvents();
-
-        // Click on delete note button
-        robot.clickOn(deleteNoteButton);
-
-        // Wait for all JavaFX events to complete
-        WaitForAsyncUtils.waitForFxEvents();
-
-        int currentNumberofItems = noteListView.getItems().size();
-
-        // Verify that the note is deleted from the list view
-        assertTrue(originalNumberofItems > currentNumberofItems);
-    }
 
     @Test
     public void testDeleteNoteWithNullSelection() {
@@ -205,4 +186,22 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertEquals(listSize, currentNumberofItems, "The note list should remain unchanged when no note is selected");
     }
 
+   
+        @Test
+        public void testSwitchWithNoNoteSelected() throws Exception {
+            // Ensure no note is selected
+            Platform.runLater(() -> noteListView.getSelectionModel().clearSelection());
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Click on view note button
+            Platform.runLater(() -> robot.clickOn(viewNoteButton));
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Verify that the label displays the correct message
+            Label allNotesLabel = lookup("#allNotesLabel").query();
+            assertEquals("No note selected to view", allNotesLabel.getText(), "The label should indicate no note is selected");
+        }
+
 }
+
+

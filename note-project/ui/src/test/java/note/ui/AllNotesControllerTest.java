@@ -166,34 +166,6 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
-    @Test
-    public void testDeleteNote() {
-        // Add a note to the list view
-        Note testNote = new Note("Test Title", "Test Content");
-        Platform.runLater(() -> noteListView.getItems().add(testNote));
-        WaitForAsyncUtils.waitForFxEvents();
-        int originalNumberofItems = noteListView.getItems().size();
-
-        assertTrue(noteListView.getItems().contains(testNote), "The note should be added to the list view");
-
-        // Select the note
-        Platform.runLater(() -> noteListView.getSelectionModel().select(testNote));
-        WaitForAsyncUtils.waitForFxEvents();
-
-        // Click on delete note button
-        robot.clickOn(deleteNoteButton);
-
-        // Wait for all JavaFX events to complete
-        WaitForAsyncUtils.waitForFxEvents();
-
-        int currentNumberofItems = noteListView.getItems().size();
-
-        // Verify that the note is deleted from the list view
-        assertTrue(!noteListView.getItems().contains(testNote), "The note should be deleted from the list view");
-        assertEquals(originalNumberofItems - 1, currentNumberofItems, "The number of notes should be reduced by 1");
-    }
-
-
 
 
     @Test

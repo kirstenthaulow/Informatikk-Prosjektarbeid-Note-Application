@@ -21,7 +21,7 @@ import note.access.dataAccessLayer;
 
 public class AllNotesController {
     
-   private dataAccessLayer dataAccessLayer;
+    private dataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;

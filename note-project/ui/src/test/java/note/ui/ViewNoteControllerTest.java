@@ -86,7 +86,8 @@ public class ViewNoteControllerTest extends ApplicationTest {
     }
 
     /**
-     * Tests the switch to the all notes view when the show all notes button is clicked.
+     * Tests the switch to the all notes view when the show all notes button is
+     * clicked.
      *
      * @throws Exception if an error occurs during the test
      */

@@ -2,19 +2,19 @@ package note.core;
 
 public class Note {
 
-
     private String title;
     private String content;
 
+    public Note() {
+    }
 
-    public Note(){}
-       /**
+    /**
      * Constructs a new Note with the specified title and content.
      *
      * @param title   the title of the note
      * @param content the content of the note
      */
-    public Note(String title, String content){
+    public Note(String title, String content) {
         this.title = title;
         this.content = content;
     }

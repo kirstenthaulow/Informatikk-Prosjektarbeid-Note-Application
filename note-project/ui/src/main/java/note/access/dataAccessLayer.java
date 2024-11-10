@@ -18,6 +18,14 @@ public class dataAccessLayer {
     private static final String SERVER_URL = "http://localhost:8080/note-project";
     private final Gson gson = new Gson();
 
+    /**
+     * Sets up an HTTP connection to the specified endpoint with the given method.
+     *
+     * @param endpoint The endpoint to connect to.
+     * @param method   The HTTP method to use (GET, POST, PUT, DELETE).
+     * @return The configured HttpURLConnection.
+     * @throws IOException If an I/O error occurs.
+     */
     private HttpURLConnection setupConnection(String endpoint, String method) throws IOException {
         URL url = new URL(SERVER_URL + endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -29,6 +37,13 @@ public class dataAccessLayer {
         return conn;
     }
 
+    /**
+     * Adds a new note.
+     *
+     * @param note The note to add.
+     * @return "CREATED" if the note is created, "CONFLICT" if a note with the same
+     *         title already exists, or "ERROR" if an error occurs.
+     */
     public String addNote(Note note) {
         try {
             HttpURLConnection conn = setupConnection("/notes", "POST");
@@ -51,6 +66,11 @@ public class dataAccessLayer {
         }
     }
 
+    /**
+     * Retrieves all notes.
+     *
+     * @return A list of all notes.
+     */
     public List<Note> getAllNotes() {
         List<Note> notes = new ArrayList<>();
         try {
@@ -62,7 +82,8 @@ public class dataAccessLayer {
                     while (scanner.hasNext()) {
                         response.append(scanner.nextLine());
                     }
-                    Type noteListType = new TypeToken<ArrayList<Note>>() {}.getType();
+                    Type noteListType = new TypeToken<ArrayList<Note>>() {
+                    }.getType();
                     notes = gson.fromJson(response.toString(), noteListType);
                 }
             }
@@ -72,6 +93,12 @@ public class dataAccessLayer {
         return notes;
     }
 
+    /**
+     * Retrieves a note by its title.
+     *
+     * @param title The title of the note to retrieve.
+     * @return An Optional containing the note if found, or empty if not found.
+     */
     public Optional<Note> getNoteByTitle(String title) {
         try {
             HttpURLConnection conn = setupConnection("/notes/title/" + title, "GET");
@@ -92,10 +119,16 @@ public class dataAccessLayer {
         return Optional.empty();
     }
 
+    /**
+     * Updates an existing note by its title.
+     *
+     * @param title       The title of the note to update.
+     * @param updatedNote The updated note.
+     * @return true if the note is updated successfully, false otherwise.
+     */
     public boolean updateNote(String title, Note updatedNote) {
         try {
-            String encodedTitle;
-            encodedTitle = title.replace(" ","%20");
+            String encodedTitle = title.replace(" ", "%20");
             HttpURLConnection conn = setupConnection("/notes/title/" + encodedTitle, "PUT");
             String jsonInputString = gson.toJson(updatedNote);
             try (OutputStream os = conn.getOutputStream()) {
@@ -109,10 +142,15 @@ public class dataAccessLayer {
         }
     }
 
+    /**
+     * Deletes a note by its title.
+     *
+     * @param title The title of the note to delete.
+     * @return true if the note is deleted successfully, false otherwise.
+     */
     public boolean deleteNoteByTitle(String title) {
         try {
-            String encodedTitle;
-            encodedTitle = title.replace(" ","%20");
+            String encodedTitle = title.replace(" ", "%20");
             HttpURLConnection conn = setupConnection("/notes/title/" + encodedTitle, "DELETE");
             return conn.getResponseCode() == HttpURLConnection.HTTP_OK;
         } catch (IOException e) {

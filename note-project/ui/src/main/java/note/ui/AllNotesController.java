@@ -26,7 +26,7 @@ import note.access.dataAccessLayer;
  */
 public class AllNotesController {
 
-   private dataAccessLayer dataAccessLayer;
+    private dataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;
@@ -130,7 +130,7 @@ public class AllNotesController {
     protected void showAllNotes() {
         Platform.runLater(() -> {
             try {
-                List<Note> notes = dataAccessLayer.getAllNotes(); 
+                List<Note> notes = dataAccessLayer.getAllNotes();
                 if (notes != null) {
                     ObservableList<Note> noteList = FXCollections.observableArrayList(notes);
                     noteListView.setItems(noteList);
@@ -166,8 +166,8 @@ public class AllNotesController {
                 ObservableList<Note> filteredNotes = FXCollections.observableArrayList();
 
                 for (Note note : notes) {
-                    if (note.getTitle().toLowerCase().contains(searchText) || 
-                        note.getContent().toLowerCase().contains(searchText)) {
+                    if (note.getTitle().toLowerCase().contains(searchText) ||
+                            note.getContent().toLowerCase().contains(searchText)) {
                         filteredNotes.add(note);
                     }
                 }

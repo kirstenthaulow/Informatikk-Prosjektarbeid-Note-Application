@@ -17,7 +17,7 @@ public class NoteTypeAdapter extends TypeAdapter<Note> {
      * Writes a Note object to the provided JsonWriter.
      *
      * @param jsonWriter the JsonWriter to write the Note object to
-     * @param note the Note object to be written
+     * @param note       the Note object to be written
      * @throws IOException if an I/O error occurs during writing
      */
     @Override

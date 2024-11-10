@@ -1,13 +1,11 @@
 package note.rest;
 
 import note.core.Note;
-import note.rest.NoteService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,16 +19,25 @@ class NoteServiceTest {
     void setUp() throws IOException {
         tempFile = File.createTempFile("test-notes", ".json");
         noteService = new NoteService();
-        
+
         noteService.setFileName(tempFile.getAbsolutePath());
     }
 
+    /**
+     * Verifies that the list of notes is empty when the file is new.
+     * Asserts that the list of notes is empty.
+     */
     @Test
     void testGetAllNotes_EmptyFile() {
         List<Note> notes = noteService.getAllNotes();
         assertTrue(notes.isEmpty(), "Notes list should be empty for a new file");
     }
 
+    /**
+     * Tests saving a new note and handling of duplicate notes.
+     * Saves a note and verifies that it is added. Attempts to save the same note
+     * again and verifies that it fails.
+     */
     @Test
     void testSaveNote() {
         Note note = new Note();
@@ -54,6 +61,11 @@ class NoteServiceTest {
         assertEquals(1, notes.size(), "There should still be only one note in the list");
     }
 
+    /**
+     * Verifies retrieval of a note by its title when it exists.
+     * Saves a note and retrieves it by title. Asserts that the note is found and
+     * the title matches.
+     */
     @Test
     void testGetNoteByTitle_Found() {
         Note note = new Note();
@@ -67,12 +79,22 @@ class NoteServiceTest {
         assertEquals("Find Me", foundNote.get().getTitle());
     }
 
+    /**
+     * Verifies retrieval of a note by its title when it does not exist.
+     * Attempts to retrieve a non-existent note by title. Asserts that the note is
+     * not found.
+     */
     @Test
     void testGetNoteByTitle_NotFound() {
         Optional<Note> foundNote = noteService.getNoteByTitle("Nonexistent");
         assertFalse(foundNote.isPresent(), "Note with title 'Nonexistent' should not be found");
     }
 
+    /**
+     * Verifies updating an existing note by its title.
+     * Saves a note, updates its title and content, and verifies that the updated
+     * note is found with the new title and content.
+     */
     @Test
     void testUpdateNoteByTitle() {
         Note note = new Note();
@@ -92,6 +114,11 @@ class NoteServiceTest {
         assertEquals("Updated Content", foundNote.get().getContent());
     }
 
+    /**
+     * Verifies deletion of a note by its title.
+     * Saves a note, deletes it by title, and verifies that the note is deleted and
+     * cannot be found.
+     */
     @Test
     void testDeleteNoteByTitle() {
         Note note = new Note();

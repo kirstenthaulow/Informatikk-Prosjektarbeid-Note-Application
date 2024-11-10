@@ -121,7 +121,6 @@ public class NoteHandler {
 
                 notes.add(newNote);
             }
-            }
 
             return new ArrayList<>(notes);
         } catch (IOException e) {

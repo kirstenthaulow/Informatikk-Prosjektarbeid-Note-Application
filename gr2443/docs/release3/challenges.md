@@ -9,3 +9,5 @@ A major challenge was coordinating meeting times that worked for everyone. With 
 The second challenge was understanding the project requirements. We also did not have a lot of prior understanding to some of the technical aspects of the project, especially when it came to implementing the REST API in Java. For three of us this was our first time woeking with a REST API, so there was a steep learning curve. The requirements were sometimes hard understand. We did spend a lot time figurting out what some of the solutions were supposed to look like. We addressed this problem by maintaining close contact with our advisor, asking questions wehenever we were uncertain, and seeking guidance from older students that knew more than us about REST APIs. Additionally we used BlackBoard videos and help from the technical teaching assistants
 
 These steps helped us better understand the project while also showing us the value of seeking help early on. In hindsight, we could have possibly adopted a Scrum framework. This could have provided a bit more structure and helped us manage out time and tasks better.
+
+(325 words)

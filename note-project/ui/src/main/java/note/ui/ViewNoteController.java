@@ -17,7 +17,7 @@ import note.access.DataAccessLayer;
 public class ViewNoteController {
     
 
-    Note note;
+    private Note note;
     private DataAccessLayer dataAccessLayer = new DataAccessLayer();
 
     @FXML

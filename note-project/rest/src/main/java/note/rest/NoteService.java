@@ -5,7 +5,13 @@ import com.google.gson.reflect.TypeToken;
 import note.core.Note;
 import org.springframework.stereotype.Service;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -22,7 +28,8 @@ public class NoteService {
     }
 
     public List<Note> getAllNotes() {
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
+        try (BufferedReader reader
+            = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
             Type type = new TypeToken<List<Note>>() {}.getType();
             List<Note> notes = gson.fromJson(reader, type);
             return notes != null ? notes : new ArrayList<>();
@@ -74,7 +81,8 @@ public class NoteService {
     }
 
     private void writeNotesToFile(List<Note> notes) {
-        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+        try (BufferedWriter writer
+            = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
             gson.toJson(notes, writer);
         } catch (IOException e) {
             e.printStackTrace();

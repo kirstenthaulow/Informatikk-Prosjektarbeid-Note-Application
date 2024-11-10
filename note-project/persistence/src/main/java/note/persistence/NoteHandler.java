@@ -4,18 +4,26 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
 import note.core.Note;
 import note.serializers.NoteTypeAdapter;
 
-
 public class NoteHandler {
     private final Gson gson = new GsonBuilder()
-    .registerTypeAdapter(Note.class, new NoteTypeAdapter())
-    .create();
+        .registerTypeAdapter(Note.class, new NoteTypeAdapter())
+        .create();
 
 
     /**
@@ -31,7 +39,8 @@ public class NoteHandler {
         // Check if file exists and load existing notes
         File file = new File(fileName);
         if (file.exists()) {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+            try (BufferedReader reader = 
+                new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
                 Type type = new TypeToken<List<Note>>() {}.getType();
                 notes = gson.fromJson(reader, type);
     
@@ -61,7 +70,8 @@ public class NoteHandler {
         }
     
         // Write the updated notes list back to the JSON file
-        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+        try (BufferedWriter writer = 
+            new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
             gson.toJson(notes, writer);
             writer.close();
             System.out.println("Your note has been saved to " + fileName);
@@ -77,7 +87,8 @@ public class NoteHandler {
             return new ArrayList<>();
         }
 
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
+        try (BufferedReader reader =
+            new BufferedReader(new InputStreamReader(new FileInputStream(fileName), StandardCharsets.UTF_8))) {
             Type type = new TypeToken<List<Note>>() {}.getType();
             List<Note> notesList = gson.fromJson(reader, type);
 
@@ -94,7 +105,7 @@ public class NoteHandler {
                 Note newNote = new Note(title, content);
 
                 notes.add(newNote);
-                }
+            }
 
             return notes;
         } catch (IOException e) {
@@ -109,7 +120,8 @@ public class NoteHandler {
         boolean noteRemoved = notes.removeIf(note -> note.getTitle().equalsIgnoreCase(title));
 
         if (noteRemoved) {
-            try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
+            try (BufferedWriter writer
+                = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(fileName), StandardCharsets.UTF_8))) {
                 gson.toJson(notes, writer); 
                 System.out.println("Note titled '" + title + "' has been deleted from " + fileName);
             } catch (Exception e) {

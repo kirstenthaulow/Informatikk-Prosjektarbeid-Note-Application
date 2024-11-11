@@ -1,5 +1,6 @@
 package note.ui;
 
+import java.io.IOException;
 import java.util.List;
 
 import javafx.application.Platform;
@@ -25,8 +26,8 @@ import note.access.DataAccessLayer;
  * deleting notes.
  */
 public class AllNotesController {
-    
-   private DataAccessLayer dataAccessLayer;
+
+    private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button viewNoteButton;
@@ -45,6 +46,7 @@ public class AllNotesController {
 
     @FXML
     private Label allNotesLabel;
+    
 
     /**
      * Initializes the controller by creating a new instance of NoteHandler.
@@ -57,6 +59,11 @@ public class AllNotesController {
         dataAccessLayer = new DataAccessLayer();
         System.out.println("Controller initialized with DataAccesLayer");
         showAllNotes();
+    }
+
+    public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {
+        this.dataAccessLayer = dataAccessLayer;
+
     }
 
     /**

@@ -1,6 +1,7 @@
 package note.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,6 +16,9 @@ import org.testfx.util.WaitForAsyncUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -23,6 +27,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import note.access.DataAccessLayer;
@@ -42,6 +47,8 @@ public class AllNotesControllerTest extends ApplicationTest {
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
     private Label allNotesLabel;
+    private Button searchNoteButton;
+    private TextField searchField;
 
     private FxRobot robot = new FxRobot();
 
@@ -77,6 +84,8 @@ public class AllNotesControllerTest extends ApplicationTest {
         newNoteButton = lookup("#newNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
+        searchNoteButton = lookup("#searchNoteButton").query();
+        searchField = lookup("#searchField").query();
     }
 
     /**
@@ -219,6 +228,81 @@ public class AllNotesControllerTest extends ApplicationTest {
             // Verify that the label displays the correct message
             Label allNotesLabel = lookup("#allNotesLabel").query();
             assertEquals("No note selected to view", allNotesLabel.getText(), "The label should indicate no note is selected");
+        }
+
+        @Test
+        public void testFilterSingleNote() {
+            Note filterNote = new Note("UniqueTitle1", "FilterSingleNote");
+            Note hideNote = new Note("UniqueTitle2", "DoNotShow");
+            String result1 = dataAccessLayer.addNote(filterNote);
+            String result2 = dataAccessLayer.addNote(hideNote);
+
+            assertEquals("CREATED", result1);
+            assertEquals("CREATED", result2);
+
+            clickOn(searchField);
+            write("FilterSingleNote");
+            clickOn(searchNoteButton);
+
+            assertEquals(1, noteListView.getItems().size());
+            // assertTrue(noteListView.getItems().contains(filterNote1));
+        }
+
+        @Test
+        public void testFilterMultipleNotes() {
+            Note filterNote1 = new Note("UniqueTitle6", "FilterMultipleNotes12345");
+            Note filterNote2 = new Note("UniqueTitle7", "FilterMultipleNotes67890");
+            Note hideNote1 = new Note("UniqueTitle8","DoNotShow");
+            Note hideNote2 = new Note("UniqueTitle9","DoNotShow");
+            String result1 = dataAccessLayer.addNote(filterNote1);
+            String result2 = dataAccessLayer.addNote(filterNote2);
+            String result3 = dataAccessLayer.addNote(hideNote1);
+            String result4 = dataAccessLayer.addNote(hideNote2);
+            
+            // assertEquals("CREATED", result1);
+            // assertEquals("CREATED", result2);
+            List<String> results = Arrays.asList(result1, result2, result3, result4);
+            results.forEach(r -> assertEquals("CREATED", r));
+
+            clickOn(searchField);
+            write("FilterMultipleNotes");
+            clickOn(searchNoteButton);
+
+            assertEquals(2, noteListView.getItems().size());
+
+            // Collect titles of displayed notes after filtering
+            // List<String> displayedTitles = noteListView.getItems()
+            //     .stream()
+            //     .map(Note::getTitle)
+            //     .collect(Collectors.toList());
+
+            // // Check if it contains only the notes you expect
+            // assertTrue(displayedTitles.contains(filterNote1.getTitle()));
+            // assertFalse(displayedTitles.contains(filterNote2.getTitle()));
+
+        }
+        
+        @Test
+        public void testFilterCorrectly() {
+            Note hideNote1 = new Note("UniqueTitle10", "FilterNothing");
+            Note hideNote2 = new Note("UniqueTitle11", "FilterNote");
+            Note hideNote3 = new Note("UniqueTitle12", "Filter Notes");
+            Note hideNote4 = new Note("UniqueTitle13", "");
+
+            String result1 = dataAccessLayer.addNote(hideNote1);
+            String result2 = dataAccessLayer.addNote(hideNote2);
+            String result3 = dataAccessLayer.addNote(hideNote3);
+            String result4 = dataAccessLayer.addNote(hideNote4);
+
+            List<String> results = Arrays.asList(result1, result2, result3, result4);
+            results.forEach(r -> assertEquals("CREATED", r));
+
+            clickOn(searchField);
+            write("FilterNotes");
+            clickOn(searchNoteButton);
+
+            assertEquals(0, noteListView.getItems().size());
+
         }
 
 }

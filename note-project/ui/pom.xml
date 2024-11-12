@@ -128,12 +128,28 @@
 
             <!-- jpackage-maven-plugin for packaging -->
             <plugin>
-                <groupId>org.panteleyev</groupId>
-                <artifactId>jpackage-maven-plugin</artifactId>
-                <version>1.4.0</version>
-                <configuration>
-                </configuration>
-            </plugin>
+            <groupId>org.panteleyev</groupId>
+            <artifactId>jpackage-maven-plugin</artifactId>
+            <version>1.4.0</version>
+            <configuration>
+                <name>NoteApp</name>
+                <appVersion>1.0.0</appVersion>
+                <vendor>it1901</vendor>
+                <destination>target/dist</destination>
+                <module>note.ui/note.ui.App</module>
+                <runtimeImage>target/noteapp-image</runtimeImage>
+                <javaOptions>
+                    <option>-Dfile.encoding=UTF-8</option>
+                </javaOptions>
+                <linuxShortcut>true</linuxShortcut>
+                <linuxMenuGroup>NoteApp</linuxMenuGroup>
+                <winDirChooser>true</winDirChooser>
+                <winShortcut>true</winShortcut>
+                <winMenu>true</winMenu>
+                <winMenuGroup>NoteApp</winMenuGroup>
+                <icon>src/main/resources/note/ui/noteIcon.icns</icon>
+            </configuration>
+        </plugin>
 
             <!-- JaCoCo for test coverage reporting -->
             <plugin>

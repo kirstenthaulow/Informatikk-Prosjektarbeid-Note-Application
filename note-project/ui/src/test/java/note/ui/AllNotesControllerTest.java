@@ -16,6 +16,7 @@ import org.testfx.util.WaitForAsyncUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -24,12 +25,15 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import note.access.DataAccessLayer;
 import note.core.Note;
 import note.core.NoteList;
 import note.persistence.NoteHandler;
+
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 public class AllNotesControllerTest extends ApplicationTest {
@@ -44,10 +48,12 @@ public class AllNotesControllerTest extends ApplicationTest {
     private ListView<Note> noteListView;
     private Button deleteNoteButton;
     private Label allNotesLabel;
+    private Button searchNoteButton;
+    private TextField searchField;
 
     private FxRobot robot = new FxRobot();
 
-    DataAccessLayer mockDataAccessLayer = mock(DataAccessLayer.class);
+    DataAccessLayer spyDataAccessLayer = spy(dataAccessLayer);
 
     /**
      * Sets up the stage and loads the FXML file for the test.
@@ -61,7 +67,7 @@ public class AllNotesControllerTest extends ApplicationTest {
         Parent sceneRoot = loader.load();
 
         AllNotesController controller = loader.getController();
-        controller.setDataAccessLayer(mockDataAccessLayer);
+        controller.setDataAccessLayer(spyDataAccessLayer);
 
         Scene scene = new Scene(sceneRoot);
         stage.setScene(scene);
@@ -78,6 +84,8 @@ public class AllNotesControllerTest extends ApplicationTest {
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
         allNotesLabel = lookup("#allNotesLabel").query();
+        searchNoteButton = lookup("#searchNoteButton").query();
+        searchField = lookup("#searchField").query();
     }
 
     /**
@@ -226,7 +234,7 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertTrue(noteListView.getItems().contains(testNote), "The note should be present in the list");
 
         // Mock successful deletion
-        when(mockDataAccessLayer.deleteNoteByTitle(testNote.getTitle())).thenReturn(true);
+        when(spyDataAccessLayer.deleteNoteByTitle(testNote.getTitle())).thenReturn(true);
 
         // Select and delete the note
         Platform.runLater(() -> noteListView.getSelectionModel().select(testNote));
@@ -240,6 +248,7 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertFalse(noteListView.getItems().contains(testNote), "The note should no longer be in the list");
         assertEquals("Note deleted", allNotesLabel.getText(), "The label should indicate the note was deleted");
     }
+
 
     @Test
     public void testSwitchWithNoNoteSelected() throws Exception {
@@ -255,6 +264,113 @@ public class AllNotesControllerTest extends ApplicationTest {
         Label allNotesLabel = lookup("#allNotesLabel").query();
         assertEquals("No note selected to view", allNotesLabel.getText(),
                 "The label should indicate no note is selected");
+    }
+
+    /**
+     * Tests the filtering of a single note.
+     */
+    @Test
+    public void testFilterSingleNote() {
+        // Create test notes
+        Note filterNote = new Note("UniqueTitle1", "FilterSingleNote");
+        Note hideNote = new Note("UniqueTitle2", "DoNotShow");
+        
+        // Add notes via REST API, via dataAccessLayer
+        String result1 = dataAccessLayer.addNote(filterNote);
+        String result2 = dataAccessLayer.addNote(hideNote);
+        
+        // Ensure that all notes have been created successfully before filtering
+        assertEquals("CREATED", result1);
+        assertEquals("CREATED", result2);
+
+        // Perform search action in the UI
+        clickOn(searchField);
+        write("FilterSingleNote");
+        clickOn(searchNoteButton);
+
+        // Ensure that the method filters out all the notes
+        assertEquals(1, noteListView.getItems().size());
+
+        // Ensure that the method filters out the correct notes by matching titles
+        assertTrue(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(filterNote.getTitle())), "filterNote should be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote.getTitle())), "hideNote should not be present after filtering");
+    }
+
+    /**
+     * Tests the filtering of a multiple notes by both title and content.
+     */
+    @Test
+    public void testFilterContentAndTitle() {
+        // Create test notes
+        Note filterNote1 = new Note("UniqueTitle6", "FilterMultipleNotes12345");
+        Note filterNote2 = new Note("FilterMultipleNotes67890", "TestContent");
+        Note hideNote1 = new Note("UniqueTitle8","DoNotShow");
+        Note hideNote2 = new Note("UniqueTitle9","DoNotShow");
+        
+        // Add notes via REST API, via dataAccessLayer
+        String result1 = dataAccessLayer.addNote(filterNote1);
+        String result2 = dataAccessLayer.addNote(filterNote2);
+        String result3 = dataAccessLayer.addNote(hideNote1);
+        String result4 = dataAccessLayer.addNote(hideNote2);
+
+        // Ensure that all notes have been created successfully before filtering
+        assertEquals("CREATED", result1);
+        assertEquals("CREATED", result2);
+        assertEquals("CREATED", result3);
+        assertEquals("CREATED", result4);
+
+        // Perform search action in the UI
+        clickOn(searchField);
+        write("FilterMultipleNotes");
+        clickOn(searchNoteButton);
+
+        // Ensure that the method filters out all the notes
+        assertEquals(2, noteListView.getItems().size());
+
+        // Ensure that the method filters out the correct notes by matching titles
+        assertTrue(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(filterNote1.getTitle())), "filterNote1 should be present after filtering");
+        assertTrue(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(filterNote2.getTitle())), "filterNote2 should be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote1.getTitle())), "hideNote1 should not be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote2.getTitle())), "hideNote2 should not be present after filtering");
+    }
+    
+    /**
+     * Tests the filtering and makes sure it updates properly.
+     */
+    @Test
+    public void testFilterCorrectly() {
+        // Create test notes
+        Note hideNote1 = new Note("UniqueTitle10", "FilterNothing");
+        Note hideNote2 = new Note("UniqueTitle11", "FilterNote");
+        Note hideNote3 = new Note("UniqueTitle12", "Filter Notes");
+        Note hideNote4 = new Note("UniqueTitle13", "");
+        
+        // Add notes via REST API, via dataAccessLayer
+        String result1 = dataAccessLayer.addNote(hideNote1);
+        String result2 = dataAccessLayer.addNote(hideNote2);
+        String result3 = dataAccessLayer.addNote(hideNote3);
+        String result4 = dataAccessLayer.addNote(hideNote4);
+        
+        // Ensure that all notes have been created successfully before filtering
+        assertEquals("CREATED", result1);
+        assertEquals("CREATED", result2);
+        assertEquals("CREATED", result3);
+        assertEquals("CREATED", result4);
+
+        // Perform search action in the UI
+        clickOn(searchField);
+        write("FilterNotes");
+        clickOn(searchNoteButton);
+
+        // Ensure that the method filters out all the notes
+        assertEquals(0, noteListView.getItems().size());
+
+        // Ensure that the method filters out the correct notes by matching titles
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote1.getTitle())), "hideNote1 should not be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote2.getTitle())), "hideNote2 should not be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote3.getTitle())), "hideNote3 should not be present after filtering");
+        assertFalse(noteListView.getItems().stream().anyMatch(note -> note.getTitle().equals(hideNote4.getTitle())), "hideNote4 should not be present after filtering");
+
     }
 
 }

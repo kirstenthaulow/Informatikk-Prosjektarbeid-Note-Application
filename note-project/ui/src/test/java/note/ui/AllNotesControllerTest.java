@@ -1,6 +1,7 @@
 package note.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -29,6 +30,7 @@ import note.access.DataAccessLayer;
 import note.core.Note;
 import note.core.NoteList;
 import note.persistence.NoteHandler;
+import static org.mockito.Mockito.*;
 
 public class AllNotesControllerTest extends ApplicationTest {
 
@@ -45,6 +47,8 @@ public class AllNotesControllerTest extends ApplicationTest {
 
     private FxRobot robot = new FxRobot();
 
+    DataAccessLayer mockDataAccessLayer = mock(DataAccessLayer.class);
+
     /**
      * Sets up the stage and loads the FXML file for the test.
      *
@@ -56,16 +60,12 @@ public class AllNotesControllerTest extends ApplicationTest {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
         Parent sceneRoot = loader.load();
 
-        if (sceneRoot == null) {
-            throw new IOException("FXML file not loaded correctly!");
-        }
+        AllNotesController controller = loader.getController();
+        controller.setDataAccessLayer(mockDataAccessLayer);
 
         Scene scene = new Scene(sceneRoot);
         stage.setScene(scene);
         stage.show();
-
-        AllNotesController controller = loader.getController();
-        controller.showAllNotes();
     }
 
     /**
@@ -77,6 +77,7 @@ public class AllNotesControllerTest extends ApplicationTest {
         newNoteButton = lookup("#newNoteButton").query();
         noteListView = lookup("#noteListView").query();
         deleteNoteButton = lookup("#deleteNoteButton").query();
+        allNotesLabel = lookup("#allNotesLabel").query();
     }
 
     /**
@@ -182,8 +183,6 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertNotNull(root);
     }
 
-
-
     /**
      * Tests the deletion of a note when no note is selected.
      */
@@ -205,22 +204,57 @@ public class AllNotesControllerTest extends ApplicationTest {
         assertEquals(listSize, currentNumberofItems, "The note list should remain unchanged when no note is selected");
     }
 
-   
-        @Test
-        public void testSwitchWithNoNoteSelected() throws Exception {
-            // Ensure no note is selected
-            Platform.runLater(() -> noteListView.getSelectionModel().clearSelection());
-            WaitForAsyncUtils.waitForFxEvents();
+    /**
+     * Tests the deletion of a note from the ListView.
+     * Steps:
+     * 1. Create and add a test note.
+     * 2. Verify the note is present.
+     * 3. Mock successful deletion.
+     * 4. Select and delete the note.
+     * 5. Verify the note is removed and label is updated.
+     */
+    @Test
+    public void testDeleteNote() {
+        // Create a test note
+        Note testNote = new Note("Delete Test", "Test Content");
 
-            // Click on view note button
-            Platform.runLater(() -> robot.clickOn(viewNoteButton));
-            WaitForAsyncUtils.waitForFxEvents();
+        // Add note to list view
+        Platform.runLater(() -> noteListView.getItems().add(testNote));
+        WaitForAsyncUtils.waitForFxEvents();
 
-            // Verify that the label displays the correct message
-            Label allNotesLabel = lookup("#allNotesLabel").query();
-            assertEquals("No note selected to view", allNotesLabel.getText(), "The label should indicate no note is selected");
-        }
+        int originalSize = noteListView.getItems().size();
+        assertTrue(noteListView.getItems().contains(testNote), "The note should be present in the list");
+
+        // Mock successful deletion
+        when(mockDataAccessLayer.deleteNoteByTitle(testNote.getTitle())).thenReturn(true);
+
+        // Select and delete the note
+        Platform.runLater(() -> noteListView.getSelectionModel().select(testNote));
+        WaitForAsyncUtils.waitForFxEvents();
+        robot.clickOn(deleteNoteButton);
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Verify the note is removed and label is updated
+        int newSize = noteListView.getItems().size();
+        assertEquals(originalSize - 1, newSize, "The note should be removed from the list");
+        assertFalse(noteListView.getItems().contains(testNote), "The note should no longer be in the list");
+        assertEquals("Note deleted", allNotesLabel.getText(), "The label should indicate the note was deleted");
+    }
+
+    @Test
+    public void testSwitchWithNoNoteSelected() throws Exception {
+        // Ensure no note is selected
+        Platform.runLater(() -> noteListView.getSelectionModel().clearSelection());
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Click on view note button
+        Platform.runLater(() -> robot.clickOn(viewNoteButton));
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Verify that the label displays the correct message
+        Label allNotesLabel = lookup("#allNotesLabel").query();
+        assertEquals("No note selected to view", allNotesLabel.getText(),
+                "The label should indicate no note is selected");
+    }
 
 }
-
-

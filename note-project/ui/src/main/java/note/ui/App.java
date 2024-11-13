@@ -15,7 +15,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/mainView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/mainview.fxml"));
         Parent root = loader.load();
 
         primaryStage.setTitle("Notes App");

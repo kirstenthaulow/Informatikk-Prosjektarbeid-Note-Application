@@ -115,6 +115,24 @@ mvn jacoco:report
 
 You can access the results in `target/site/jacoco/index.html`.Located in the module you wish seeing the results from. Summary and reflection of test results can be found in the [release3.md](gr2443/docs/release3/release3.md).
 
+---
+## Shippable product
+This project is able to be shipped as a standalone application using jlink and jpackage. To ship the project, follow theese steps, assuming you have allready buildt the project.
+
+```bash
+# navigate to the apps directory
+cd note-project 
+
+# navigate to ui module
+cd ui
+
+# to run jlink
+mvn javafx:jlink
+
+# to run jpackage
+mvn jpackage:jpackage
+```
+
 
 
 

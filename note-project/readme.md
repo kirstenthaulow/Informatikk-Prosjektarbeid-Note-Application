@@ -13,20 +13,23 @@ The app doesnt allow duplicates in titles, we chosed to do this because it creat
 Here is a tutorial on how to run the project with maven
 
 ```bash
-# navigate to the apps directory
+# navigate to the app's directory
 cd note-project #(if not)
+
+# install the project
+# skip tests because some of the tests
+# won't work without springboot running
+mvn clean install -DskipTests
 
 # access the rest module
 cd rest
 
 # run spring boot
+# keep this terminal running
 mvn spring-boot:run
 
-# go back to the app folder
-cd ..
-
-# run clean and install
-mvn clean install #-DskipTests if you want to skip tests
+# open a new terminal
+cd note-project
 
 # access the ui module
 cd ui

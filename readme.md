@@ -71,14 +71,14 @@ __[- Rest module -](note-project/rest/readme.md)__
 
 ### Building and running the project
 
-A further guide and examples on how to run the applicaton can be found in the note-project [readme file](note-project\readme.md).
+A further guide and examples on how to run the applicaton can be found in the note-project [readme file](note-project/readme.md).
 
 ---
 ### Testing of the project
-The project uses JUNIT 5 for testing its code. There is a test folder in each module that tests the methods of the module. Jacoco is used to track the test coverage in each module. A further guide and examples on how to run tests and jacoco reports can be found in the note-project [readme file](note-project\readme.md).
+The project uses JUNIT 5 for testing its code. There is a test folder in each module that tests the methods of the module. Jacoco is used to track the test coverage in each module. A further guide and examples on how to run tests and jacoco reports can be found in the note-project [readme file](note-project/readme.md).
 
 ### Shippable product
-A further guide on how to ship the project can be found in the note-project [readme file](note-project\readme.md)
+A further guide on how to ship the project can be found in the note-project [readme file](note-project/readme.md)
 
 ---
 ## Contributors

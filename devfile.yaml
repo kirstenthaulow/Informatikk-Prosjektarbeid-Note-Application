@@ -31,3 +31,12 @@ components:
           name: 5500-tcp
           protocol: http
           targetPort: 5500
+commands:
+  - name: init
+    actions:
+      - name: run-init-command
+        command: /bin/bash
+        args:
+          - cd note-project/
+          - mvn clean install
+          - cd ui/

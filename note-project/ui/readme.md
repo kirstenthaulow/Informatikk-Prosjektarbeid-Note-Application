@@ -70,7 +70,7 @@ Defines the layout for displaying the full content of a selected note.
 
 
 ## Testing
-There are tests for each controller, the App.java file and the data access layer in the test folder. Information on how to run the tests is located in the [note-project readme](..\readme.md).
+There are tests for each controller, the App.java file and the data access layer in the test folder. Information on how to run the tests is located in the [note-project readme](../readme.md).
 
 
 

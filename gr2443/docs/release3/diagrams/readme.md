@@ -15,4 +15,4 @@ This is the sequense diagram. This diagram applies when the server is up and run
 ![sequence](resources/sequenceDiagram.png)
 
 
-[Return to note-project](/note-project\readme.md)
+[Return to note-project](/note-project/readme.md)

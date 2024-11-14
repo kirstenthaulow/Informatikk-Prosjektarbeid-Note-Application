@@ -90,10 +90,14 @@ cd note-project #(if not)
 
 # Note:
 # If you want to run the tests for the UI module or 
-# the whole project you have to start the springboot server
+# the whole project you have to start the springboot server and for running springboot, the project needs to be installed
+
 # prior to running the tests:
+ mvn clean install -DskipTests
+
 # access the rest module
 cd rest
+
 # run spring boot
 mvn spring-boot:run
 
@@ -108,7 +112,7 @@ cd persistence
 cd rest
 
 # run tests
-mvn test
+mvn clean test
 ```
 
 ##### How to run Jacoco report

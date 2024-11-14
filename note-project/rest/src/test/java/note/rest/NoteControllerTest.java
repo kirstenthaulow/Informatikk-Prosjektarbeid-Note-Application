@@ -1,7 +1,6 @@
 package note.rest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.util.Iterator;
 import java.util.List;
@@ -41,7 +40,6 @@ public class NoteControllerTest {
 
     @BeforeEach
     public void setup() throws Exception {
-        // Initialize some notes
         note1 = new Note();
         note1.setTitle("Shopping List");
         note1.setContent("Buy milk, eggs, and bread.");
@@ -58,6 +56,11 @@ public class NoteControllerTest {
         setupDefaultNotes();
     }
 
+    /**
+     * Verifies retrieval of all notes.
+     * Sends a GET request to /note-project/notes and checks that the response
+     * contains three notes with the correct titles.
+     */
     @Test
     public void testGetAllNotes() throws Exception {
         List<Note> notes = getNotes("/note-project/notes");
@@ -68,9 +71,14 @@ public class NoteControllerTest {
         assertEquals("Recipe", it.next().getTitle());
     }
 
+    /**
+     * Tests creation of a new note and handling of duplicate notes.
+     * Sends a POST request to /note-project/notes with a duplicate note and expects
+     * a 409 Conflict status.
+     * Verifies that the note count remains the same.
+     */
     @Test
     public void testCreateNote() throws Exception {
-        // Add a new note (duplicate of note1)
         Note duplicateNote = new Note();
         duplicateNote.setTitle("Shopping List");
         duplicateNote.setContent("Buy milk, eggs, and bread.");
@@ -81,35 +89,42 @@ public class NoteControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isConflict())
                 .andReturn();
 
-        // Check if the note was not added
         List<Note> notes = getNotes("/note-project/notes");
         assertEquals(3, notes.size());
     }
 
+    /**
+     * Tests deletion of a note and handling of non-existent notes.
+     * Sends a DELETE request to /note-project/notes/title/Workout Plan and checks
+     * that the note is deleted.
+     * Also sends a DELETE request for a non-existent note and expects a 404 Not
+     * Found status.
+     */
     @Test
     public void testDeleteNote() throws Exception {
-        // Delete Workout Plan
         mockMvc.perform(MockMvcRequestBuilders.delete("/note-project/notes/title/" + note2.getTitle())
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andReturn();
 
-        // Check if the note was deleted
         List<Note> notes = getNotes("/note-project/notes");
         assertEquals(2, notes.size());
         assertEquals("Shopping List", notes.get(0).getTitle());
         assertEquals("Recipe", notes.get(1).getTitle());
 
-        // Attempt to delete a non-existent note
         mockMvc.perform(MockMvcRequestBuilders.delete("/note-project/notes/title/NonExistentNote")
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(MockMvcResultMatchers.status().isNotFound())
                 .andReturn();
     }
 
+    /**
+     * Verifies updating an existing note.
+     * Sends a PUT request to /note-project/notes/title/Shopping List with updated
+     * content and checks that the note's content is updated correctly.
+     */
     @Test
     public void testUpdateNote() throws Exception {
-        // Update content of Shopping List
         note1.setContent("Buy milk, eggs, bread, and coffee.");
 
         mockMvc.perform(MockMvcRequestBuilders.put("/note-project/notes/title/" + note1.getTitle())
@@ -118,11 +133,15 @@ public class NoteControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andReturn();
 
-        // Verify update
         Note updatedNote = getSingleNote("/note-project/notes/title/" + note1.getTitle());
         assertEquals("Buy milk, eggs, bread, and coffee.", updatedNote.getContent());
     }
 
+    /**
+     * Tests retrieval of a note by its title.
+     * Sends a GET request to /note-project/notes/title/Recipe and checks that the
+     * note's title and content are correct.
+     */
     @Test
     public void testGetNoteByTitle() throws Exception {
         Note fetchedNote = getSingleNote("/note-project/notes/title/Recipe");
@@ -151,21 +170,18 @@ public class NoteControllerTest {
     }
 
     private void setupDefaultNotes() throws Exception {
-        // Add note1
         mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(gson.toJson(note1)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andReturn();
-    
-        // Add note2
+
         mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(gson.toJson(note2)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andReturn();
 
-        // Add note3
         mockMvc.perform(MockMvcRequestBuilders.post("/note-project/notes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(gson.toJson(note3)))

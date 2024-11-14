@@ -34,7 +34,7 @@ public class MainViewControllerTest extends ApplicationTest {
     private TextField titleField;
 
     private FxRobot robot = new FxRobot();
-    
+
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("mainview.fxml"));
@@ -70,6 +70,12 @@ public class MainViewControllerTest extends ApplicationTest {
         }
     }
 
+    /**
+     * Tests the save button functionality.
+     * Verifies that UI components exist, simulates user input,
+     * clicks the save button, waits for JavaFX events to complete,
+     * and checks that the save message is displayed.
+     */
     @Test
     public void testSaveButton() {
         // Check that UI components exist
@@ -78,7 +84,7 @@ public class MainViewControllerTest extends ApplicationTest {
         assertNotNull(saveNoteButton);
         assertNotNull(allNotesButton);
         assertNotNull(savedNoteLabel);
-        
+
         // Simulate user input
         robot.clickOn(titleField).write("Unique test Title");
         robot.clickOn(noteArea).write("This is a test note");
@@ -113,8 +119,14 @@ public class MainViewControllerTest extends ApplicationTest {
         assertEquals("Note with this title already exists.", savedNoteLabel.getText());
     }
 
-
-
+    /**
+     * Tests the functionality of switching to the "All Notes" view.
+     * Simulates a click on the "All Notes" button, waits for JavaFX events to
+     * complete,
+     * and verifies that the scene has switched to the "allNotes.fxml" view.
+     *
+     * @throws Exception if any error occurs during the test execution
+     */
     @Test
     public void testSwitchToAllNotes() throws Exception {
         // Click on all notes button

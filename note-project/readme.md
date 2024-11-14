@@ -13,20 +13,23 @@ The app doesnt allow duplicates in titles, we chosed to do this because it creat
 Here is a tutorial on how to run the project with maven
 
 ```bash
-# navigate to the apps directory
+# navigate to the app's directory
 cd note-project #(if not)
+
+# install the project
+# skip tests because some of the tests
+# won't work without springboot running
+mvn clean install -DskipTests
 
 # access the rest module
 cd rest
 
 # run spring boot
+# keep this terminal running
 mvn spring-boot:run
 
-# go back to the app folder
-cd ..
-
-# run clean and install
-mvn clean install #-DskipTests if you want to skip tests
+# open a new terminal
+cd note-project
 
 # access the ui module
 cd ui
@@ -34,6 +37,13 @@ cd ui
 # run the app
 mvn javafx:run
 ```
+
+## How to run the app in Eclipse Che
+
+- Follow the link from readme in root
+- Follow the guide for how to run the app
+- Open endpoints-tab in the left corner
+- Navigate to 6080-tcp-desktop-ui and click open in new tab, or copy endpoint URL and paste in a new tab
 
 ---
 ## User stories
@@ -80,10 +90,14 @@ cd note-project #(if not)
 
 # Note:
 # If you want to run the tests for the UI module or 
-# the whole project you have to start the springboot server
+# the whole project you have to start the springboot server and for running springboot, the project needs to be installed
+
 # prior to running the tests:
+ mvn clean install -DskipTests
+
 # access the rest module
 cd rest
+
 # run spring boot
 mvn spring-boot:run
 
@@ -98,7 +112,7 @@ cd persistence
 cd rest
 
 # run tests
-mvn test
+mvn clean test
 ```
 
 ##### How to run Jacoco report

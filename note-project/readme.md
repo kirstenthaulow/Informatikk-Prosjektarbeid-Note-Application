@@ -38,6 +38,13 @@ cd ui
 mvn javafx:run
 ```
 
+## How to run the app in Eclipse Che
+
+- Follow the link from readme in root
+- Follow the guide for how to run the app
+- Open endpoints-tab in the left corner
+- Navigate to 6080-tcp-desktop-ui and click open in new tab, or copy endpoint URL and paste in a new tab
+
 ---
 ## User stories
 

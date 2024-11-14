@@ -1,5 +1,7 @@
 package note.ui;
 
+import java.io.IOException;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,13 +13,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import note.access.DataAccessLayer;
 import note.core.Note;
-import note.access.dataAccessLayer;
 
 public class MainViewController {
-    
+
     private Note note;
-    private dataAccessLayer dataAccessLayer;
+    private DataAccessLayer dataAccessLayer;
 
     @FXML
     private Button saveNoteButton;
@@ -34,20 +36,27 @@ public class MainViewController {
     @FXML
     private TextField titleField;
 
-
-
+    /**
+     * Initializes the controller class. This method is automatically called
+     * after the FXML file has been loaded. It sets up the NoteHandler and
+     * prints a message to the console indicating that the controller has been
+     * initialized.
+     */
 
     @FXML
     public void initialize() {
-        dataAccessLayer = new dataAccessLayer();
-        System.out.println("Controller initialized with dataAccessLayer");
+        dataAccessLayer = new DataAccessLayer();
+        System.out.println("Controller initialized with DataAccessLayer");
+    }
+
+    public void setDataAccessLayer(DataAccessLayer dataAccessLayer) {
+        this.dataAccessLayer = dataAccessLayer;
     }
 
     @FXML
     private void saveText() {
         // Create a new note object
         this.note = new Note(titleField.getText(), noteArea.getText());
-
         // Save the note to the JSON file and update the display label
         String result = dataAccessLayer.addNote(note);
         if ("CREATED".equals(result)) {
@@ -59,6 +68,16 @@ public class MainViewController {
         }
     }
 
+    /**
+     * Handles the action event to switch the view to the "All Notes" scene.
+     * This method loads the FXML file for the "All Notes" view, sets the new scene
+     * on the current stage, and then displays it. It also retrieves the controller
+     * for the new scene and calls the method to display all notes.
+     *
+     * @param event The action event triggered by the user.
+     * @throws Exception If there is an error during loading the FXML file or
+     *                   setting the scene.
+     */
     @FXML
     private void switchToAllNotes(ActionEvent event) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/note/ui/allNotes.fxml"));
@@ -72,11 +91,9 @@ public class MainViewController {
 
         stage.show();
 
-        AllNotesController controller = loader.getController(); // Få tak i kontrolleren for den nye scenen
+        AllNotesController controller = loader.getController();
         controller.showAllNotes();
 
     }
 
 }
-
-

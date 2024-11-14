@@ -1,6 +1,6 @@
 # core
 
-The core module is responsible for the logic of the Noteapp. It contains the [Note.java](note-project/core/src/main/java/note/core/Note.java), which stores a note's title, content, and timestamp. It updates the timestamp whenever the title or content is modified. The module also contains the class [NoteList.java](note-project/core/src/main/java/note/core/NoteList.java), which manages a collection of Note objects. It supports adding, removing, and retrieving notes, while ensuring no duplicates. Additionally, it allows filtering notes by a search term within their content.
+The core module is responsible for the logic of the Noteapp. It contains the [Note.java](/note-project/core/src/main/java/note/core/Note.java), which stores a note's title, content, and timestamp. It updates the timestamp whenever the title or content is modified. The module also contains the class [NoteList.java](/note-project/core/src/main/java/note/core/NoteList.java), which manages a collection of Note objects. It supports adding, removing, and retrieving notes, while ensuring no duplicates. Additionally, it allows filtering notes by a search term within their content.
 
 ## Core Structure
 
@@ -25,7 +25,7 @@ src/
 ---
 
 ### Note.java
-The [Note](note-project/core/src/main/java/note/core/Note.java) class represents individual notes
+The [Note](/note-project/core/src/main/java/note/core/Note.java) class represents individual notes
 - ##### Title: 
   stores the title of the note
 - ##### Content: 
@@ -33,7 +33,7 @@ The [Note](note-project/core/src/main/java/note/core/Note.java) class represents
 
 
 ### NoteList.java
-The [NoteList](note-project/core/src/main/java/note/core/NoteList.java) class manages a collection of notes:
+The [NoteList](/note-project/core/src/main/java/note/core/NoteList.java) class manages a collection of notes:
 - ##### Adding Notes: 
   allows adding notes to the list, preventing duplicates
 - ##### Removing Notes: 
@@ -44,7 +44,7 @@ The [NoteList](note-project/core/src/main/java/note/core/NoteList.java) class ma
   FIlters the list of notes by search term within the note content, with case-sensitive matching. 
 
 ### NoteTypeAdaptor.java
-The [NoteTypeAdaptor](note-project/core/src/main/java/note/serializers/NoteList.java) class is a custom serializer and deserializer for the Note class using the Gson library. This adapter ensures that Note objects are correctly converted to and from JSON.
+The [NoteTypeAdaptor](/note-project/core/src/main/java/note/serializers/NoteTypeAdapter.java) class is a custom serializer and deserializer for the Note class using the Gson library. This adapter ensures that Note objects are correctly converted to and from JSON.
 - ##### Serialization
   Converts a Note object into a JSON object. It writes two fields: title and content. 
 - ##### Deserialization

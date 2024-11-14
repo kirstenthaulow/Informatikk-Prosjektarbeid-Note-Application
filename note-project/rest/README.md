@@ -37,13 +37,31 @@ src/
 
 ## Controller and service
 
-The [NoteService](rest/src/main/java/note/rest/NoteService.java) provides functionality for manipulating data:
+The [NoteService](/note-project/rest/src/main/java/note/rest/NoteService.java) provides functionality for manipulating data:
 
 - ##### Saving notes: ##### 
-  Notes are stored as a list of JSON objects, where each note contains the fields "title" and "content". The saveNote() method ensures that new notes are added to the list. This method checks for file existence and handles cases where the file already exists.
+  Notes are stored as a list of JSON objects, where each note contains the fields "title" and "content". The saveNote() method ensures that new notes are added to the list. This method checks for file existence and handles cases where the file already exists. The response for this api call should look like this:
+  ```bash
+  {
+    "title": "Test Title",
+    "content": "Some content"
+  }
+    ``` 
 
 - ##### Reading notes: #####
-  The getAllNotes() method reads all stored notes from a JSON file and returns them as a list of Note objects. If no notes are found, it returns an empty list. There is also a method for getting a specified note, getNoteByTitle(), which is used for opening a note to read it.
+  The getAllNotes() method reads all stored notes from a JSON file and returns them as a list of Note objects. If no notes are found, it returns an empty list. There is also a method for getting a specified note, getNoteByTitle(), which is used for opening a note to read it. The response for this api call should look like this
+  ```bash
+  [
+    {
+    "title": "Test Title",
+    "content": "Some content"
+    },
+    {
+    "title": "Test Title 2",
+    "content": "Some other content"
+    }
+  ]
+    ``` 
 
 - ##### Updating notes: #####
   The updateNoteByTitle() uses the getAllNotes() and finds the one that matches the given note title. It then updates the "content" field of the note with new content provided by the user.
@@ -55,9 +73,9 @@ The [NoteService](rest/src/main/java/note/rest/NoteService.java) provides functi
   The class manages reading from and writing to the JSON file while handling potential errors like missing files or reading issues. 
 
 
-The [NoteController](rest/src/main/java/note/rest/NoteController.java) ensures a connection between the methods in note service and the API. The controller creates an instance of the service class and performs the methods described above.
+The [NoteController](/note-project/rest/src/main/java/note/rest/NoteController.java) ensures a connection between the methods in note service and the API. The controller creates an instance of the service class and performs the methods described above.
 
-The [RestServerApplication](rest/src/main/java/note/rest/RestServerApplication.java) simply starts the Springboot application.
+The [RestServerApplication](/note-project/rest/src/main/java/note/rest/RestServerApplication.java) simply starts the Springboot application.
 
 ---
 

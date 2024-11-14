@@ -3,7 +3,7 @@ In the third release, our team has focused on refining and expanding the note-ta
 
 We have introduced several new features in this latest update. Firstly, the user can now delete and edit their previous created notes. We have also updated the interface of the app to make it look more appealing and with buttons that have a clear contrast with the background.
 
-The biggest change in this release is the introduction of the REST API. We have implemented a REST API using Spring Boot, allowing remote access to all note management functionalities. This API includes endpoints for creating, updating and deleting notes. The UI is now configured for interaction with a REST-appi. For more details on the API go [here](/note-project\rest\README.md).
+The biggest change in this release is the introduction of the REST API. We have implemented a REST API using Spring Boot, allowing remote access to all note management functionalities. This API includes endpoints for creating, updating and deleting notes. The UI is now configured for interaction with a REST-appi. For more details on the API go [here](/note-project/rest/README.md).
 
 ---
 
@@ -34,11 +34,11 @@ The user interface has been updated. It has a more modern look with clearer cont
 
 ## New classes and methods
 #### Classes:
-- ##### [NoteController.java](/note-project\rest\src\main\java\note\rest\NoteController.java)
-- ##### [NoteService.java](/note-project\rest\src\main\java\note\rest\NoteService.java)
-- ##### [RestServerApplication.java](/note-project\rest\src\main\java\note\rest\RestServerApplication.java)
+- ##### [NoteController.java](/note-project/rest/src/main/java/note/rest/NoteController.java)
+- ##### [NoteService.java](/note-project/rest/src/main/java/note/rest/NoteService.java)
+- ##### [RestServerApplication.java](/note-project/rest/src/main/java/note/rest/RestServerApplication.java)
 
-More detailed information about each class [here](/note-project\rest\README.md)
+More detailed information about each class [here](/note-project/rest/README.md)
 
 #### Methods
 This is an overview over new methods in classes that already existed in release 2.
@@ -48,9 +48,6 @@ This is an overview over new methods in classes that already existed in release 
   New method added in the ViewNoteController that makes it possible to now edit previous notes.
 
 ---
-
-## Release 3 user interface
-
 
 ## Tests
 - Unit tests i every module to ensure
@@ -62,7 +59,12 @@ This is an overview over new methods in classes that already existed in release 
 ## Methods for code quality
 
 Through the project we have used Checkstyle and Spotbugs to maintain a hight code quality within our project. The use of checkstyle, along with JavaDoc comments, has significantly enhanced the readability of the code.
-(NORA SKRIVER MER HER)
+
+Checkstyle is a tool for enforcing coding stanards and helps maintain best practice. We have used it to maintain a consistent style of code, improve readability and detect potential issues. A few examples of things we have checked for are indentation, line length and parameter and method names. All the checks can be seen in the checkstyle.xml-file in the config-folder.
+
+Spotbugs is a tool we have used for analyzing potential bugs, performance issues, and security vulnerabilities. An example of a bug we got that we fixed was a warning for dodgy code because of not specifying an encoding. This gave us the opportunity to discover and fix this error and better our code.
+
+Lastly we have used JavaDocs to document the classes and methods, so readability and understandability will be better understandable for others.
 
 
 
@@ -76,7 +78,7 @@ We tracked our tasks through weekly documentation that outlined each members ass
 
 Decisions regarding the applications direction were made during the regular mettings, where we discussed plans and agreed ont the next step. We did not find this problematic in any way. 
 
-Throughout the project, we did fave som unexpected challenges, primarily around coordinating schedules that suited everyone. We used when2meet reguraly to find times that worked for the entire team. Additionally, understanding the requirements was sometimes challenging, and we frequently had to consult with out acadameic advisor to clarify these and ensure we met the ecpected standards.
+Read more about our challenges in the project in the [challenges.md](/gr2443\docs\release3\challenges.md)
 
 ### Using GitLab as Tool For Workflow
 

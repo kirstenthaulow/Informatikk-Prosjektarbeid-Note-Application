@@ -1,6 +1,6 @@
 # core
 
-The core module is responsible for the logic of the Noteapp. It contains the [Note.java](/note-project/core/src/main/java/note/core/Note.java), which stores a note's title, content, and timestamp. It updates the timestamp whenever the title or content is modified. The module also contains the class [NoteList.java](/note-project/core/src/main/java/note/core/NoteList.java), which manages a collection of Note objects. It supports adding, removing, and retrieving notes, while ensuring no duplicates. Additionally, it allows filtering notes by a search term within their content.
+The core module is responsible for the logic of the Noteapp. It contains the [Note.java](/note-project/core/src/main/java/note/core/Note.java), which stores a note's title and content. The module also contains the class [NoteList.java](/note-project/core/src/main/java/note/core/NoteList.java), which manages a collection of Note objects. It supports adding, removing, and retrieving notes, while ensuring no duplicates.
 
 ## Core Structure
 
@@ -38,13 +38,11 @@ The [NoteList](/note-project/core/src/main/java/note/core/NoteList.java) class m
   allows adding notes to the list, preventing duplicates
 - ##### Removing Notes: 
   Supports removing notes, ensuring the note exists before removal. 
-- ##### Retireving Notes: 
+- ##### Retrieving Notes: 
   Retrieves the full list of notes. 
-- ##### Filtering Notes: 
-  FIlters the list of notes by search term within the note content, with case-sensitive matching. 
 
-### NoteTypeAdaptor.java
-The [NoteTypeAdaptor](/note-project/core/src/main/java/note/serializers/NoteTypeAdapter.java) class is a custom serializer and deserializer for the Note class using the Gson library. This adapter ensures that Note objects are correctly converted to and from JSON.
+### NoteTypeAdapter.java
+The [NoteTypeAdapter](/note-project/core/src/main/java/note/serializers/NoteTypeAdapter.java) class is a custom serializer and deserializer for the Note class using the Gson library. This adapter ensures that Note objects are correctly converted to and from JSON.
 - ##### Serialization
   Converts a Note object into a JSON object. It writes two fields: title and content. 
 - ##### Deserialization
@@ -62,9 +60,6 @@ Verifies that a note can be successfully added to the list, prevents duplicate e
 
 ##### Removing Notes (testRemoveNote): 
 Confirms that notes can be removed from the list, and that attempting to remove a non-existent note throws an exception.
-
-##### Filtering Notes (testFilterNotes): 
-Tests the filtering functionality, ensuring that notes containing specific keywords in their content are correctly returned by the filter. It checks various cases with different keywords, including no matches.
 
 ### NoteTest
 This test class focuses on validating the core behavior of individual Note objects. The tests ensure the following:

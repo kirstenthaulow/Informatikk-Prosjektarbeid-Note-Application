@@ -1,11 +1,11 @@
 # Note-project
 ---
 ## Project description 
-The Note app is an application that allows users to create, manage and organize personal notes. The apps main screen displays a area where the user can write its new note and save it. Or the user can navigate to another view that shows all the notes in a list view, with each note showing its title. Users can select any note to view its full content along with its title. 
+The Note app is an application that allows users to create, manage and organize personal notes. The app's main screen displays an area where the user can write its new note and save it. Or the user can navigate to another view that shows all the notes in a list view, with each note showing its title. Users can select any note to view its full content along with its title. 
 
-Users have the opportunity to add, edit, or delete notes. The user can edit the note directly in the note when selected to show. A search function allows for case-sensitive title searches, making it easy to locate specific notes.
+Users have the opportunity to add, edit, or delete notes. The user can edit the note directly in the note when selected to show. A search function allows for filtering notes by title and content, making it easy to locate specific notes.
 
-The app doesnt allow duplicates in titles, we chosed to do this because it creates an unique ID for each title. It is also a natural choice considering that the user only can view the titles of the notes in the list view. This also make the way to edit a note more convinient. 
+The app doesn't allow duplicate titles, we chose to do this because it creates an unique ID for each title. It is also a natural choice considering that the user only can view the titles of the notes in the list view. This also make the way to edit a note more convenient. 
 
 ---
 
@@ -17,8 +17,7 @@ Here is a tutorial on how to run the project with maven
 cd note-project #(if not)
 
 # install the project
-# skip tests because some of the tests
-# won't work without springboot running
+# skip tests because some of the tests won't work without springboot running
 mvn clean install -DskipTests
 
 # access the rest module
@@ -28,10 +27,10 @@ cd rest
 # keep this terminal running
 mvn spring-boot:run
 
-# open a new terminal
+# open a new terminal and navigate into note-project
 cd note-project
 
-# access the ui module
+# navigate into the ui module
 cd ui
 
 # run the app
@@ -41,8 +40,8 @@ mvn javafx:run
 ## How to run the app in Eclipse Che
 
 - Follow the link from readme in root
-- Follow the guide for how to run the app
-- Open endpoints-tab in the left corner
+- Follow the guide above for how to run the app
+- Open endpoints-tab in the bottom left corner
 - Navigate to 6080-tcp-desktop-ui and click open in new tab, or copy endpoint URL and paste in a new tab
 
 ---
@@ -59,13 +58,13 @@ mvn javafx:run
 ## User Interface
 A look into what the app looks like under different interactions with the application. 
 #### The Main view
-Mainview is the first page the user sees when they open the app. It gives the user 2 choices: to write a new note or to look into their prior notes.This is done by pressing the "show all notes" button.
+Mainview is the first page the user sees when they open the app. It gives the user 2 choices: to write a new note or to look into their prior notes. This is done by pressing the "show all notes" button.
 
 ![mainView](/gr2443\docs\release3\resources\release3_mainView.png)
 
 #### AllNotes view
-This is the page the user access when pressing the "show all notes" button in the main view. Here you can see a list of all the the notes the user has written in a easy and readable way.
- The user can search through the notes by using searching up titles. This filters the notes by its title and shows the notes that its title matches the prompt. The user can also delete notes and view the content of selected note.
+This is the page the user accesses when pressing the "show all notes" button in the main view. Here you can see a list of all the notes the user has written in an easy and readable way.
+ The user can search through the notes by using the search field. This filters the notes by its title and content and shows the notes that match the prompt. The user can also delete notes and view the content of selected note.
 
 ![allNotesView](/gr2443\docs\release3\resources\release3_allNotesView.png)
 
@@ -83,7 +82,8 @@ Example of how it looks when the user filters notes by title.
 
 
 ## How to run tests and jacoco reports
-It is also possible to  run tests for each module if thats wanted. You can do that by using `mvn clean install` or by using `mvn test` if you only want tu run the tests.
+It is possible to run tests for the whole project and for each module if that's wanted. You can do that by using `mvn clean install` or by using `mvn test` if you only want to run the tests.
+Here is the guide on how to run the tests:
 ```bash
 # navigate to the apps directory
 cd note-project #(if not)
@@ -117,21 +117,18 @@ mvn clean test
 
 ##### How to run Jacoco report
 
-To create a Jacoco report, you have to first run the test in the module you want to see the results from. Then follow the steps below:
+To create a Jacoco report, you first have to run the test in the whole project or the module you want to see the results from as guided above. Then follow the step below:
 
 ```bash
-# navigate to the apps directory
-cd note-project #(if not)
-
 # run the Jacoco command
 mvn jacoco:report
 ```
 
-You can access the results in `target/site/jacoco/index.html`.Located in the module you wish seeing the results from. Summary and reflection of test results can be found in the [release3.md](gr2443/docs/release3/release3.md).
+You can access the results in `target/site/jacoco/index.html`.
 
 ---
 ## Shippable product
-This project is able to be shipped as a standalone application using jlink and jpackage. To ship the project, follow theese steps, assuming you have allready buildt the project.
+This project is able to be shipped as a standalone application using jlink and jpackage. To ship the project, follow these steps, assuming you have already buildt the project.
 
 ```bash
 # navigate to the apps directory

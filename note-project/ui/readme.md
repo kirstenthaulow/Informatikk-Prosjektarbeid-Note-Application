@@ -56,21 +56,21 @@ This controller manages the main view where the user create new notes. It handle
 This controller manages the view that displays all previously saved notes. It provides functionality to load, display, filer and delete notes from a list, which is stores in a JSON file. The controller interacts with the NoteHandler. The controller also provides navigation to both the mainView and viewNote.
 
 #### ViewNoteController.java
-This controller handles displaying the details of a selected note. When the note is selected from the list in the allNOtesView, this view is shown to display yhe notes title and content. This controller also has the edit note method which makes is possible for the user to edit the selected note.
+This controller handles displaying the details of a selected note. When the note is selected from the list in the allNotesView, this view is shown to display the notes title and content. This controller also has the edit note method which makes is possible for the user to edit the selected note.
 ___
 ### FXML Files
 #### mainview.fxml: 
 Defines the layout for creating and saving a new note.
 
 #### allNotes.fxml: 
-Defines the layout for viewing previously all previously saved notes, searching notes and deleting them.
+Defines the layout for viewing all previously saved notes, searching notes and deleting them.
 
 #### viewNote.fxml:
 Defines the layout for displaying the full content of a selected note.
 
 
 ## Testing
-There is tests for each controller, the app.java file and the data access layer in the test folder. More about the cover results in the release 3 documentation.
+There are tests for each controller, the App.java file and the data access layer in the test folder. Information on how to run the tests is located in the [note-project readme](..\readme.md).
 
 
 

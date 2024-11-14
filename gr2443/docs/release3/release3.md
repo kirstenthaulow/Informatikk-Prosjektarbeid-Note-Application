@@ -54,7 +54,7 @@ This is an overview over new methods in classes that already existed in release 
   that the layers function correctly.
 
 - Test coverage is verified using JaCoCo
-  to ensure the app's modules are well-tested. More information about how to find JaCoCo reports can be found [here](/note-project\readme.md).
+  to ensure the app's modules are well-tested. More information about how to find JaCoCo reports can be found [here](/note-project/readme.md).
 
 ## Methods for code quality
 
@@ -78,7 +78,7 @@ We tracked our tasks through weekly documentation that outlined each members ass
 
 Decisions regarding the applications direction were made during the regular mettings, where we discussed plans and agreed ont the next step. We did not find this problematic in any way. 
 
-Read more about our challenges in the project in the [challenges.md](/gr2443\docs\release3\challenges.md)
+Read more about our challenges in the project in the [challenges.md](/gr2443/docs/release3/challenges.md)
 
 ### Using GitLab as Tool For Workflow
 
